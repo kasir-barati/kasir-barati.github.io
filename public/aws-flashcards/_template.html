@@ -36,101 +36,6 @@
                 },
             };
         </script>
-        <style>
-            body {
-                background: #050507;
-            }
-
-            .grid-bg {
-                background-image:
-                    linear-gradient(
-                        rgba(255, 255, 255, 0.045) 1px,
-                        transparent 1px
-                    ),
-                    linear-gradient(
-                        90deg,
-                        rgba(255, 255, 255, 0.045) 1px,
-                        transparent 1px
-                    );
-                background-size: 72px 72px;
-                -webkit-mask-image: radial-gradient(
-                    ellipse 95% 75% at 50% 25%,
-                    #000 25%,
-                    transparent 78%
-                );
-                mask-image: radial-gradient(
-                    ellipse 95% 75% at 50% 25%,
-                    #000 25%,
-                    transparent 78%
-                );
-            }
-
-            dialog {
-                background: #0b0f19;
-                color: #e2e8f0;
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                border-radius: 1rem;
-                padding: 0;
-                width: min(720px, 92vw);
-                max-height: 85vh;
-            }
-
-            dialog::backdrop {
-                background: rgba(0, 0, 0, 0.65);
-                backdrop-filter: blur(2px);
-            }
-
-            .vertical-tabs {
-                display: flex;
-                flex-direction: row;
-                justify-content: center;
-                gap: 0.75rem;
-                width: 100%;
-            }
-
-            .vertical-tab {
-                justify-content: center;
-                padding: 0.6rem 1rem;
-                border-radius: 0.75rem;
-            }
-
-            @media (min-width: 640px) {
-                .vertical-tabs {
-                    position: sticky;
-                    top: 1rem;
-                    flex-direction: column;
-                    width: auto;
-                    flex-shrink: 0;
-                    z-index: 20;
-                }
-
-                .vertical-tab {
-                    writing-mode: vertical-rl;
-                    text-orientation: mixed;
-                    min-height: 9rem;
-                    width: 3.25rem;
-                    padding: 0.75rem 0.65rem;
-                    border-radius: 0.9rem;
-                }
-            }
-
-            @media (max-width: 640px) {
-                dialog {
-                    width: 100vw;
-                    height: 100vh;
-                    max-width: none;
-                    max-height: none;
-                    border-radius: 0;
-                    margin: 0;
-                    inset: 0;
-                }
-            }
-
-            dialog[open] {
-                display: flex;
-                flex-direction: column;
-            }
-        </style>
         <link
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
@@ -143,23 +48,23 @@
     </head>
 
     <body
-        class="flex min-h-screen items-start justify-center gap-4 bg-[#050507] p-4"
+        class="flex min-h-screen items-start justify-center gap-4 bg-black p-4"
     >
         <main
-            class="flex w-full max-w-4xl flex-col items-center justify-center gap-4 sm:flex-row sm:items-start"
+            class="flex w-full max-w-6xl flex-col items-center justify-center gap-4 sm:flex-row sm:items-start"
         >
-            <div class="w-full max-w-3xl">
-                <div class="w-full max-w-3xl">
+            <div class="w-full max-w-5xl">
+                <div class="w-full max-w-5xl">
                     <div
-                        class="relative overflow-hidden rounded-2xl bg-[#07070b] font-sans text-white"
+                        class="relative overflow-hidden flex flex-col rounded-2xl xl:aspect-square bg-zinc-950 font-sans text-white"
                     >
                         <!-- Background layers -->
                         <div class="absolute inset-0 grid-bg"></div>
                         <div
-                            class="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-amber-500/[0.13] blur-3xl sm:h-72 sm:w-72 md:h-96 md:w-96"
+                            class="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-amber-500/15 blur-3xl sm:h-72 sm:w-72 md:h-96 md:w-96"
                         ></div>
                         <div
-                            class="absolute -bottom-28 -left-24 h-48 w-48 rounded-full bg-sky-500/[0.09] blur-3xl sm:h-64 sm:w-64 md:h-80 md:w-80"
+                            class="absolute -bottom-28 -left-24 h-48 w-48 rounded-full bg-sky-500/10 blur-3xl sm:h-64 sm:w-64 md:h-80 md:w-80"
                         ></div>
                         <div
                             class="absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r from-amber-300 via-orange-500 to-amber-300"
@@ -170,7 +75,7 @@
 
                         <!-- Content -->
                         <div
-                            class="relative z-10 flex flex-col px-6 py-8 sm:px-10 sm:py-10 md:px-14 md:py-12"
+                            class="relative z-10 flex flex-1 flex-col justify-between px-6 py-8 sm:px-10 sm:py-10 md:px-14 md:py-6"
                         >
                             <!-- Header -->
                             <header
@@ -201,10 +106,10 @@
                             </header>
 
                             <!-- Headline + sub -->
-                            <div class="mt-6 sm:mt-8 md:mt-10">
+                            <div class="mt-6 sm:mt-8 md:mt-6">
                                 <!-- TODO: the "gotcha" headline; highlight the key word with text-amber-400 -->
                                 <h1
-                                    class="text-3xl font-black leading-tight tracking-tight sm:text-5xl md:text-6xl"
+                                    class="text-3xl font-black leading-tight tracking-tight sm:text-5xl md:text-5xl"
                                 >
                                     [Headline with an
                                     <span class="text-amber-400"
@@ -227,11 +132,9 @@
                             </div>
 
                             <!-- Pain points: duplicate this block for each point (2–4 works best) -->
-                            <div
-                                class="mt-5 space-y-3 sm:mt-8 sm:space-y-4"
-                            >
+                            <div class="mt-5 space-y-3 sm:mt-6">
                                 <div
-                                    class="flex items-center gap-4 rounded-xl border border-white/10 bg-gradient-to-r from-white/[0.055] to-white/[0.012] px-4 py-3.5 sm:gap-5 sm:rounded-2xl sm:px-6 sm:py-5"
+                                    class="flex items-center gap-4 rounded-xl border border-white/10 bg-gradient-to-r from-white/5 to-white/0 px-4 py-3.5 sm:gap-5 sm:rounded-2xl sm:px-6 sm:py-3"
                                 >
                                     <!-- TODO: emoji icon -->
                                     <div
@@ -255,7 +158,7 @@
 
                                 <!-- Use the amber-tinted variant below for the most important / "consequence" point -->
                                 <div
-                                    class="flex items-center gap-4 rounded-xl border border-amber-400/25 bg-gradient-to-r from-amber-400/[0.12] to-amber-400/[0.02] px-4 py-3.5 sm:gap-5 sm:rounded-2xl sm:px-6 sm:py-5"
+                                    class="flex items-center gap-4 rounded-xl border border-amber-400/25 bg-gradient-to-r from-amber-400/10 to-amber-400/0 px-4 py-3.5 sm:gap-5 sm:rounded-2xl sm:px-6 sm:py-3"
                                 >
                                     <div
                                         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-base sm:h-12 sm:w-12 sm:text-xl"
@@ -278,7 +181,7 @@
                             </div>
 
                             <!-- Bottom block -->
-                            <div class="mt-6 sm:mt-8 md:mt-10">
+                            <div class="mt-6 sm:mt-8 md:mt-4">
                                 <!-- Code: drop in a short, self-contained snippet (Terraform, CLI, JSON, etc.) -->
                                 <div class="code-card">
                                     <div class="code-card-title">
@@ -289,7 +192,7 @@
 
                                 <!-- Footer -->
                                 <div
-                                    class="mt-4 flex items-center justify-between border-t border-white/10 pt-4 sm:mt-6 sm:pt-5"
+                                    class="mt-4 flex items-center justify-between border-t border-white/10 pt-4 sm:mt-4"
                                 >
                                     <!-- TODO: hashtags -->
                                     <span
@@ -336,7 +239,10 @@
         </main>
 
         <!-- Optional deep-dive dialog: delete this whole <dialog> if this flashcard doesn't need one -->
-        <dialog id="deep-dive" class="font-sans">
+        <dialog
+            id="deep-dive"
+            class="w-11/12 max-w-3xl rounded-2xl border border-white/10 bg-gray-950 p-0 text-slate-200 backdrop:bg-black/65 backdrop:backdrop-blur-sm open:flex open:flex-col max-sm:m-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-screen max-sm:max-w-none max-sm:rounded-none font-sans"
+        >
             <div
                 class="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4"
             >
@@ -367,7 +273,7 @@
             -->
             <div
                 id="deep-dive-content"
-                class="overflow-y-auto px-6 py-5 text-[15px] leading-7 text-slate-300"
+                class="overflow-y-auto px-6 py-5 text-sm leading-7 text-slate-300"
             >
                 <h3 class="mb-2 text-base font-semibold text-white">
                     [Section heading]

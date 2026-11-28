@@ -28,7 +28,7 @@
                     </h1>
                     <a
                         href="/#/posts"
-                        class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-[0.8rem] font-semibold text-slate-100 no-underline shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-[0_6px_20px_rgba(0,0,0,0.25)] active:translate-y-0 sm:px-[18px] sm:py-2.5 sm:text-[0.95rem]"
+                        class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-100 no-underline shadow-md transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-lg active:translate-y-0 sm:px-4.5 sm:py-2.5 sm:text-base"
                         title="Go to Posts"
                     >
                         <i
@@ -43,7 +43,7 @@
         </header>
 
         <main class="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-20">
-            <p class="mb-6 text-[1.05rem] leading-6 text-slate-400">
+            <p class="mb-6 text-base leading-6 text-slate-400">
                 n8n's event-driven system (left) vs. a generic
                 Node.js/Python implementation (right).
             </p>
@@ -51,18 +51,19 @@
             <div class="my-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
                 <!-- DIAGRAM 1: N8N ARCHITECTURE -->
                 <div
-                    class="rounded-[20px] border border-[#e9edf2] bg-white p-4 pt-6 shadow-[0_10px_20px_-10px_rgba(0,0,0,0.08)] transition hover:border-[#b9d1f0] [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:rounded-xl [&_svg]:bg-[#fbfdff]"
+                    class="rounded-2xl border border-slate-200 bg-white p-4 pt-6 shadow-lg transition hover:border-blue-200"
                 >
                     <h2
-                        class="mb-3 flex items-center gap-3 pl-2 text-[1.4rem] font-semibold text-slate-900"
+                        class="mb-3 flex items-center gap-3 pl-2 text-2xl font-semibold text-slate-900"
                     >
                         🧩 n8n Implementation
                         <small
-                            class="rounded-full bg-slate-100 px-3 py-[0.15rem] text-[0.8rem] font-normal text-slate-600"
+                            class="rounded-full bg-slate-100 px-3 py-0.5 text-xs font-normal text-slate-600"
                             >Event-driven + Route Map</small
                         >
                     </h2>
                     <svg
+                        class="block h-auto w-full rounded-xl bg-slate-50"
                         viewBox="0 0 580 720"
                         xmlns="http://www.w3.org/2000/svg"
                         style="background: #fbfdff"
@@ -656,18 +657,19 @@
 
                 <!-- DIAGRAM 2: GENERIC IMPLEMENTATION (Node.js / Python) -->
                 <div
-                    class="rounded-[20px] border border-[#e9edf2] bg-white p-4 pt-6 shadow-[0_10px_20px_-10px_rgba(0,0,0,0.08)] transition hover:border-[#b9d1f0] [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:rounded-xl [&_svg]:bg-[#fbfdff]"
+                    class="rounded-2xl border border-slate-200 bg-white p-4 pt-6 shadow-lg transition hover:border-blue-200"
                 >
                     <h2
-                        class="mb-3 flex items-center gap-3 pl-2 text-[1.4rem] font-semibold text-slate-900"
+                        class="mb-3 flex items-center gap-3 pl-2 text-2xl font-semibold text-slate-900"
                     >
                         🛠️ Generic (Node.js / Python)
                         <small
-                            class="rounded-full bg-slate-100 px-3 py-[0.15rem] text-[0.8rem] font-normal text-slate-600"
+                            class="rounded-full bg-slate-100 px-3 py-0.5 text-xs font-normal text-slate-600"
                             >Dict + Async Workers</small
                         >
                     </h2>
                     <svg
+                        class="block h-auto w-full rounded-xl bg-slate-50"
                         viewBox="0 0 580 720"
                         xmlns="http://www.w3.org/2000/svg"
                         style="background: #fbfdff"
@@ -1200,41 +1202,65 @@
 
             <!-- DEEP DIVE EXPLANATIONS, LINKS, TIPS, REFERENCES -->
             <div
-                class="mt-8 rounded-2xl border border-slate-800 border-l-[6px] border-l-cyan-400 bg-slate-900 p-5 leading-[1.7] text-slate-300 shadow-[0_10px_20px_-10px_rgba(0,0,0,0.08)] sm:p-[30px] sm:px-[35px] [&_a]:font-medium [&_a]:text-cyan-400 [&_a]:no-underline hover:[&_a]:underline [&_code]:rounded [&_code]:bg-slate-800 [&_code]:px-2 [&_code]:py-[0.15rem] [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-cyan-300 [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:flex [&_h3]:items-center [&_h3]:gap-2 [&_h3]:text-[1.25rem] [&_h3]:font-semibold [&_h3]:text-cyan-300 [&_h4]:mt-0 [&_h4]:mb-1.5 [&_h4]:text-[1.05rem] [&_h4]:font-semibold [&_h4]:text-slate-200 [&_p]:mb-4 [&_p]:text-base [&_ul]:mb-0 [&_ul]:pl-5 [&_li]:mb-1.5"
+                class="mt-8 rounded-2xl border border-slate-800 border-l-6 border-l-cyan-400 bg-slate-900 p-5 leading-relaxed text-slate-300 shadow-lg sm:p-7.5 sm:px-8.75"
             >
-                <h3>
+                <h3
+                    class="mt-8 mb-3 flex items-center gap-2 text-xl font-semibold text-cyan-300"
+                >
                     📘 Deep Dive: How the Routing Table Actually Works
                 </h3>
-                <div
-                    class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6"
-                >
+                <div class="mt-2 grid md:grid-cols-2 gap-6">
                     <div
-                        class="rounded-[14px] border-l-[5px] border-cyan-400 bg-slate-800/50 px-6 py-5 [&_p]:text-[0.95rem] [&_p]:leading-[1.6] [&_p]:text-slate-300 [&_li]:text-[0.95rem] [&_li]:leading-[1.6] [&_li]:text-slate-300"
+                        class="rounded-xl border-l-5 border-cyan-400 bg-slate-800/50 px-6 py-5"
                     >
-                        <h4>🧠 Horizontal Scaling</h4>
-                        <ul>
-                            <li>
+                        <h4
+                            class="mt-0 mb-1.5 text-base font-semibold text-slate-200"
+                        >
+                            🧠 Horizontal Scaling
+                        </h4>
+                        <ul class="mb-0 pl-5">
+                            <li
+                                class="mb-1.5 text-sm leading-relaxed text-slate-300"
+                            >
                                 <strong>Pod/Instance A</strong>
                                 accepts the request, stores
-                                <code>res</code> locally, and enqueues
-                                the job with its own
-                                <code>instanceId</code>.
+                                <code
+                                    class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                    >res</code
+                                >
+                                locally, and enqueues the job with its
+                                own
+                                <code
+                                    class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                    >instanceId</code
+                                >.
                             </li>
-                            <li>
+                            <li
+                                class="mb-1.5 text-sm leading-relaxed text-slate-300"
+                            >
                                 <strong>Worker</strong> processes the
                                 job and publishes the result to a
                                 Redis channel named
-                                <code>response:instance-A</code>.
+                                <code
+                                    class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                    >response:instance-A</code
+                                >.
                             </li>
-                            <li>
+                            <li
+                                class="mb-1.5 text-sm leading-relaxed text-slate-300"
+                            >
                                 <strong>Only Pod/Instance A</strong>
                                 subscribes to that channel. It
                                 receives the result, looks up
-                                <code>res</code>, and sends the HTTP
-                                response.
+                                <code
+                                    class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                    >res</code
+                                >, and sends the HTTP response.
                             </li>
                         </ul>
-                        <p>
+                        <p
+                            class="mb-4 text-sm leading-relaxed text-slate-300"
+                        >
                             This allows true
                             <strong
                                 >round-robin load balancing</strong
@@ -1243,21 +1269,27 @@
                             requests, and zero shared memory between
                             pods/instances.
                         </p>
-                        <p style="margin-top: 0.5rem">
+                        <p
+                            class="mb-4 text-sm leading-relaxed text-slate-300"
+                            style="margin-top: 0.5rem"
+                        >
                             🔗
                             <a
+                                class="font-medium text-cyan-400 no-underline hover:underline"
                                 href="https://redis.io/docs/manual/pubsub/"
                                 target="_blank"
                                 >Redis Pub/Sub</a
                             >
                             |
                             <a
+                                class="font-medium text-cyan-400 no-underline hover:underline"
                                 href="https://docs.bullmq.io/guide/workers"
                                 target="_blank"
                                 >BullMQ Workers</a
                             >
                             |
                             <a
+                                class="font-medium text-cyan-400 no-underline hover:underline"
                                 href="https://github.com/n8n-io/n8n/blob/9d9e9bf97e8ae5382a930cd662637a9cf7046ef9/packages/cli/src/scaling/scaling.types.ts"
                                 target="_blank"
                                 >n8n Scaling Types</a
@@ -1266,30 +1298,56 @@
                     </div>
 
                     <div
-                        class="rounded-[14px] border-l-[5px] border-cyan-400 bg-slate-800/50 px-6 py-5 [&_p]:text-[0.95rem] [&_p]:leading-[1.6] [&_p]:text-slate-300 [&_li]:text-[0.95rem] [&_li]:leading-[1.6] [&_li]:text-slate-300"
+                        class="rounded-xl border-l-5 border-cyan-400 bg-slate-800/50 px-6 py-5"
                     >
-                        <h4>💡 Pro Tips for Implementation</h4>
-                        <ul>
-                            <li>
+                        <h4
+                            class="mt-0 mb-1.5 text-base font-semibold text-slate-200"
+                        >
+                            💡 Pro Tips for Implementation
+                        </h4>
+                        <ul class="mb-0 pl-5">
+                            <li
+                                class="mb-1.5 text-sm leading-relaxed text-slate-300"
+                            >
                                 <strong>Timeout:</strong> Always
-                                implement <code>setTimeout</code> to
-                                delete pending entries and send a
-                                <code>408</code> status.
+                                implement
+                                <code
+                                    class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                    >setTimeout</code
+                                >
+                                to delete pending entries and send a
+                                <code
+                                    class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                    >408</code
+                                >
+                                status.
                             </li>
-                            <li>
+                            <li
+                                class="mb-1.5 text-sm leading-relaxed text-slate-300"
+                            >
                                 <strong>Logging:</strong> Log every
                                 dynamic route change for debugging.
                             </li>
-                            <li>
+                            <li
+                                class="mb-1.5 text-sm leading-relaxed text-slate-300"
+                            >
                                 <strong>Graceful Shutdown:</strong> On
                                 server shutdown, iterate pending map
-                                and send <code>503</code> to hanging
-                                requests.
+                                and send
+                                <code
+                                    class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                    >503</code
+                                >
+                                to hanging requests.
                             </li>
                         </ul>
-                        <p style="margin-top: 0.5rem">
+                        <p
+                            class="mb-4 text-sm leading-relaxed text-slate-300"
+                            style="margin-top: 0.5rem"
+                        >
                             🔗
                             <a
+                                class="font-medium text-cyan-400 no-underline hover:underline"
                                 href="https://nodejs.org/api/process.html#process_event_beforeexit"
                                 target="_blank"
                                 >Node.js Graceful Shutdown</a

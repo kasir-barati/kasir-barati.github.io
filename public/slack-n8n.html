@@ -36,7 +36,7 @@
                     </h1>
                     <a
                         href="/#/posts"
-                        class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-[0.8rem] font-semibold text-slate-100 no-underline shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-[0_6px_20px_rgba(0,0,0,0.25)] active:translate-y-0 sm:px-[18px] sm:py-2.5 sm:text-[0.95rem]"
+                        class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-100 no-underline shadow-md transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-lg active:translate-y-0 sm:px-4.5 sm:py-2.5 sm:text-base"
                         title="Go to Posts"
                     >
                         <i
@@ -52,8 +52,9 @@
 
         <main class="mx-auto max-w-7xl px-5 py-12 sm:px-8">
             <!-- ============ SVG DIAGRAM ============ -->
-            <div class="[&_svg]:block [&_svg]:h-auto [&_svg]:w-full">
+            <div class="">
                 <svg
+                    class="block h-auto w-full"
                     viewBox="0 50 1100 780"
                     preserveAspectRatio="xMidYMid meet"
                     xmlns="http://www.w3.org/2000/svg"
@@ -815,47 +816,59 @@
 
             <!-- ============ EXPLANATION ============ -->
             <div
-                class="mt-8 rounded-2xl border border-slate-800 border-l-[6px] border-l-blue-500 bg-slate-900 p-5 leading-[1.7] text-slate-300 shadow-[0_10px_20px_-10px_rgba(0,0,0,0.08)] sm:p-[30px] sm:px-[35px] [&_a]:font-medium [&_a]:text-cyan-400 [&_a]:no-underline hover:[&_a]:underline [&_code]:rounded [&_code]:bg-slate-800 [&_code]:px-2 [&_code]:py-[0.15rem] [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-cyan-300 [&_h2]:mb-2 [&_h2]:border-b-[3px] [&_h2]:border-slate-800 [&_h2]:pb-[0.6rem] [&_h2]:text-[1.3rem] [&_h2]:font-bold [&_h2]:text-white sm:[&_h2]:text-[1.6rem] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:flex [&_h3]:items-center [&_h3]:gap-2 [&_h3]:text-[1.25rem] [&_h3]:font-semibold [&_h3]:text-cyan-300 [&_h4]:mt-6 [&_h4]:mb-1.5 [&_h4]:text-[1.05rem] [&_h4]:font-semibold [&_h4]:text-slate-200 [&_p]:mb-4 [&_p]:text-base [&_ul]:mb-4 [&_ul]:pl-6 [&_ol]:mb-4 [&_ol]:pl-6 [&_li]:mb-1.5 [&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_table]:text-[0.85rem] sm:[&_table]:text-[0.95rem] [&_th]:border [&_th]:border-slate-700 [&_th]:bg-slate-800 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:align-top [&_th]:font-semibold [&_td]:border [&_td]:border-slate-700 [&_td]:px-3 [&_td]:py-2 [&_td]:text-left [&_td]:align-top [&_tbody_tr:nth-child(even)]:bg-slate-800/40"
+                class="mt-8 rounded-2xl border border-slate-800 border-l-6 border-l-blue-500 bg-slate-900 p-5 leading-relaxed text-slate-300 shadow-lg sm:p-7.5 sm:px-8.75"
             >
                 <!-- === OVERVIEW / HOW IT WORKS === -->
-                <h2>📘 How It Works - Step by Step</h2>
+                <h2
+                    class="mb-2 border-b-3 border-slate-800 pb-2.5 text-xl font-bold text-white sm:text-2xl"
+                >
+                    📘 How It Works - Step by Step
+                </h2>
                 <div
-                    class="mb-6 rounded-xl border-l-[5px] border-blue-500 bg-slate-800/50 p-5 text-slate-300"
+                    class="mb-6 rounded-xl border-l-5 border-blue-500 bg-slate-800/50 p-5 text-slate-300"
                 >
                     <strong>⚠️ Asynchronous note:</strong> Slack
-                    expects a quick <code>200 OK</code> response to
-                    the webhook. In production, the actual processing
-                    (steps 3–6) often runs <em>asynchronously</em> via
-                    a message queue to avoid timeouts. The diagram
-                    shows the logical flow.
+                    expects a quick
+                    <code
+                        class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                        >200 OK</code
+                    >
+                    response to the webhook. In production, the actual
+                    processing (steps 3–6) often runs
+                    <em>asynchronously</em> via a message queue to
+                    avoid timeouts. The diagram shows the logical
+                    flow.
                 </div>
-                <ol style="font-weight: 500; margin-bottom: 1.5rem">
-                    <li>
+                <ol
+                    class="mb-4 pl-6"
+                    style="font-weight: 500; margin-bottom: 1.5rem"
+                >
+                    <li class="mb-1.5">
                         <strong>User mentions the bot</strong> in a
                         Slack channel.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         Slack's <strong>Events API</strong> sends an
                         HTTP POST (webhook) to the n8n
                         <strong>Slack Trigger</strong>.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         n8n invokes the
                         <strong>AI Agent</strong> (LangChain) with the
                         user's message.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         The agent uses the
                         <strong>OpenAI model</strong>,
                         <strong>memory</strong> (conversation
                         context), and <strong>tools</strong> (e.g.,
                         date/time) to generate a reply.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         n8n sends the reply back to Slack via the
                         <strong>Send a Message</strong> node.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         The user sees the bot's response in the
                         channel.
                     </li>
@@ -864,22 +877,38 @@
                 <hr class="my-8 border-0 border-t border-slate-800" />
 
                 <!-- === COMPONENT DEEP-DIVE === -->
-                <h2>🔧 Component Deep-Dive</h2>
+                <h2
+                    class="mb-2 border-b-3 border-slate-800 pb-2.5 text-xl font-bold text-white sm:text-2xl"
+                >
+                    🔧 Component Deep-Dive
+                </h2>
 
-                <h3>⚡ Slack App (Events API)</h3>
-                <p>
+                <h3
+                    class="mt-8 mb-3 flex items-center gap-2 text-xl font-semibold text-cyan-300"
+                >
+                    ⚡ Slack App (Events API)
+                </h3>
+                <p class="mb-4 text-base">
                     The Slack app is configured with
                     <strong>Event Subscriptions</strong> pointing to
                     the n8n webhook URL. It uses
-                    <strong>OAuth 2.0</strong> with bot scopes
-                    (<code>app_mentions:read</code>,
-                    <code>chat:write</code>, etc.).
-                    <em>Socket Mode is disabled</em> because n8n
-                    expects HTTP webhooks.
+                    <strong>OAuth 2.0</strong> with bot scopes (<code
+                        class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                        >app_mentions:read</code
+                    >,
+                    <code
+                        class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                        >chat:write</code
+                    >, etc.). <em>Socket Mode is disabled</em> because
+                    n8n expects HTTP webhooks.
                 </p>
 
-                <h3>⚙️ n8n Workflow (Orchestration)</h3>
-                <p>
+                <h3
+                    class="mt-8 mb-3 flex items-center gap-2 text-xl font-semibold text-cyan-300"
+                >
+                    ⚙️ n8n Workflow (Orchestration)
+                </h3>
+                <p class="mb-4 text-base">
                     n8n acts as the
                     <strong>central orchestrator</strong> - it
                     receives the webhook, triggers the AI agent, waits
@@ -888,8 +917,12 @@
                     (see details below).
                 </p>
 
-                <h3>🤖 AI Agent (LangChain)</h3>
-                <p>
+                <h3
+                    class="mt-8 mb-3 flex items-center gap-2 text-xl font-semibold text-cyan-300"
+                >
+                    🤖 AI Agent (LangChain)
+                </h3>
+                <p class="mb-4 text-base">
                     The agent is built with
                     <strong>LangChain</strong> and uses a
                     <strong>ReAct</strong> (Reason+Act) loop. It
@@ -899,27 +932,39 @@
                     retain conversation history.
                 </p>
 
-                <h3>🧠 OpenAI Chat Model</h3>
-                <p>
-                    The underlying LLM is <code>gpt-4.0-mini</code> -
-                    a fast, cost-effective model that supports
+                <h3
+                    class="mt-8 mb-3 flex items-center gap-2 text-xl font-semibold text-cyan-300"
+                >
+                    🧠 OpenAI Chat Model
+                </h3>
+                <p class="mb-4 text-base">
+                    The underlying LLM is
+                    <code
+                        class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                        >gpt-4.0-mini</code
+                    >
+                    - a fast, cost-effective model that supports
                     <strong>function calling</strong> (tools). The
                     agent uses it for reasoning and generation.
                 </p>
 
-                <h3>🛠️ Tools &amp; Memory</h3>
-                <ul>
-                    <li>
+                <h3
+                    class="mt-8 mb-3 flex items-center gap-2 text-xl font-semibold text-cyan-300"
+                >
+                    🛠️ Tools &amp; Memory
+                </h3>
+                <ul class="mb-4 pl-6">
+                    <li class="mb-1.5">
                         <strong>Date &amp; Time Tool</strong> - a
                         simple function that returns the current
                         timestamp.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <strong>Buffer Window Memory</strong> - keeps
                         the last N conversation turns, giving the
                         agent context across multiple interactions.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <em>In production</em>, you'd replace the
                         in-memory buffer with a persistent store
                         (e.g., Redis, PostgreSQL).
@@ -929,29 +974,33 @@
                 <hr class="my-8 border-0 border-t border-slate-800" />
 
                 <!-- === ARCHITECTURAL PATTERNS === -->
-                <h2>🧩 Architectural Patterns</h2>
+                <h2
+                    class="mb-2 border-b-3 border-slate-800 pb-2.5 text-xl font-bold text-white sm:text-2xl"
+                >
+                    🧩 Architectural Patterns
+                </h2>
 
-                <p>
+                <p class="mb-4 text-base">
                     <span
-                        class="mr-1.5 inline-block rounded-[20px] bg-[#1e4f8a] px-3 text-[0.8rem] leading-[1.8] font-semibold text-white"
+                        class="mr-1.5 inline-block rounded-2xl bg-blue-900 px-3 text-xs leading-loose font-semibold text-white"
                         >E</span
                     >
                     <strong>Event-Driven Architecture</strong> - Slack
                     emits an event (app_mention) that triggers a chain
                     of actions, decoupling the source from processing.
                 </p>
-                <p>
+                <p class="mb-4 text-base">
                     <span
-                        class="mr-1.5 inline-block rounded-[20px] bg-[#1e4f8a] px-3 text-[0.8rem] leading-[1.8] font-semibold text-white"
+                        class="mr-1.5 inline-block rounded-2xl bg-blue-900 px-3 text-xs leading-loose font-semibold text-white"
                         >W</span
                     >
                     <strong>Webhook / HTTP Callback</strong> - Slack
                     pushes data to a predefined n8n endpoint via HTTP
                     POST (a synchronous push model from Slack's side).
                 </p>
-                <p>
+                <p class="mb-4 text-base">
                     <span
-                        class="mr-1.5 inline-block rounded-[20px] bg-[#1e4f8a] px-3 text-[0.8rem] leading-[1.8] font-semibold text-white"
+                        class="mr-1.5 inline-block rounded-2xl bg-blue-900 px-3 text-xs leading-loose font-semibold text-white"
                         >A</span
                     >
                     <strong>AI Agent Pattern (ReAct)</strong> - The
@@ -959,9 +1008,9 @@
                     which tools to call and generate responses, often
                     with memory.
                 </p>
-                <p>
+                <p class="mb-4 text-base">
                     <span
-                        class="mr-1.5 inline-block rounded-[20px] bg-[#1e4f8a] px-3 text-[0.8rem] leading-[1.8] font-semibold text-white"
+                        class="mr-1.5 inline-block rounded-2xl bg-blue-900 px-3 text-xs leading-loose font-semibold text-white"
                         >T</span
                     >
                     <strong>Tool-Calling / Function Calling</strong> -
@@ -969,9 +1018,9 @@
                     retrieve dynamic data (e.g., current time) or
                     perform actions.
                 </p>
-                <p>
+                <p class="mb-4 text-base">
                     <span
-                        class="mr-1.5 inline-block rounded-[20px] bg-[#1e4f8a] px-3 text-[0.8rem] leading-[1.8] font-semibold text-white"
+                        class="mr-1.5 inline-block rounded-2xl bg-blue-900 px-3 text-xs leading-loose font-semibold text-white"
                         >M</span
                     >
                     <strong>Memory Buffer</strong> - A sliding window
@@ -981,15 +1030,12 @@
                 </p>
 
                 <!-- Orchestration toggle (open by default) -->
-                <details
-                    class="my-3 [&[open]_.indicator]:rotate-90"
-                    open
-                >
+                <details class="my-3 group" open>
                     <summary
-                        class="flex cursor-pointer list-none items-center gap-2 py-1 font-semibold text-slate-200 [&::-webkit-details-marker]:hidden"
+                        class="flex cursor-pointer list-none items-center gap-2 py-1 font-semibold text-slate-200 marker:hidden"
                     >
                         <span
-                            class="mr-1.5 inline-block rounded-[20px] bg-[#1e4f8a] px-3 text-[0.8rem] leading-[1.8] font-semibold text-white"
+                            class="mr-1.5 inline-block rounded-2xl bg-blue-900 px-3 text-xs leading-loose font-semibold text-white"
                             >O</span
                         >
                         <strong
@@ -997,91 +1043,165 @@
                         >
                         - n8n as the conductor
                         <span
-                            class="indicator inline-block cursor-pointer text-[1.2rem] leading-none transition-transform before:content-['›']"
-                        ></span>
+                            class="inline-block cursor-pointer text-xl leading-none transition-transform group-open:rotate-90"
+                            >›</span
+                        >
                     </summary>
                     <div
-                        class="my-2 mb-3 rounded-[10px] border-2 border-dashed border-slate-700 bg-slate-900/60 px-5 py-4"
+                        class="my-2 mb-3 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/60 px-5 py-4"
                     >
-                        <p>
+                        <p class="mb-4 text-base">
                             <strong
                                 >Orchestration vs. Choreography - a
                                 quick comparison:</strong
                             >
                         </p>
-                        <table>
+                        <table
+                            class="my-3 w-full border-collapse text-sm sm:text-base"
+                        >
                             <thead>
                                 <tr>
-                                    <th></th>
-                                    <th>Orchestration</th>
-                                    <th>Choreography</th>
+                                    <th
+                                        class="border border-slate-700 bg-slate-800 px-3 py-2 text-left align-top font-semibold"
+                                    ></th>
+                                    <th
+                                        class="border border-slate-700 bg-slate-800 px-3 py-2 text-left align-top font-semibold"
+                                    >
+                                        Orchestration
+                                    </th>
+                                    <th
+                                        class="border border-slate-700 bg-slate-800 px-3 py-2 text-left align-top font-semibold"
+                                    >
+                                        Choreography
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td><b>Analogy</b></td>
-                                    <td>
+                                <tr class="even:bg-slate-800/40">
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        <b>Analogy</b>
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
                                         Conductor leading an orchestra
                                     </td>
-                                    <td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
                                         Dancers reacting to each other
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td><b>Control</b></td>
-                                    <td>
+                                <tr class="even:bg-slate-800/40">
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        <b>Control</b>
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
                                         Centralised - one service
                                         tells others what to do
                                     </td>
-                                    <td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
                                         Decentralised - services react
                                         independently
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td><b>Communication</b></td>
-                                    <td>Can be sync or async</td>
-                                    <td>Can be sync or async</td>
+                                <tr class="even:bg-slate-800/40">
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        <b>Communication</b>
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        Can be sync or async
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        Can be sync or async
+                                    </td>
                                 </tr>
-                                <tr>
-                                    <td><b>Observability</b></td>
-                                    <td>Can use OpenTelemetry</td>
-                                    <td>Can use OpenTelemetry</td>
+                                <tr class="even:bg-slate-800/40">
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        <b>Observability</b>
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        Can use OpenTelemetry
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        Can use OpenTelemetry
+                                    </td>
                                 </tr>
-                                <tr>
-                                    <td><b>Coupling</b></td>
-                                    <td>Tighter</td>
-                                    <td>Loose</td>
+                                <tr class="even:bg-slate-800/40">
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        <b>Coupling</b>
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        Tighter
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        Loose
+                                    </td>
                                 </tr>
-                                <tr>
-                                    <td><b>Scalability</b></td>
-                                    <td>Limited by orchestrator</td>
-                                    <td>
+                                <tr class="even:bg-slate-800/40">
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        <b>Scalability</b>
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
+                                        Limited by orchestrator
+                                    </td>
+                                    <td
+                                        class="border border-slate-700 px-3 py-2 text-left align-top"
+                                    >
                                         Higher (independent scaling)
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
 
-                        <details
-                            class="my-3 [&[open]_.indicator]:rotate-90"
-                        >
+                        <details class="my-3 group">
                             <summary
-                                class="flex cursor-pointer list-none items-center gap-2 py-1 font-semibold text-slate-200 [&::-webkit-details-marker]:hidden"
+                                class="flex cursor-pointer list-none items-center gap-2 py-1 font-semibold text-slate-200 marker:hidden"
                             >
                                 <strong>
                                     ❓ Common FAQs about orchestration
                                     vs. choreography
                                 </strong>
                                 <span
-                                    class="indicator inline-block cursor-pointer text-[1.2rem] leading-none transition-transform before:content-['›']"
-                                ></span>
+                                    class="inline-block cursor-pointer text-xl leading-none transition-transform group-open:rotate-90"
+                                    >›</span
+                                >
                             </summary>
                             <div
-                                class="my-2 mb-3 rounded-[10px] border-2 border-dashed border-slate-700 bg-slate-900/60 px-5 py-4"
+                                class="my-2 mb-3 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/60 px-5 py-4"
                             >
-                                <ul>
-                                    <li>
+                                <ul class="mb-4 pl-6">
+                                    <li class="mb-1.5">
                                         <strong
                                             >Is the API gateway always
                                             the conductor?</strong
@@ -1091,7 +1211,7 @@
                                         aggregation), but it can also
                                         just route requests.
                                     </li>
-                                    <li>
+                                    <li class="mb-1.5">
                                         <strong
                                             >Is choreography just
                                             “orchestration with fewer
@@ -1101,7 +1221,7 @@
                                         <em>who</em> controls the
                                         flow, not how much data moves.
                                     </li>
-                                    <li>
+                                    <li class="mb-1.5">
                                         <strong
                                             >Is choreography only
                                             about pub/sub and
@@ -1112,7 +1232,7 @@
                                         does. REST can be
                                         choreographed too.
                                     </li>
-                                    <li>
+                                    <li class="mb-1.5">
                                         <strong
                                             >Can choreography handle
                                             aggregation?</strong
@@ -1122,7 +1242,7 @@
                                         aggregating data from multiple
                                         services.
                                     </li>
-                                    <li>
+                                    <li class="mb-1.5">
                                         <strong
                                             >Is orchestration
                                             “evil”?</strong
@@ -1133,42 +1253,74 @@
                                         wisely, it's a valid tool.
                                     </li>
                                 </ul>
-                                <p>
+                                <p class="mb-4 text-base">
                                     <strong
                                         >When to use which?</strong
                                     >
                                 </p>
-                                <table>
+                                <table
+                                    class="my-3 w-full border-collapse text-sm sm:text-base"
+                                >
                                     <thead>
                                         <tr>
-                                            <th>Scenario</th>
-                                            <th>Recommendation</th>
+                                            <th
+                                                class="border border-slate-700 bg-slate-800 px-3 py-2 text-left align-top font-semibold"
+                                            >
+                                                Scenario
+                                            </th>
+                                            <th
+                                                class="border border-slate-700 bg-slate-800 px-3 py-2 text-left align-top font-semibold"
+                                            >
+                                                Recommendation
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>
+                                        <tr
+                                            class="even:bg-slate-800/40"
+                                        >
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 Complex UI
                                                 aggregation, strict
                                                 workflows, need for
                                                 auditability
                                             </td>
-                                            <td>Orchestration</td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
+                                                Orchestration
+                                            </td>
                                         </tr>
-                                        <tr>
-                                            <td>
+                                        <tr
+                                            class="even:bg-slate-800/40"
+                                        >
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 Loose coupling, high
                                                 scalability,
                                                 event-driven systems
                                             </td>
-                                            <td>Choreography</td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
+                                                Choreography
+                                            </td>
                                         </tr>
-                                        <tr>
-                                            <td>
+                                        <tr
+                                            class="even:bg-slate-800/40"
+                                        >
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 Most real-world
                                                 systems
                                             </td>
-                                            <td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 <strong>Both</strong>
                                                 - orchestration at the
                                                 edge, choreography in
@@ -1177,60 +1329,98 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                                <p>
+                                <p class="mb-4 text-base">
                                     <strong
                                         >Where does business logic
                                         belong?</strong
                                     >
                                 </p>
-                                <table>
+                                <table
+                                    class="my-3 w-full border-collapse text-sm sm:text-base"
+                                >
                                     <thead>
                                         <tr>
-                                            <th></th>
-                                            <th>
+                                            <th
+                                                class="border border-slate-700 bg-slate-800 px-3 py-2 text-left align-top font-semibold"
+                                            ></th>
+                                            <th
+                                                class="border border-slate-700 bg-slate-800 px-3 py-2 text-left align-top font-semibold"
+                                            >
                                                 Flow Logic
                                                 (Coordination)
                                             </th>
-                                            <th>
+                                            <th
+                                                class="border border-slate-700 bg-slate-800 px-3 py-2 text-left align-top font-semibold"
+                                            >
                                                 Business Logic (Domain
                                                 Rules)
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>What it is</td>
-                                            <td>
+                                        <tr
+                                            class="even:bg-slate-800/40"
+                                        >
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
+                                                What it is
+                                            </td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 The <em>order</em> of
                                                 operations
                                             </td>
-                                            <td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 The
                                                 <em>rules</em> that
                                                 decide outcomes
                                             </td>
                                         </tr>
-                                        <tr>
-                                            <td>Example</td>
-                                            <td>
+                                        <tr
+                                            class="even:bg-slate-800/40"
+                                        >
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
+                                                Example
+                                            </td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 “First check
                                                 inventory, then
                                                 process payment, then
                                                 create order.”
                                             </td>
-                                            <td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 “Does this customer
                                                 have enough credit?”
                                                 “Is the discount
                                                 valid?”
                                             </td>
                                         </tr>
-                                        <tr>
-                                            <td>Where it lives</td>
-                                            <td>
+                                        <tr
+                                            class="even:bg-slate-800/40"
+                                        >
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
+                                                Where it lives
+                                            </td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 In the orchestrator
                                             </td>
-                                            <td>
+                                            <td
+                                                class="border border-slate-700 px-3 py-2 text-left align-top"
+                                            >
                                                 Inside the
                                                 microservices
                                                 themselves
@@ -1242,11 +1432,11 @@
                                     class="my-3 rounded-lg border-l-4 border-l-emerald-500 bg-emerald-950/30 px-5 py-3"
                                 >
                                     <div
-                                        class="mb-1 flex items-center gap-1.5 text-[0.95rem] font-bold text-emerald-300"
+                                        class="mb-1 flex items-center gap-1.5 text-sm font-bold text-emerald-300"
                                     >
                                         ✅ OK
                                     </div>
-                                    <div class="text-[0.95rem]">
+                                    <div class="text-sm">
                                         “If Payment says ‘success',
                                         then call Order Service.”
                                     </div>
@@ -1255,11 +1445,11 @@
                                     class="my-3 rounded-lg border-l-4 border-l-rose-500 bg-rose-950/30 px-5 py-3"
                                 >
                                     <div
-                                        class="mb-1 flex items-center gap-1.5 text-[0.95rem] font-bold text-rose-300"
+                                        class="mb-1 flex items-center gap-1.5 text-sm font-bold text-rose-300"
                                     >
                                         ❌ NOT OK
                                     </div>
-                                    <div class="text-[0.95rem]">
+                                    <div class="text-sm">
                                         “If total order value &gt;
                                         $1000, apply a 10% discount,
                                         recalculate tax, and then call
@@ -1268,9 +1458,10 @@
                                 </div>
                             </div>
                         </details>
-                        <p>
+                        <p class="mb-4 text-base">
                             Ref:
                             <a
+                                class="font-medium text-cyan-400 no-underline hover:underline"
                                 href="https://youtu.be/cYENNwDK2dA?si=CxsxbYbuiuGSR7RB"
                                 target="_blank"
                                 >Mark Richards' “Software Architecture
@@ -1283,28 +1474,30 @@
                 <hr class="my-8 border-0 border-t border-slate-800" />
 
                 <!-- === IMPLEMENTATION IN TRADITIONAL BACKEND === -->
-                <h2>💻 Implementation in Traditional Backend Code</h2>
-                <p>
+                <h2
+                    class="mb-2 border-b-3 border-slate-800 pb-2.5 text-xl font-bold text-white sm:text-2xl"
+                >
+                    💻 Implementation in Traditional Backend Code
+                </h2>
+                <p class="mb-4 text-base">
                     If you were to build this without n8n (e.g., in
                     Node.js or Python), you would:
                 </p>
-                <ul>
-                    <li>
+                <ul class="mb-4 pl-6">
+                    <li class="mb-1.5">
                         <strong>Expose an HTTP endpoint</strong>
                         (Express.js route or Flask view) that Slack's
                         Events API calls.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <strong>Validate the request</strong> using
                         Slack's signing secret to ensure it's
                         legitimate.
                     </li>
-                    <li>
-                        <details
-                            class="my-3 [&[open]_.indicator]:rotate-90"
-                        >
+                    <li class="mb-1.5">
+                        <details class="my-3 group">
                             <summary
-                                class="flex cursor-pointer list-none items-center gap-2 py-1 font-semibold text-slate-200 [&::-webkit-details-marker]:hidden"
+                                class="flex cursor-pointer list-none items-center gap-2 py-1 font-semibold text-slate-200 marker:hidden"
                             >
                                 <strong
                                     >Handle the URL verification
@@ -1312,22 +1505,30 @@
                                 >
                                 (required during setup)
                                 <span
-                                    class="indicator inline-block cursor-pointer text-[1.2rem] leading-none transition-transform before:content-['›']"
-                                ></span>
+                                    class="inline-block cursor-pointer text-xl leading-none transition-transform group-open:rotate-90"
+                                    >›</span
+                                >
                             </summary>
                             <div
-                                class="my-2 mb-3 rounded-[10px] border-2 border-dashed border-slate-700 bg-slate-900/60 px-5 py-4"
+                                class="my-2 mb-3 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/60 px-5 py-4"
                             >
-                                <p>
+                                <p class="mb-4 text-base">
                                     Slack sends a
-                                    <code>url_verification</code>
+                                    <code
+                                        class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                        >url_verification</code
+                                    >
                                     request with a
-                                    <code>challenge</code> field. Your
-                                    app must reply with the exact
-                                    challenge value as plain text.
+                                    <code
+                                        class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                                        >challenge</code
+                                    >
+                                    field. Your app must reply with
+                                    the exact challenge value as plain
+                                    text.
                                 </p>
                                 <div class="code-card">
-                                    <pre><code class="language-javascript">// Example Node.js (Express)
+                                    <pre><code class="language-javascript rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300">// Example Node.js (Express)
 app.post('/slack/events', (req, res) => {
   if (req.body.type === 'url_verification') {
     return res.send(req.body.challenge);  // plain text, not JSON
@@ -1338,73 +1539,110 @@ app.post('/slack/events', (req, res) => {
                             </div>
                         </details>
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <strong>Enqueue the event</strong> to a
                         message queue (e.g., RabbitMQ, AWS SQS) to
                         avoid blocking the HTTP response (Slack
                         expects a quick 200 OK).
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <strong>Process asynchronously</strong> - a
                         worker picks up the event, initializes the
                         LangChain agent with the OpenAI model, and
                         tools.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <strong>Call the agent</strong> with the
                         user's message, wait for the response (may
                         involve multiple LLM calls and tool
                         invocations).
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <strong>Post the response</strong> back to
-                        Slack using <code>chat.postMessage</code> with
-                        the bot token.
+                        Slack using
+                        <code
+                            class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                            >chat.postMessage</code
+                        >
+                        with the bot token.
                     </li>
                 </ul>
 
                 <hr class="my-8 border-0 border-t border-slate-800" />
 
                 <!-- === KEY TECHNICAL DETAILS & LINKS === -->
-                <h2>🔗 Key Technical Details &amp; Resources</h2>
-                <ul>
-                    <li>
+                <h2
+                    class="mb-2 border-b-3 border-slate-800 pb-2.5 text-xl font-bold text-white sm:text-2xl"
+                >
+                    🔗 Key Technical Details &amp; Resources
+                </h2>
+                <ul class="mb-4 pl-6">
+                    <li class="mb-1.5">
                         <a
+                            class="font-medium text-cyan-400 no-underline hover:underline"
                             href="https://docs.slack.dev/apis/events-api"
                             target="_blank"
                             >Slack Events API</a
                         >
                         - requires a public HTTPS endpoint.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <strong>OAuth 2.0 Scopes:</strong>
-                        <code>app_mentions:read</code>,
-                        <code>chat:write</code>,
-                        <code>channels:read</code> (or
-                        <code>groups:read</code> for private
-                        channels).
+                        <code
+                            class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                            >app_mentions:read</code
+                        >,
+                        <code
+                            class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                            >chat:write</code
+                        >,
+                        <code
+                            class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                            >channels:read</code
+                        >
+                        (or
+                        <code
+                            class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                            >groups:read</code
+                        >
+                        for private channels).
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <a
+                            class="font-medium text-cyan-400 no-underline hover:underline"
                             href="https://docs.langchain.com/oss/python/langchain/agents"
                             target="_blank"
                             >LangChain Agents</a
                         >
-                        - supports <code>openai-functions</code> and
-                        <code>zero-shot-react-description</code> agent
-                        types.
+                        - supports
+                        <code
+                            class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                            >openai-functions</code
+                        >
+                        and
+                        <code
+                            class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                            >zero-shot-react-description</code
+                        >
+                        agent types.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <a
+                            class="font-medium text-cyan-400 no-underline hover:underline"
                             href="https://js.langchain.com/docs/modules/memory/"
                             target="_blank"
                             >LangChain Memory</a
                         >
-                        - <code>BufferWindowMemory</code> retains
-                        recent conversation turns.
+                        -
+                        <code
+                            class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm text-cyan-300"
+                            >BufferWindowMemory</code
+                        >
+                        retains recent conversation turns.
                     </li>
-                    <li>
+                    <li class="mb-1.5">
                         <a
+                            class="font-medium text-cyan-400 no-underline hover:underline"
                             href="https://platform.openai.com/docs/api-reference"
                             target="_blank"
                             >OpenAI API</a
