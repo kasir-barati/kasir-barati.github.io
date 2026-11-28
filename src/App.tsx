@@ -4,6 +4,7 @@ import { Navbar, navBarItems } from './components/Navbar.component';
 import { Notification } from './components/Notification.component';
 import { AwsFlashcardsList } from './pages/AwsFlashcardsList.page';
 import { GolangFlashcardsList } from './pages/GolangFlashcardsList.page';
+import { PostgresFlashcardsList } from './pages/PostgresFlashcardsList.page';
 import { ReactFlashcardsList } from './pages/ReactFlashcardsList.page';
 import { ThemeProvider } from './providers/Theme.provider';
 
@@ -53,6 +54,10 @@ function Main() {
                 <Route
                     path="/golang-flashcards"
                     element={<GolangFlashcardsList />}
+                />
+                <Route
+                    path="/postgres-flashcards"
+                    element={<PostgresFlashcardsList />}
                 />
                 <Route
                     path="/react-flashcards"

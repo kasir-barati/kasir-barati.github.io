@@ -1,0 +1,14 @@
+[
+    {
+        "id": "fd02169f-bb27-4fbd-885a-b22ec19e612d",
+        "title": "Connection Pooling",
+        "description": "Every PostgreSQL connection is a process. Why pools exist and what transaction mode in PgBouncer breaks.",
+        "href": "./postgres-flashcards/connection-pooling.html",
+        "tags": [
+            "PostgreSQL",
+            "Production",
+            "Connections",
+            "PgBouncer"
+        ]
+    }
+]

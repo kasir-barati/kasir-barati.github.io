@@ -164,6 +164,13 @@
         "tags": ["Golang", "Cheat Sheet", "Flashcards"]
     },
     {
+        "id": "e9bcf790-4085-4b7a-8e8f-e74c89eff51f",
+        "title": "Postgres Flashcards",
+        "description": "A growing set of bite-sized PostgreSQL gotchas and rules of thumb, each one a quick, shareable flashcard.",
+        "href": "#/postgres-flashcards",
+        "tags": ["PostgreSQL", "Cheat Sheet", "Flashcards"]
+    },
+    {
         "id": "056a3016-9702-4f5e-8a85-d646e23190ff",
         "title": "ReactJS Flashcards",
         "description": "A growing set of bite-sized ReactJS rules of thumb, each one a quick, shareable flashcard.",
