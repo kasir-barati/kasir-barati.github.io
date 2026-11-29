@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>Index Design — Postgres Flashcard</title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <link rel="stylesheet" href="theme.css" />
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script>
+            hljs.highlightAll();
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-slate-950 p-4 text-slate-300 antialiased"
+    >
+        <main
+            class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 max-w-270 flex-col aspect-square overflow-clip rounded-lg border-2 border-sky-800 bg-sky-950 shadow-2xl shadow-sky-950/50"
+            >
+                <header
+                    class="border-b-2 border-sky-600 bg-sky-800 px-6 py-5 text-slate-300"
+                >
+                    <div class="max-w-4xl">
+                        <h1
+                            class="text-4xl font-black tracking-tight text-gray-900"
+                        >
+                            Index the
+                            <span class="text-sky-300">query</span>,
+                            not the columns.
+                        </h1>
+                    </div>
+                </header>
+                <section
+                    class="grid flex-1 grid-cols-2 divide-x divide-sky-800"
+                >
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-rose-300">
+                                <i
+                                    data-lucide="triangle-alert"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-rose-300"
+                                >
+                                    The risk
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    One index per column
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-slate-300"
+                                >
+                                    Separate indexes rarely serve a
+                                    filter and a sort together in an
+                                    application, you also must keep in
+                                    mind that
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >every index slows
+                                        writes</span
+                                    >. So you need to be mindful of
+                                    what you index.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        recent_orders.sql
+                                    </div>
+                                    <pre><code class="language-sql">CREATE INDEX ON orders (user_id);
+CREATE INDEX ON orders (created_at);
+
+SELECT * FROM orders
+WHERE user_id = 123
+ORDER BY created_at DESC
+LIMIT 10;
+
+-- one index filters, then the
+-- rows still have to be sorted</code></pre>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-base leading-normal text-slate-300"
+                            >
+                                <i
+                                    data-lucide="lightbulb"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                ></i>
+                                <span class="text-slate-400">
+                                    You need to
+                                    <a
+                                        href="/observability-tempo-loki-grafana-otel.html"
+                                        class="text-orange-500"
+                                        target="_blank"
+                                        >monitor your app and
+                                        observe</a
+                                    >
+                                    what filters is being used and
+                                    then try to index the fields. But
+                                    if you have a web/mobile
+                                    application you already have some
+                                    ideas as to what needs to be
+                                    indexed.
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-sky-300">
+                                <i
+                                    data-lucide="shield-check"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-sky-300"
+                                >
+                                    The safeguards
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Shape the index like the query
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-base leading-normal text-slate-300"
+                            >
+                                <i
+                                    data-lucide="lightbulb"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                ></i>
+                                <span class="text-slate-400"
+                                    >An index on
+                                    (<code>customer_id</code>,
+                                    <code>created_at</code>) and one
+                                    on (<code>created_at</code>,
+                                    <code>customer_id</code>) contain
+                                    the same columns and behave
+                                    completely differently.
+                                    <a
+                                        href="/observability-tempo-loki-grafana-otel.html"
+                                        class="text-orange-500"
+                                        target="_blank"
+                                        >Learn more</a
+                                    >.</span
+                                >
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Composite</span
+                                    >
+                                    <i
+                                        data-lucide="layers"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-base leading-normal text-slate-300"
+                                >
+                                    Finds one user and reads the rows
+                                    already sorted.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        composite.sql
+                                    </div>
+                                    <pre><code class="language-sql">CREATE INDEX ON orders
+  (user_id, created_at DESC);
+
+SELECT id, title, created_at
+FROM posts
+WHERE user_id = 42
+-- The optimizer proves the ordering for free and skips adding a Sort node.
+-- Only holds when the direction lines up with the index.
+ORDER BY created_at DESC
+LIMIT 10;</code></pre>
+                                </div>
+                                <p
+                                    class="mt-2 text-base leading-normal text-slate-300"
+                                >
+                                    <code>ORDER BY</code> is satisfied
+                                    already, in other words the data
+                                    returned from the
+                                    <code>SELECT</code> query is in
+                                    the desired order.
+                                </p>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Narrowing What goes into the
+                                        Index Key</span
+                                    >
+                                    <i
+                                        data-lucide="funnel"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-base leading-normal text-slate-300"
+                                >
+                                    Aim: keep the index small enough
+                                    that it's worth its write cost.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        targeted.sql
+                                    </div>
+                                    <pre><code class="language-sql">CREATE INDEX idx_pending ON orders (created_at)
+WHERE status = 'pending'; -- Index only the rows you query.
+
+CREATE UNIQUE INDEX idx_email ON users (lower(email)); -- For this particular case you can also go for use citext extension</code></pre>
+                                </div>
+                                <details
+                                    class="mt-2 text-base leading-normal text-slate-300"
+                                >
+                                    <summary>Deep dive...</summary>
+                                    <p>
+                                        E.g. if only 2% of orders are
+                                        pending and your dashboard
+                                        queries exactly those 90% of
+                                        times, the index covers 2% of
+                                        the rows. It's smaller,
+                                        cheaper to maintain, fits in
+                                        cache, and stays fast as the
+                                        table grows.
+                                    </p>
+                                    <p>
+                                        <span class="text-rose-500">
+                                            Don't
+                                        </span>
+                                        index a nullable column's
+                                        <code>NULL</code>s if you
+                                        never search for them, and
+                                        <span class="text-rose-500">
+                                            don't
+                                        </span>
+                                        build an index on a
+                                        low-cardinality flag nobody
+                                        filters on.
+                                    </p>
+                                    <p>
+                                        And when your query filters on
+                                        something derived, index the
+                                        derivation rather than the raw
+                                        column.
+                                        <b>
+                                            The expression in the
+                                            index must match the
+                                            expression in the query
+                                            text.
+                                        </b>
+                                    </p>
+                                </details>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Covering</span
+                                    >
+                                    <i
+                                        data-lucide="package"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-base leading-normal text-slate-300"
+                                >
+                                    <code class="text-sky-200"
+                                        >INCLUDE</code
+                                    >
+                                    enables index-only scans.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        covering.sql
+                                    </div>
+                                    <pre><code class="language-sql">CREATE INDEX ON orders (user_id)
+INCLUDE (total);</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <footer
+                    class="border-t-2 border-sky-600 bg-sky-800 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-sky-950 p-3 text-sky-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-sky-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-2xl font-extrabold leading-snug text-black"
+                            >
+                                Fewer,
+                                <span class="text-sky-300"
+                                    >well shaped</span
+                                >
+                                indexes win.
+                            </p>
+                            <p class="mt-1 text-base text-slate-300">
+                                On live tables use
+                                <code class="text-sky-200"
+                                    >CREATE INDEX CONCURRENTLY</code
+                                >. Index foreign keys yourself.
+                            </p>
+                            <details
+                                class="text-base leading-normal text-slate-300"
+                            >
+                                <summary>Important notes...</summary>
+                                <ul class="ml-8 list-disc">
+                                    <li>
+                                        PostgreSQL does not
+                                        automatically index foreign
+                                        key columns.
+                                    </li>
+                                    <li>
+                                        When you run a plain
+                                        <code>CREATE INDEX</code> on a
+                                        table, PostgreSQL takes a
+                                        <a
+                                            href="https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-TABLES"
+                                            class="text-orange-500"
+                                            target="_blank"
+                                            ><code>SHARE</code>
+                                            lock</a
+                                        >
+                                        on that table for the duration
+                                        of the build. That lock blocks
+                                        all writes
+                                        (<code>INSERT</code>,
+                                        <code>UPDATE</code>,
+                                        <code>DELETE</code>) while the
+                                        index is being built. On a
+                                        small table this is fine, but
+                                        on a large live table in
+                                        production, it can block your
+                                        application for minutes or
+                                        even hours.
+                                        <br />
+                                        This way we do not have to
+                                        block a deploy, but then your
+                                        app
+                                    </li>
+                                </ul>
+                            </details>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/postgres-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-sky-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Postgres Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Postgres Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >PostgreSQL</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Indexes</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Performance</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Query Design</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
