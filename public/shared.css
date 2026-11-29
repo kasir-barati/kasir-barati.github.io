@@ -80,3 +80,15 @@ pre code.hljs {
         transparent 78%
     );
 }
+
+.hljs-ln-numbers {
+    white-space: nowrap;
+    vertical-align: top;
+    text-align: right;
+    user-select: none;
+    color: #64748b;
+}
+
+.hljs-ln td.hljs-ln-numbers {
+    padding-right: 1rem;
+}
