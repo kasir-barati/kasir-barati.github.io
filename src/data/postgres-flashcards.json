@@ -29,5 +29,12 @@
             "Performance",
             "Query Design"
         ]
+    },
+    {
+        "id": "44d1ea3b-dd99-4fd9-af87-9eddab333c4f",
+        "title": "Choosing an Index Type",
+        "description": "B-tree, Hash, GIN, GiST, SP-GiST or BRIN: pick the index that supports your needs.",
+        "href": "/postgres-flashcards/index-types.html",
+        "tags": ["PostgreSQL", "Indexes", "Performance", "GIN"]
     }
 ]
