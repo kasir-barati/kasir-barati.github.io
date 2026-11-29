@@ -4,6 +4,8 @@ pre code.hljs {
     font-size: 0.8rem;
     line-height: 1.6;
     tab-size: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .code-card {
@@ -77,4 +79,16 @@ pre code.hljs {
         #000 25%,
         transparent 78%
     );
+}
+
+.hljs-ln-numbers {
+    white-space: nowrap;
+    vertical-align: top;
+    text-align: right;
+    user-select: none;
+    color: #64748b;
+}
+
+.hljs-ln td.hljs-ln-numbers {
+    padding-right: 1rem;
 }
