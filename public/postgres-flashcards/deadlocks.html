@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>Deadlocks — Postgres Flashcard</title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <link rel="stylesheet" href="theme.css" />
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script>
+            hljs.highlightAll();
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-slate-950 p-4 text-slate-300 antialiased"
+    >
+        <main
+            class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 max-w-270 flex-col aspect-square overflow-clip rounded-lg border-2 border-sky-800 bg-sky-950 shadow-2xl shadow-sky-950/50"
+            >
+                <header
+                    class="border-b-2 border-sky-600 bg-sky-800 px-6 py-5 text-slate-300"
+                >
+                    <div class="max-w-4xl">
+                        <h1
+                            class="text-4xl font-black tracking-tight text-gray-900"
+                        >
+                            Lock in the same
+                            <span class="text-sky-300">order</span>,
+                            every time.
+                        </h1>
+                    </div>
+                </header>
+                <section
+                    class="grid flex-1 grid-cols-2 divide-x divide-sky-800"
+                >
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-rose-300">
+                                <i
+                                    data-lucide="triangle-alert"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-rose-300"
+                                >
+                                    The risk
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Each waits for the other
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-slate-300"
+                                >
+                                    Two or more transactions create a
+                                    circular wait, where each holds a
+                                    lock required by the other. This
+                                    is what we call a
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >deadlock</span
+                                    >.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        request1.sql -- Transfers
+                                        money from account A to
+                                        account B
+                                    </div>
+                                    <pre><code class="language-sql">BEGIN;
+UPDATE accounts SET balance = 100 WHERE id = 'A';
+-- Holds lock on A
+
+UPDATE accounts SET balance = 200 WHERE id = 'B';
+-- Waits for Transaction 2
+COMMIT -- Never reaches this line</code></pre>
+                                </div>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        request2.sql -- Transfers
+                                        money from account B to
+                                        account A
+                                    </div>
+                                    <pre><code class="language-sql">BEGIN;
+UPDATE accounts SET balance = 300 WHERE id = 'B';
+-- Holds lock on B
+
+UPDATE accounts SET balance = 400 WHERE id = 'A';
+-- Waits for Transaction 1
+COMMIT -- Never reaches this line</code></pre>
+                                </div>
+                                <p
+                                    class="text-xl leading-normal text-slate-300"
+                                >
+                                    Imagine our backend received these
+                                    two separately.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-sky-300">
+                                <i
+                                    data-lucide="shield-check"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-sky-300"
+                                >
+                                    The safeguards
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Prevent most, retry the rest
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-base leading-normal text-slate-300"
+                            >
+                                <i
+                                    data-lucide="lightbulb"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                ></i>
+                                <span class="text-slate-400">
+                                    Because infinite waiting is not an
+                                    option, PostgreSQL detects this
+                                    cycle after a
+                                    <code>deadlock_timeout</code>
+                                    (default 1 second) and resolves it
+                                    by aborting one transaction.
+                                </span>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Consistent lock order</span
+                                    >
+                                    <i
+                                        data-lucide="arrow-down-0-1"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    Lock every row you need up front,
+                                    in
+                                    <b>the same order</b> everywhere.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        transfer.sql
+                                    </div>
+                                    <pre><code class="language-sql">BEGIN;
+SELECT id FROM accounts
+WHERE id IN ('A', 'B')
+ORDER BY id
+FOR UPDATE;
+-- now update both rows
+COMMIT;</code></pre>
+                                </div>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Retry and bound the
+                                        wait</span
+                                    >
+                                    <i
+                                        data-lucide="refresh-cw"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    Retry the aborted transaction on
+                                    <a
+                                        href="https://www.postgresql.org/docs/current/errcodes-appendix.html"
+                                        target="_blank"
+                                        class="text-orange-400 underline"
+                                    >
+                                        SQLSTATE
+                                        <code class="text-sky-200">
+                                            40P01</code
+                                        ></a
+                                    >
+                                    In your application.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        query.sql
+                                    </div>
+                                    <pre><code class="language-sql">-- fail instead of waiting in the current session
+SET lock_timeout = '2s';
+
+-- apply the timeout only to a specific transaction
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+-- Operations here will fail if lock wait exceeds 5s
+COMMIT;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <footer
+                    class="border-t-2 border-sky-600 bg-sky-800 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-sky-950 p-3 text-sky-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-sky-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-2xl font-extrabold leading-snug text-black"
+                            >
+                                Same lock order,
+                                <span class="text-sky-300"
+                                    >short</span
+                                >
+                                transactions, and a retry.
+                            </p>
+                            <p class="mt-1 text-base text-slate-300">
+                                Set
+                                <code class="text-sky-200"
+                                    >log_lock_waits = on</code
+                                >
+                                to see who is waiting for whom. And to
+                                monitor deadlocks and current lock
+                                contention, use this query:
+                            </p>
+                            <div class="code-card mt-2">
+                                <div class="code-card-title">
+                                    query.sql
+                                </div>
+                                <pre><code class="language-sql">-- Check cumulative deadlocks for the database
+SELECT datname, deadlocks FROM pg_stat_database WHERE deadlocks > 0;</code></pre>
+                            </div>
+                            <p class="mt-1 text-base text-slate-300">
+                                As previously mentioned you can use
+                                <code>pg_stat_activity</code> view to
+                                monitor and identify the currently
+                                blocked backends
+                            </p>
+                            <div class="code-card mt-2">
+                                <div class="code-card-title">
+                                    query.sql
+                                </div>
+                                <pre><code class="language-sql">SELECT pid, state, wait_event_type, wait_event, left(query, 80)
+FROM pg_stat_activity
+WHERE wait_event_type = 'Lock';</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/postgres-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-sky-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Postgres Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Postgres Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >SQL</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Concurrency</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Locking</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Deadlocks</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>

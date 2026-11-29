@@ -10,5 +10,12 @@
             "Connections",
             "PgBouncer"
         ]
+    },
+    {
+        "id": "4e9867b3-e9fc-4b8f-87ef-53ee85d73691",
+        "title": "Deadlocks",
+        "description": "Two transactions waiting on each other can never finish. Lock rows in a consistent order and retry the one PostgreSQL aborts.",
+        "href": "./postgres-flashcards/deadlocks.html",
+        "tags": ["PostgreSQL", "Concurrency", "Locking", "Deadlocks"]
     }
 ]
