@@ -3,7 +3,7 @@
         "id": "fd02169f-bb27-4fbd-885a-b22ec19e612d",
         "title": "Connection Pooling",
         "description": "Every PostgreSQL connection is a process. Why pools exist and what transaction mode in PgBouncer breaks.",
-        "href": "./postgres-flashcards/connection-pooling.html",
+        "href": "/postgres-flashcards/connection-pooling.html",
         "tags": [
             "PostgreSQL",
             "Production",
@@ -15,7 +15,19 @@
         "id": "4e9867b3-e9fc-4b8f-87ef-53ee85d73691",
         "title": "Deadlocks",
         "description": "Two transactions waiting on each other can never finish. Lock rows in a consistent order and retry the one PostgreSQL aborts.",
-        "href": "./postgres-flashcards/deadlocks.html",
+        "href": "/postgres-flashcards/deadlocks.html",
         "tags": ["PostgreSQL", "Concurrency", "Locking", "Deadlocks"]
+    },
+    {
+        "id": "2490b0ec-00db-4bdd-b22c-327adc957163",
+        "title": "How to Index your DB",
+        "description": "Here you will learn about what you should NOT do and what you should do when indexing your tables.",
+        "href": "/postgres-flashcards/index-design.html",
+        "tags": [
+            "PostgreSQL",
+            "Indexes",
+            "Performance",
+            "Query Design"
+        ]
     }
 ]
