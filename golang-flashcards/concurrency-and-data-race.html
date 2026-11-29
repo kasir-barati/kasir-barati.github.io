@@ -9,41 +9,6 @@
         <meta name="color-scheme" content="dark" />
         <title>Go Concurrency — Golang Flashcard</title>
         <script src="https://cdn.tailwindcss.com"></script>
-        <style>
-            .vertical-tabs {
-                display: flex;
-                flex-direction: row;
-                justify-content: center;
-                gap: 0.75rem;
-                width: 100%;
-            }
-
-            .vertical-tab {
-                justify-content: center;
-                padding: 0.6rem 1rem;
-                border-radius: 0.75rem;
-            }
-
-            @media (min-width: 640px) {
-                .vertical-tabs {
-                    position: sticky;
-                    top: 1rem;
-                    flex-direction: column;
-                    width: auto;
-                    flex-shrink: 0;
-                    z-index: 20;
-                }
-
-                .vertical-tab {
-                    writing-mode: vertical-rl;
-                    text-orientation: mixed;
-                    min-height: 9rem;
-                    width: 3.25rem;
-                    padding: 0.75rem 0.65rem;
-                    border-radius: 0.9rem;
-                }
-            }
-        </style>
         <link
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
@@ -61,7 +26,7 @@
             class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
         >
             <div
-                class="flex w-full min-w-0 max-w-[1080px] flex-col aspect-square overflow-clip rounded-[2rem] border border-slate-800 bg-slate-950 shadow-2xl shadow-cyan-950/30"
+                class="flex w-full min-w-0 max-w-5xl flex-col aspect-square overflow-clip rounded-3xl border border-slate-800 bg-slate-950 shadow-2xl shadow-cyan-950/30"
             >
                 <header
                     class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950 px-8 py-6"
@@ -119,7 +84,7 @@
                             </div>
                             <div>
                                 <p
-                                    class="text-xs font-bold uppercase tracking-[0.2em] text-rose-300"
+                                    class="text-xs font-bold uppercase tracking-widest text-rose-300"
                                 >
                                     The risk
                                 </p>
@@ -178,7 +143,7 @@ func main() {
                             </div>
                             <div>
                                 <p
-                                    class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300"
+                                    class="text-xs font-bold uppercase tracking-widest text-cyan-300"
                                 >
                                     The safeguards
                                 </p>
@@ -212,7 +177,7 @@ func main() {
                                 class="flex items-center justify-between gap-3"
                             >
                                 <span
-                                    class="text-xs font-bold tracking-[0.18em] text-cyan-300"
+                                    class="text-xs font-bold tracking-widest text-cyan-300"
                                     >gochecknoglobals</span
                                 >
                                 <i
@@ -257,7 +222,7 @@ func main() {
                                 class="flex items-center justify-between gap-3"
                             >
                                 <span
-                                    class="text-xs font-bold tracking-[0.18em] text-cyan-300"
+                                    class="text-xs font-bold tracking-widest text-cyan-300"
                                     >Go race detector</span
                                 >
                                 <i
@@ -304,7 +269,7 @@ func main() {
                             </div>
                             <div>
                                 <p
-                                    class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300"
+                                    class="text-xs font-bold uppercase tracking-widest text-cyan-300"
                                 >
                                     Takeaway
                                 </p>

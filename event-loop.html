@@ -9,119 +9,6 @@
         <meta name="color-scheme" content="dark" />
         <title>Node.js Event Loop</title>
         <script src="https://cdn.tailwindcss.com"></script>
-        <style>
-            /* minimal custom – for code & smoothness */
-            .phase-card {
-                transition:
-                    box-shadow 0.2s,
-                    transform 0.1s;
-            }
-
-            .phase-card:hover {
-                box-shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.5);
-                transform: translateY(-1px);
-            }
-
-            code {
-                font-family: 'JetBrains Mono', 'Fira Code', monospace;
-                font-size: 0.9em;
-            }
-
-            .flow-arrow {
-                color: #475569;
-                font-size: 1.5rem;
-                line-height: 1;
-            }
-
-            .badge-micro {
-                background: #1e3a5f;
-                color: #93c5fd;
-            }
-
-            .badge-timer {
-                background: #5f3a1e;
-                color: #fcd34d;
-            }
-
-            .badge-io {
-                background: #1e5f3a;
-                color: #6ee7b7;
-            }
-
-            .badge-check {
-                background: #3b1e5f;
-                color: #c4b5fd;
-            }
-
-            .badge-close {
-                background: #5f1e2e;
-                color: #fca5a5;
-            }
-
-            .badge-next {
-                background: #1e2e5f;
-                color: #a5b4fc;
-            }
-
-            .badge-promise {
-                background: #5f1e4e;
-                color: #f9a8d4;
-            }
-
-            .terminal-output {
-                background: #0b0f17;
-                border: 1px solid #1e293b;
-            }
-
-            .terminal-output .emerald {
-                color: #34d399;
-            }
-
-            .terminal-output .amber {
-                color: #fbbf24;
-            }
-
-            .terminal-output .blue {
-                color: #60a5fa;
-            }
-
-            .terminal-output .pink {
-                color: #f472b6;
-            }
-
-            .terminal-output .yellow {
-                color: #facc15;
-            }
-
-            .terminal-output .violet {
-                color: #a78bfa;
-            }
-
-            .terminal-output .rose {
-                color: #fb7185;
-            }
-
-            .terminal-output .slate {
-                color: #64748b;
-            }
-
-            .terminal-output .cyan {
-                color: #22d3ee;
-            }
-
-            .terminal-output .orange {
-                color: #fb923c;
-            }
-
-            /* Ensure code columns are not stretched */
-            .code-column {
-                align-items: flex-start;
-            }
-
-            .code-column > div {
-                height: auto;
-            }
-        </style>
         <link
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
@@ -162,7 +49,7 @@
                     </h1>
                     <a
                         href="/#/posts"
-                        class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-[0.8rem] font-semibold text-slate-100 no-underline shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-[0_6px_20px_rgba(0,0,0,0.25)] active:translate-y-0 sm:px-[18px] sm:py-2.5 sm:text-[0.95rem]"
+                        class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-100 no-underline shadow-md transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-lg active:translate-y-0 sm:px-4 sm:py-2.5 sm:text-base"
                         title="Go to Posts"
                     >
                         <i
@@ -180,7 +67,7 @@
             <div
                 class="bg-slate-800 rounded-2xl shadow-2xl border border-slate-700/70 p-6 sm:p-8 mb-10"
             >
-                <p class="text-slate-400 text-s mb-5">
+                <p class="text-slate-400 mb-5">
                     Click through the phases. "Next" from the last
                     phase wraps back to the first, that's the loop.
                     Before the loop advances past any callback, not
@@ -198,7 +85,7 @@
 
                 <div
                     id="loop-panel"
-                    class="phase-card w-full rounded-xl px-6 py-6 text-center border transition-colors min-h-[190px] flex flex-col items-center justify-center"
+                    class="w-full rounded-xl px-6 py-6 text-center border transition-colors min-h-48 flex flex-col items-center justify-center hover:-translate-y-px hover:shadow-xl hover:shadow-black/50"
                 ></div>
 
                 <div class="mt-5 flex items-center justify-between">
@@ -210,7 +97,7 @@
                     </button>
                     <span
                         id="loop-counter"
-                        class="text-slate-500 text-s font-mono"
+                        class="text-slate-500 font-mono"
                     ></span>
                     <button
                         id="loop-next"
@@ -229,7 +116,7 @@
                         desc: 'Runs callbacks whose timer has expired. A 0ms setTimeout lands here - not immediately.',
                         bg: 'bg-amber-950/30',
                         border: 'border-amber-800/50',
-                        badge: 'badge-timer',
+                        badge: 'bg-amber-900/60 text-amber-300',
                         subColor: 'text-amber-200/80',
                     },
                     {
@@ -238,7 +125,7 @@
                         desc: 'Executes I/O callbacks. If nothing is ready and no timers are due, the loop can block here waiting for events.',
                         bg: 'bg-emerald-950/30',
                         border: 'border-emerald-800/50',
-                        badge: 'badge-io',
+                        badge: 'bg-emerald-900/60 text-emerald-300',
                         subColor: 'text-emerald-200/80',
                     },
                     {
@@ -247,7 +134,7 @@
                         desc: 'Runs callbacks scheduled with setImmediate, right after the poll phase completes.',
                         bg: 'bg-violet-950/30',
                         border: 'border-violet-800/50',
-                        badge: 'badge-check',
+                        badge: 'bg-violet-900/60 text-violet-300',
                         subColor: 'text-violet-200/80',
                     },
                     {
@@ -256,7 +143,7 @@
                         desc: "Runs 'close' callbacks, e.g. socket.on('close', ...). The final phase before the loop repeats.",
                         bg: 'bg-rose-950/30',
                         border: 'border-rose-800/50',
-                        badge: 'badge-close',
+                        badge: 'bg-red-900/60 text-red-300',
                         subColor: 'text-rose-200/80',
                     },
                 ];
@@ -270,18 +157,18 @@
 
                 function renderLoop() {
                     const p = loopPhases[loopIdx];
-                    loopPanel.className = `phase-card w-full rounded-xl px-6 py-6 text-center border transition-colors min-h-[190px] flex flex-col items-center justify-center ${p.bg} ${p.border}`;
+                    loopPanel.className = `w-full rounded-xl px-6 py-6 text-center border transition-colors min-h-48 flex flex-col items-center justify-center hover:-translate-y-px hover:shadow-xl hover:shadow-black/50 ${p.bg} ${p.border}`;
                     loopPanel.innerHTML = `
                     <div class="mb-5 pb-4 border-b border-slate-700/60 w-full flex items-center justify-center gap-2">
-                        <span class="badge-micro font-bold px-3 py-1 rounded-full text-s">microtasks</span>
-                        <span class="text-slate-400 text-s font-mono">drain fully (nextTick → Promise) before entering the queue</span>
+                        <span class="bg-blue-900/60 text-blue-300 font-bold px-3 py-1 rounded-full">microtasks</span>
+                        <span class="text-slate-400 font-mono">drain fully (nextTick → Promise) before entering the queue</span>
                     </div>
                     <span class="${p.badge} font-bold px-3 py-1 rounded-full text-lg">${p.label}</span>
-                    <span class="block ${p.subColor} mt-2 font-mono text-s">${p.sub}</span>
-                    <p class="text-slate-300 text-s mt-4 max-w-md leading-relaxed">${p.desc}</p>
+                    <span class="block ${p.subColor} mt-2 font-mono">${p.sub}</span>
+                    <p class="text-slate-300 mt-4 max-w-md leading-relaxed">${p.desc}</p>
                     <div class="mt-5 pt-4 border-t border-slate-700/60 w-full flex items-center justify-center gap-2">
-                        <span class="badge-micro font-bold px-3 py-1 rounded-full text-s">microtasks</span>
-                        <span class="text-slate-400 text-s font-mono">drain fully (nextTick → Promise) before the next phase</span>
+                        <span class="bg-blue-900/60 text-blue-300 font-bold px-3 py-1 rounded-full">microtasks</span>
+                        <span class="text-slate-400 font-mono">drain fully (nextTick → Promise) before the next phase</span>
                     </div>
                 `;
                     loopDots.innerHTML = loopPhases
@@ -423,7 +310,7 @@
                 </div>
 
                 <div
-                    class="mt-4 bg-rose-950/30 border-l-4 border-rose-500 rounded-r-xl p-4 text-s text-rose-200"
+                    class="mt-4 bg-rose-950/30 border-l-4 border-rose-500 rounded-r-xl p-4 text-rose-200"
                 >
                     <span class="font-semibold">⏳ When?</span>
                     The close queue runs <strong>after</strong> the
@@ -457,14 +344,14 @@
                     </svg>
                     Snippet
                 </h2>
-                <p class="text-slate-300 text-s mb-5">
+                <p class="text-slate-300 mb-5">
                     Run the demo with the probe preloaded to see each
                     log line annotated with the loop iteration and the
                     phase.
                 </p>
 
                 <div
-                    class="grid grid-cols-1 md:grid-cols-2 gap-5 code-column"
+                    class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start"
                 >
                     <!-- Left: event-loop-demo.js -->
                     <div>
@@ -618,12 +505,12 @@ console.log = (...a) => {
                 >
                     <i
                         data-lucide="terminal"
-                        class="h-10 w-10 text-[#4cd964]"
+                        class="h-10 w-10 text-green-400"
                         stroke-width="3"
                     ></i>
                     Expected Console Output (with probe)
                 </h2>
-                <p class="text-slate-300 text-s mb-4">
+                <p class="text-slate-300 mb-4">
                     Each line is prefixed with the loop iteration
                     <code
                         class="bg-slate-700 px-1.5 py-0.5 rounded text-xs text-slate-200"
@@ -634,29 +521,29 @@ console.log = (...a) => {
                 </p>
 
                 <div
-                    class="terminal-output rounded-xl p-5 text-sm font-mono text-slate-200 overflow-x-auto"
+                    class="bg-slate-950 border border-slate-800 rounded-xl p-5 text-sm font-mono text-slate-200 overflow-x-auto"
                 >
-                    <pre><span class="slate">[iter 0] [sync             ] === Event Loop Order ===</span>
+                    <pre><span class="text-slate-500">[iter 0] [sync             ] === Event Loop Order ===</span>
 
-<span class="slate">[iter 0] [nextTick drain   ] Server listening on port 46159</span>
-<span class="blue">[iter 0] [nextTick drain   ] 1. [Micro] nextTick</span>
-<span class="pink">[iter 0] [microtask drain  ] 2. [Micro] Promise</span>
-<span class="yellow">[iter 0] [TIMER phase      ] 3. [Timer] setTimeout 0ms</span>
-<span class="blue">[iter 0] [nextTick drain   ]    [Micro] nextTick (after timer)</span>
-<span class="pink">[iter 0] [microtask drain  ]    [Micro] Promise (after timer)</span>
+<span class="text-slate-500">[iter 0] [nextTick drain   ] Server listening on port 46159</span>
+<span class="text-blue-400">[iter 0] [nextTick drain   ] 1. [Micro] nextTick</span>
+<span class="text-pink-400">[iter 0] [microtask drain  ] 2. [Micro] Promise</span>
+<span class="text-yellow-400">[iter 0] [TIMER phase      ] 3. [Timer] setTimeout 0ms</span>
+<span class="text-blue-400">[iter 0] [nextTick drain   ]    [Micro] nextTick (after timer)</span>
+<span class="text-pink-400">[iter 0] [microtask drain  ]    [Micro] Promise (after timer)</span>
 
-<span class="violet">[iter 1] [CHECK phase      ] 5. [Check] setImmediate</span>
-<span class="blue">[iter 1] [nextTick drain   ]    [Micro] nextTick (after check)</span>
-<span class="pink">[iter 1] [microtask drain  ]    [Micro] Promise (after check)</span>
+<span class="text-violet-400">[iter 1] [CHECK phase      ] 5. [Check] setImmediate</span>
+<span class="text-blue-400">[iter 1] [nextTick drain   ]    [Micro] nextTick (after check)</span>
+<span class="text-pink-400">[iter 1] [microtask drain  ]    [Micro] Promise (after check)</span>
 
-<span class="cyan">[iter 1] [CHECK phase      ] Closing server...</span>
-<span class="rose">[iter 1] [nextTick drain   ] 8. [Close] server closed</span>
-<span class="blue">[iter 1] [nextTick drain   ]    [Micro] nextTick (after close)</span>
-<span class="pink">[iter 1] [microtask drain  ]    [Micro] Promise (after close)</span>
+<span class="text-cyan-400">[iter 1] [CHECK phase      ] Closing server...</span>
+<span class="text-rose-400">[iter 1] [nextTick drain   ] 8. [Close] server closed</span>
+<span class="text-blue-400">[iter 1] [nextTick drain   ]    [Micro] nextTick (after close)</span>
+<span class="text-pink-400">[iter 1] [microtask drain  ]    [Micro] Promise (after close)</span>
 
-<span class="emerald">[iter 3] [POLL phase (I/O) ] 4. [I/O] fs.readFile</span>
-<span class="blue">[iter 3] [nextTick drain   ]    [Micro] nextTick (after I/O)</span>
-<span class="pink">[iter 3] [microtask drain  ]    [Micro] Promise (after I/O)</span></pre>
+<span class="text-emerald-400">[iter 3] [POLL phase (I/O) ] 4. [I/O] fs.readFile</span>
+<span class="text-blue-400">[iter 3] [nextTick drain   ]    [Micro] nextTick (after I/O)</span>
+<span class="text-pink-400">[iter 3] [microtask drain  ]    [Micro] Promise (after I/O)</span></pre>
                 </div>
 
                 <!-- ===== WHY THE ITERATION GAP ===== -->
@@ -673,12 +560,12 @@ console.log = (...a) => {
                     <p class="text-slate-300 mt-1 leading-relaxed">
                         The sentinel
                         <code
-                            class="bg-slate-800 px-1.5 py-0.5 rounded text-s text-slate-200"
+                            class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200"
                             >setImmediate</code
                         >
                         increments
                         <code
-                            class="bg-slate-800 px-1.5 py-0.5 rounded text-s text-slate-200"
+                            class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200"
                             >iter</code
                         >
                         on <em>every</em> check phase. The file read

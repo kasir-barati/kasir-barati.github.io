@@ -10,41 +10,7 @@
             ReactJS Component Organization - ReactJS Flashcard
         </title>
         <script src="https://cdn.tailwindcss.com"></script>
-        <style>
-            .vertical-tabs {
-                display: flex;
-                flex-direction: row;
-                justify-content: center;
-                gap: 0.75rem;
-                width: 100%;
-            }
-
-            .vertical-tab {
-                justify-content: center;
-                padding: 0.6rem 1rem;
-                border-radius: 0.75rem;
-            }
-
-            @media (min-width: 640px) {
-                .vertical-tabs {
-                    position: sticky;
-                    top: 1rem;
-                    flex-direction: column;
-                    width: auto;
-                    flex-shrink: 0;
-                    z-index: 20;
-                }
-
-                .vertical-tab {
-                    writing-mode: vertical-rl;
-                    text-orientation: mixed;
-                    min-height: 9rem;
-                    width: 3.25rem;
-                    padding: 0.75rem 0.65rem;
-                    border-radius: 0.9rem;
-                }
-            }
-        </style>
+        <link rel="stylesheet" href="../shared.css" />
     </head>
     <body
         class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex items-start justify-center gap-4 p-4 font-sans"
@@ -96,7 +62,7 @@
                                     Small apps
                                 </p>
                                 <pre
-                                    class="text-[11px] leading-tight text-slate-300 font-mono"
+                                    class="text-xs leading-tight text-slate-300 font-mono"
                                 >
 └── components/
     ├── Button.jsx
@@ -123,7 +89,7 @@
                                     >
                                 </p>
                                 <pre
-                                    class="text-[11px] leading-tight text-slate-300 font-mono"
+                                    class="text-xs leading-tight text-slate-300 font-mono"
                                 >
 └── features/
     ├── auth/
@@ -159,7 +125,7 @@
                                     of the whole app
                                 </p>
                                 <pre
-                                    class="text-[11px] leading-tight text-slate-300 font-mono"
+                                    class="text-xs leading-tight text-slate-300 font-mono"
                                 >
 └── atoms/
 └── molecules/
@@ -212,12 +178,12 @@
                                         >Shared vs local</b
                                     >:
                                     <code
-                                        class="text-[11px] bg-slate-700/70 text-indigo-200 px-1 rounded"
+                                        class="text-xs bg-slate-700/70 text-indigo-200 px-1 rounded"
                                         >components/</code
                                     >
                                     vs
                                     <code
-                                        class="text-[11px] bg-slate-700/70 text-indigo-200 px-1 rounded"
+                                        class="text-xs bg-slate-700/70 text-indigo-200 px-1 rounded"
                                         >features/x/</code
                                     >.</span
                                 >
@@ -229,11 +195,11 @@
                                         >Naming</b
                                     >:
                                     <code
-                                        class="text-[11px] bg-slate-700/70 text-indigo-200 px-1 rounded"
+                                        class="text-xs bg-slate-700/70 text-indigo-200 px-1 rounded"
                                         >PascalCase.jsx</code
                                     >,
                                     <code
-                                        class="text-[11px] bg-slate-700/70 text-indigo-200 px-1 rounded"
+                                        class="text-xs bg-slate-700/70 text-indigo-200 px-1 rounded"
                                         >useX.js</code
                                     >.</span
                                 >
@@ -250,9 +216,7 @@
                         >
                             💡 Why It Matters
                         </h2>
-                        <div
-                            class="grid grid-cols-2 gap-2 text-[12px]"
-                        >
+                        <div class="grid grid-cols-2 gap-2 text-xs">
                             <div
                                 class="rounded-lg bg-amber-500/10 border border-amber-500/30 px-2 py-1.5 text-amber-100"
                             >
