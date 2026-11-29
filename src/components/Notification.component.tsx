@@ -14,7 +14,7 @@ export function Notification() {
     );
     const dispatch = useAppDispatch();
     const handleClose = (
-        _event: Event | React.SyntheticEvent<any, Event>,
+        _event: unknown,
         reason?: SnackbarCloseReason,
     ) => {
         if (reason === 'clickaway') {

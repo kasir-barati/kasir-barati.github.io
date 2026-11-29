@@ -1,6 +1,7 @@
 import { Box, CssBaseline } from '@mui/material';
 import { HashRouter, Route, Routes, useLocation } from 'react-router';
-import { Navbar, navBarItems } from './components/Navbar.component';
+import { Navbar } from './components/Navbar.component';
+import { navBarItems } from './components/navbar.items';
 import { Notification } from './components/Notification.component';
 import { AwsFlashcardsList } from './pages/AwsFlashcardsList.page';
 import { GolangFlashcardsList } from './pages/GolangFlashcardsList.page';

@@ -13,13 +13,14 @@ import { searchPosts } from '../utils/postsSearch';
 export function PostList() {
     const [searchParams] = useSearchParams();
     const query = searchParams.get('q') ?? '';
-    const [filteredPosts, setFilteredPosts] = useState(posts);
-    const [isSearching, setIsSearching] = useState(false);
+    const [search, setSearch] = useState({
+        query: '',
+        results: posts,
+    });
+    const isSearching = search.query !== query;
 
     useEffect(() => {
         let isCurrent = true;
-        setIsSearching(true);
-
         const searchTargets = query.trim()
             ? [
                   ...posts,
@@ -32,8 +33,7 @@ export function PostList() {
 
         searchPosts(searchTargets, query).then((results) => {
             if (isCurrent) {
-                setFilteredPosts(results);
-                setIsSearching(false);
+                setSearch({ query, results });
             }
         });
 
@@ -49,7 +49,7 @@ export function PostList() {
             return <Typography>Searching...</Typography>;
         }
 
-        if (query && filteredPosts.length === 0) {
+        if (query && search.results.length === 0) {
             return (
                 <Typography>
                     No posts found for &quot;{query}&quot;
@@ -59,7 +59,7 @@ export function PostList() {
 
         return (
             <EntryList
-                entries={filteredPosts}
+                entries={search.results}
                 actionLabel="Read more"
             />
         );
