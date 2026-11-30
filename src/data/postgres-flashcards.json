@@ -36,5 +36,17 @@
         "description": "B-tree, Hash, GIN, GiST, SP-GiST or BRIN: pick the index that supports your needs.",
         "href": "/postgres-flashcards/index-types.html",
         "tags": ["PostgreSQL", "Indexes", "Performance", "GIN"]
+    },
+    {
+        "id": "f3bc9317-6193-4348-b7fe-99403d9bc41d",
+        "title": "Transaction Isolation Levels",
+        "description": "How a payout job loses money when data changes between statements, and which PostgreSQL isolation level prevents it.",
+        "href": "/postgres-flashcards/isolation-levels.html",
+        "tags": [
+            "PostgreSQL",
+            "Transactions",
+            "Isolation",
+            "Concurrency"
+        ]
     }
 ]

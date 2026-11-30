@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>
+            Transaction Isolation Levels — Postgres Flashcard
+        </title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <link rel="stylesheet" href="theme.css" />
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
+            integrity="sha384-6rHCa21MIzRgy01wZnsoz1V0fjZjOvXWb6egWWI/pJpsBUhzWV5B7uQZYDsRabbI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+            hljs.initLineNumbersOnLoad();
+        </script>
+        <script type="module">
+            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.esm.min.mjs';
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: 'dark',
+                sequence: {
+                    mirrorActors: false,
+                    actorMargin: 20,
+                    width: 110,
+                },
+            });
+            // Mermaid cannot measure text inside a closed <details>
+            document.querySelectorAll('details').forEach((details) =>
+                details.addEventListener('toggle', () =>
+                    mermaid.run({
+                        nodes: details.querySelectorAll('.mermaid'),
+                    }),
+                ),
+            );
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-slate-950 p-4 text-slate-300 antialiased"
+    >
+        <main
+            class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 max-w-270 flex-col aspect-square overflow-clip rounded-lg border-2 border-sky-800 bg-sky-950 shadow-2xl shadow-sky-950/50"
+            >
+                <header
+                    class="border-b-2 border-sky-600 bg-sky-800 px-6 py-5 text-slate-300"
+                >
+                    <div class="max-w-4xl">
+                        <h1
+                            class="text-4xl font-black tracking-tight text-gray-900"
+                        >
+                            You paid out 100 and marked
+                            <span class="text-sky-300">150</span> as
+                            paid.
+                        </h1>
+                    </div>
+                </header>
+                <section
+                    class="grid min-h-0 flex-1 grid-cols-2 grid-rows-1 divide-x divide-sky-800"
+                >
+                    <article
+                        class="flex min-w-0 flex-col overflow-y-auto"
+                    >
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-rose-300">
+                                <i
+                                    data-lucide="triangle-alert"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-rose-300"
+                                >
+                                    The risk
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    The data moves mid-payout
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-slate-300"
+                                >
+                                    A payout job records what a
+                                    merchant is owed, then marks those
+                                    payments as paid. A customer pays
+                                    in between.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        payout_read_committed.sql
+                                    </div>
+                                    <pre><code class="language-sql">BEGIN;
+INSERT INTO payouts (merchant_id, amount)
+SELECT merchant_id, sum(amount)
+FROM payments
+WHERE merchant_id = 7 AND paid_out = false
+GROUP BY merchant_id; -- records 100
+
+-- new payment of 50 for merchant 7 commits
+
+UPDATE payments SET paid_out = true
+WHERE merchant_id = 7
+  AND paid_out = false; -- marks 150
+COMMIT;</code></pre>
+                                </div>
+                                <p
+                                    class="mt-3 text-lg leading-normal text-slate-300"
+                                >
+                                    Each statement sees whatever was
+                                    committed before it started, so
+                                    the
+                                    <code class="text-rose-300"
+                                        >UPDATE</code
+                                    >
+                                    catches a row the
+                                    <code class="text-rose-300"
+                                        >SELECT</code
+                                    >
+                                    never summed (a
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >phantom read</span
+                                    >). The merchant loses 50, with no
+                                    error.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                    <article
+                        class="flex min-w-0 flex-col overflow-y-auto"
+                    >
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-sky-300">
+                                <i
+                                    data-lucide="shield-check"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-sky-300"
+                                >
+                                    The safeguards
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Give the payout one snapshot
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >One snapshot for all
+                                        statements</span
+                                    ><i
+                                        data-lucide="camera"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <div class="code-card mt-3">
+                                    <div class="code-card-title">
+                                        payout_repeatable_committed.sql
+                                    </div>
+                                    <pre><code class="language-sql">BEGIN ISOLATION LEVEL REPEATABLE READ;
+-- same two statements
+COMMIT;</code></pre>
+                                </div>
+                                <p
+                                    class="mt-3 text-lg leading-normal text-slate-300"
+                                >
+                                    The
+                                    <code class="text-sky-200"
+                                        >UPDATE</code
+                                    >
+                                    only sees the rows the
+                                    <code class="text-sky-200"
+                                        >SELECT</code
+                                    >
+                                    saw. The new 50 stays unpaid and
+                                    goes into the next payout.
+                                </p>
+                            </div>
+                            <div class="px-4 py-3">
+                                <details
+                                    class="text-base leading-normal text-slate-300"
+                                >
+                                    <summary
+                                        class="cursor-pointer font-semibold"
+                                    >
+                                        Alternative solution: why not
+                                        just filter by a time range
+                                        instead of
+                                        <code class="text-sky-300"
+                                            >REPEATABLE READ</code
+                                        >?
+                                    </summary>
+                                    <p class="mt-2">
+                                        The idea: only pay what was
+                                        created before midnight, so
+                                        newer payments cannot slip in.
+                                        One still can, because
+                                        <code class="text-sky-200"
+                                            >now()</code
+                                        >
+                                        returns when the transaction
+                                        <b>started</b>, not when it
+                                        committed.
+                                    </p>
+                                    <pre class="mermaid mt-2">
+                                sequenceDiagram
+                                    participant C as Checkout
+                                    participant DB as Postgres
+                                    participant J as Payout job
+                                    Note over C: Feb 28, 23:59
+                                    C->>DB: BEGIN, INSERT 50
+                                    Note over C,DB: created_at = Feb 28, 23:59
+                                    Note over J: Mar 1, 00:01
+                                    J->>DB: BEGIN, SUM created_at &lt; Mar 1
+                                    DB-->>J: 100 (50 not committed yet)
+                                    C->>DB: COMMIT
+                                    J->>DB: UPDATE created_at &lt; Mar 1
+                                    DB-->>J: marks 150 as paid
+                                    J->>DB: COMMIT
+                                                                    </pre>
+                                    <p class="mt-2">
+                                        Fix: mark the rows first, then
+                                        sum only the rows that were
+                                        marked.
+                                        <a
+                                            href="https://www.postgresql.org/docs/current/dml-returning.html"
+                                            class="text-orange-500"
+                                            target="_blank"
+                                        >
+                                            <code>RETURNING</code>
+                                        </a>
+                                        passes them to the
+                                        <code class="text-sky-200"
+                                            >INSERT</code
+                                        >. This is safe under Read
+                                        Committed.
+                                    </p>
+                                    <div class="code-card mt-2">
+                                        <div class="code-card-title">
+                                            payout.sql
+                                        </div>
+                                        <pre><code class="language-sql">WITH paid AS (
+  UPDATE payments SET paid_out = true
+  WHERE merchant_id = 7 AND paid_out = false
+  RETURNING merchant_id, amount
+)
+INSERT INTO payouts (merchant_id, amount)
+SELECT merchant_id, sum(amount)
+FROM paid
+GROUP BY merchant_id;</code></pre>
+                                    </div>
+                                </details>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >What each level sees</span
+                                    ><i
+                                        data-lucide="eye"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    <a
+                                        href="https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED"
+                                        class="underline font-semibold text-orange-500"
+                                    >
+                                        <span>Read Committed</span></a
+                                    >: a new snapshot for every
+                                    statement.
+                                    <b>The default isolation level</b
+                                    >.
+                                </p>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    <a
+                                        href="https://www.postgresql.org/docs/current/transaction-iso.html#XACT-REPEATABLE-READ"
+                                        class="underline font-semibold text-orange-500"
+                                    >
+                                        <span
+                                            >Repeatable Read</span
+                                        ></a
+                                    >: one snapshot, taken at the
+                                    first query.
+                                </p>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    <a
+                                        href="https://www.postgresql.org/docs/current/transaction-iso.html#XACT-SERIALIZABLE"
+                                        class="underline font-semibold text-orange-500"
+                                    >
+                                        <span>Serializable</span></a
+                                    >: the strictest transaction
+                                    isolation. It guarantees that any
+                                    set of concurrently committed
+                                    transactions produces the same
+                                    effect as running them one at a
+                                    time in some serial order
+                                </p>
+                            </div>
+                            <div class="px-4 py-3">
+                                <details
+                                    class="text-base leading-normal text-slate-300"
+                                >
+                                    <summary
+                                        class="cursor-pointer font-semibold"
+                                    >
+                                        Side note: how do you actually
+                                        send the money?
+                                    </summary>
+                                    <p class="mt-2">
+                                        Never call the bank inside
+                                        this transaction: a rollback
+                                        cannot undo the transfer, and
+                                        a retry could send it twice.
+                                    </p>
+                                    <p class="mt-2">
+                                        Use the
+                                        <a
+                                            href="https://dev.to/kasir-barati/rabbitmq-consumer-as-a-separate-worker-service-adc"
+                                            target="_blank"
+                                            class="text-orange-500 underline"
+                                            >outbox pattern</a
+                                        >: in the same transaction,
+                                        also insert a message into an
+                                        <code class="text-sky-200"
+                                            >outbox</code
+                                        >
+                                        table. A worker sends it after
+                                        commit, with the payout ID as
+                                        an idempotency key since a
+                                        message can be delivered more
+                                        than once.
+                                    </p>
+                                </details>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <footer
+                    class="border-t-2 border-sky-600 bg-sky-800 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-sky-950 p-3 text-sky-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-sky-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-2xl font-extrabold leading-snug text-black"
+                            >
+                                Statements that must agree need one
+                                <span class="text-sky-300"
+                                    >snapshot</span
+                                >.
+                            </p>
+                            <p class="mt-1 text-base text-slate-300">
+                                Reading a row does not lock it. But
+                                you can also opt for using
+                                <code>RETURNING</code> clause in your
+                                query.
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/postgres-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-sky-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Postgres Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Postgres Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Consistency</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Transactions</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Isolation</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Concurrency</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
