@@ -3,12 +3,8 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { EntryList } from '../components/EntryList.component';
 import { Page } from '../components/Page.component';
-import awsFlashcards from '../data/aws-flashcards.json';
-import designPatterns from '../data/design-patterns.json';
-import golangFlashcards from '../data/golang-flashcards.json';
+import { collections } from '../data/collections';
 import posts from '../data/posts.json';
-import postgresFlashcards from '../data/postgres-flashcards.json';
-import reactFlashcards from '../data/react-flashcards.json';
 import { searchPosts } from '../utils/postsSearch';
 
 export function PostList() {
@@ -25,11 +21,7 @@ export function PostList() {
         const searchTargets = query.trim()
             ? [
                   ...posts,
-                  ...awsFlashcards,
-                  ...designPatterns,
-                  ...golangFlashcards,
-                  ...postgresFlashcards,
-                  ...reactFlashcards,
+                  ...collections.flatMap(({ entries }) => entries),
               ]
             : posts;
 

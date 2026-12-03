@@ -1,13 +1,10 @@
 import { Box, CssBaseline } from '@mui/material';
 import { HashRouter, Route, Routes, useLocation } from 'react-router';
+import { collections } from './data/collections';
 import { Navbar } from './components/Navbar.component';
 import { navBarItems } from './components/navbar.items';
 import { Notification } from './components/Notification.component';
-import { AwsFlashcardsList } from './pages/AwsFlashcardsList.page';
-import { DesignPatternsList } from './pages/DesignPatternsList.page';
-import { GolangFlashcardsList } from './pages/GolangFlashcardsList.page';
-import { PostgresFlashcardsList } from './pages/PostgresFlashcardsList.page';
-import { ReactFlashcardsList } from './pages/ReactFlashcardsList.page';
+import { CollectionList } from './pages/CollectionList.page';
 import { ThemeProvider } from './providers/Theme.provider';
 
 function App() {
@@ -49,26 +46,13 @@ function Main() {
                         element={navBarItem.component}
                     />
                 ))}
-                <Route
-                    path="/aws-flashcards"
-                    element={<AwsFlashcardsList />}
-                />
-                <Route
-                    path="/design-patterns"
-                    element={<DesignPatternsList />}
-                />
-                <Route
-                    path="/golang-flashcards"
-                    element={<GolangFlashcardsList />}
-                />
-                <Route
-                    path="/postgres-flashcards"
-                    element={<PostgresFlashcardsList />}
-                />
-                <Route
-                    path="/react-flashcards"
-                    element={<ReactFlashcardsList />}
-                />
+                {collections.map((collection) => (
+                    <Route
+                        key={collection.path}
+                        path={collection.path}
+                        element={<CollectionList {...collection} />}
+                    />
+                ))}
             </Routes>
         </Box>
     );
