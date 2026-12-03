@@ -61,18 +61,6 @@
         ]
     },
     {
-        "id": "0b14315b-0536-4e3f-9510-72ec60d37326",
-        "title": "Webhooks Architecture in n8n",
-        "description": "Webhooks are an essential part of modern integration strategies. In this post, we'll explore how to design and implement webhooks and how they are implemented in n8n.",
-        "href": "/webhooks-n8n.html",
-        "tags": [
-            "n8n",
-            "webhook",
-            "Architecture",
-            "Event-Driven Architecture"
-        ]
-    },
-    {
         "id": "ebaaac93-b703-4bdd-afb6-e57952b3b94b",
         "title": "OpenTelemetry Observability Stack",
         "description": "A visual diagram of an OpenTelemetry Observability Stack illustrating the flow of telemetry data from a backend application through an OpenTelemetry Collector, which processes and forwards logs to Loki and traces to Tempo.",
@@ -85,18 +73,6 @@
             "Tempo",
             "Logs",
             "Traces"
-        ]
-    },
-    {
-        "id": "141aff99-91b0-4468-897e-3ece80042f12",
-        "title": "Event Loop",
-        "description": "An interactive guide to the NodeJS Event Loop, visualizing how it executes codes in order.",
-        "href": "/event-loop.html",
-        "tags": [
-            "Node.js",
-            "Event Loop",
-            "Design Pattern",
-            "JavaScript"
         ]
     },
     {
@@ -124,20 +100,6 @@
         ]
     },
     {
-        "id": "141aff994e599985-a4d4-4def-bc05-7ae71c778d3f",
-        "title": "DDD, CQRS, and Modular Architecture in NestJS",
-        "description": "A practical guide to building maintainable, scalable NestJS applications by separating business logic from technical concerns through domain-driven design, clean architecture, and CQRS. Learn how to model aggregates and value objects, implement ports and adapters, handle errors across layers. I also wrote about how to decide when CQRS actually earns its keep. This is especially invaluable when using LLMs and coding agents since if you do not know what you should use then LLM will do that for you and I would say that is a very bad place to be.",
-        "href": "/ddd-clean-architecture-cqrs.html",
-        "tags": [
-            "System Design",
-            "DDD",
-            "CQRS",
-            "Scalability",
-            "Maintainability",
-            "NestJS"
-        ]
-    },
-    {
         "id": "95b32afc-cfe5-40e4-8091-3a345187827d",
         "title": "ACID vs. BASE",
         "description": "A concise overview of ACID vs BASE database models, explaining their trade-offs in consistency, availability, scalability, and reliability, with CAP theorem, real-world examples, and practical guidance on when each approach fits best.",
@@ -155,6 +117,13 @@
         "description": "A growing set of bite-sized AWS gotchas and rules of thumb, each one a quick, shareable flashcard with an optional deep dive.",
         "href": "#/aws-flashcards",
         "tags": ["AWS", "Cheat Sheet", "Flashcards"]
+    },
+    {
+        "id": "7c1f0e5a-3b94-4d62-9a8e-2d6b5f1c4e07",
+        "title": "Design Patterns",
+        "description": "Guides on design patterns and architecture: DDD, CQRS, webhooks, ...",
+        "href": "#/design-patterns",
+        "tags": ["Design Patterns", "Architecture"]
     },
     {
         "id": "1173230c-f622-4cbb-84e5-aafdc43a709c",

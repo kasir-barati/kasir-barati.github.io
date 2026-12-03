@@ -1,0 +1,40 @@
+[
+    {
+        "id": "0b14315b-0536-4e3f-9510-72ec60d37326",
+        "title": "Webhooks Architecture in n8n",
+        "description": "Webhooks are an essential part of modern integration strategies. In this post, we'll explore how to design and implement webhooks and how they are implemented in n8n.",
+        "href": "/design-patterns/webhooks-n8n.html",
+        "tags": [
+            "n8n",
+            "webhook",
+            "Architecture",
+            "Event-Driven Architecture"
+        ]
+    },
+    {
+        "id": "141aff99-91b0-4468-897e-3ece80042f12",
+        "title": "Event Loop",
+        "description": "An interactive guide to the NodeJS Event Loop, visualizing how it executes codes in order.",
+        "href": "/design-patterns/event-loop.html",
+        "tags": [
+            "Node.js",
+            "Event Loop",
+            "Design Pattern",
+            "JavaScript"
+        ]
+    },
+    {
+        "id": "141aff994e599985-a4d4-4def-bc05-7ae71c778d3f",
+        "title": "DDD, CQRS, and Modular Architecture in NestJS",
+        "description": "A practical guide to building maintainable, scalable NestJS applications by separating business logic from technical concerns through domain-driven design, clean architecture, and CQRS. Learn how to model aggregates and value objects, implement ports and adapters, handle errors across layers. I also wrote about how to decide when CQRS actually earns its keep. This is especially invaluable when using LLMs and coding agents since if you do not know what you should use then LLM will do that for you and I would say that is a very bad place to be.",
+        "href": "/design-patterns/ddd-clean-architecture-cqrs.html",
+        "tags": [
+            "System Design",
+            "DDD",
+            "CQRS",
+            "Scalability",
+            "Maintainability",
+            "NestJS"
+        ]
+    }
+]

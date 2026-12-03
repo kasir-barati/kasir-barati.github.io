@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router';
 import { EntryList } from '../components/EntryList.component';
 import { Page } from '../components/Page.component';
 import awsFlashcards from '../data/aws-flashcards.json';
+import designPatterns from '../data/design-patterns.json';
 import golangFlashcards from '../data/golang-flashcards.json';
 import posts from '../data/posts.json';
 import postgresFlashcards from '../data/postgres-flashcards.json';
@@ -25,6 +26,7 @@ export function PostList() {
             ? [
                   ...posts,
                   ...awsFlashcards,
+                  ...designPatterns,
                   ...golangFlashcards,
                   ...postgresFlashcards,
                   ...reactFlashcards,
