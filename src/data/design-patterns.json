@@ -36,5 +36,18 @@
             "Maintainability",
             "NestJS"
         ]
+    },
+    {
+        "id": "e1da68bd-76ea-4ec0-9d9c-ab61f90461c8",
+        "title": "Errors Are Values",
+        "description": "When the first time I read the book The Pragmatic Programmer, 20th Anniversary Edition the first time I really did not think I would someday get to write about it. But yes. You must start learning Golang and then that would for sure change how you code in JavaScript and NodeJS. You would stop thinking what is the norm in JS and start thinking how was I even developing applications in JS. Sometimes I hear people say error handling in Golang is too verbose. But honestly I like the verbosity over having a codebase which is hard to predict how it will behave in production.",
+        "href": "/design-patterns/errors-are-values.html",
+        "tags": [
+            "System Design",
+            "Exception Handling",
+            "NodeJS",
+            "JavaScript",
+            "Typescript"
+        ]
     }
 ]

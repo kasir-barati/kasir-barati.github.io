@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>Errors Are Values</title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <style>
+            .code-card {
+                border-color: var(--color-emerald-800);
+                border-radius: 0.375rem;
+            }
+
+            .code-card-title {
+                border-color: var(--color-emerald-800);
+                color: var(--color-lime-300);
+                font-size: 0.875rem;
+            }
+
+            pre code.hljs {
+                border-radius: 0.375rem;
+                font-size: 0.875rem;
+                line-height: 1.5;
+            }
+
+            .code-card pre code.hljs {
+                border-radius: 0;
+            }
+
+            .vertical-tab {
+                border-radius: 0.375rem;
+            }
+
+            .vertical-tabs {
+                flex-wrap: wrap;
+            }
+        </style>
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
+            integrity="sha384-6rHCa21MIzRgy01wZnsoz1V0fjZjOvXWb6egWWI/pJpsBUhzWV5B7uQZYDsRabbI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+            hljs.initLineNumbersOnLoad();
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-neutral-950 p-4 text-emerald-100 antialiased"
+    >
+        <main
+            class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 max-w-270 flex-col md:aspect-square overflow-clip rounded-lg border-2 border-emerald-800 bg-emerald-950 shadow-2xl shadow-emerald-950/50"
+            >
+                <header
+                    class="border-b-2 border-lime-400 bg-emerald-900 px-6 py-5"
+                >
+                    <div
+                        class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+                    >
+                        <h1
+                            class="text-3xl font-black tracking-tight text-white md:text-4xl"
+                        >
+                            🚫 Stop throwing.
+                            <span class="text-red-500">Errors</span>
+                            ARE
+                            <span class="text-sky-500">values</span>.
+                        </h1>
+                    </div>
+                </header>
+
+                <section
+                    class="grid flex-1 grid-cols-1 divide-y divide-emerald-800 md:grid-cols-2 md:divide-x md:divide-y-0"
+                >
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-emerald-800 bg-emerald-900/60 px-4 py-3"
+                        >
+                            <div class="text-rose-300">
+                                <i
+                                    data-lucide="bomb"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-rose-300"
+                                >
+                                    Before
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-emerald-50"
+                                >
+                                    Failure is invisible
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-emerald-800 border-b border-emerald-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-emerald-100"
+                                >
+                                    Throwing, or collapsing to
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >undefined</span
+                                    >, hides the
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >reason</span
+                                    >
+                                    from the caller.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        app.ts (before)
+                                    </div>
+                                    <pre><code class="language-typescript">const users = await fetchUsers()
+  .catch(() =&gt; undefined);
+if (!users) {
+  showMessage(root, 'Could not load.');
+  return;
+}</code></pre>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-lg leading-normal"
+                            >
+                                <i
+                                    data-lucide="triangle-alert"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                ></i>
+                                <span class="text-emerald-200">
+                                    Nothing in the signature says it
+                                    can fail, and a missing 404 looks
+                                    the same as a network error.
+                                    <br />
+                                </span>
+                            </div>
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-lg leading-normal"
+                            >
+                                <i
+                                    data-lucide="bug"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-green-500"
+                                ></i>
+                                <span class="text-emerald-200">
+                                    As you can see here we just did
+                                    not have to chain calls (learn
+                                    more
+                                    <a
+                                        href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining"
+                                        target="_blank"
+                                        class="text-blue-500"
+                                        >here</a
+                                    >
+                                    and
+                                    <a
+                                        href="https://javascript.info/task/chain-calls"
+                                        target="_blank"
+                                        class="text-blue-500"
+                                        >here</a
+                                    >) Building a
+                                    <b>robust application</b> is not
+                                    gonna be easy, you have to think
+                                    about:
+                                    <br />
+                                    <ul class="list-disc ml-8">
+                                        <li>
+                                            Distinguish which call
+                                            chain failed.
+                                        </li>
+                                        <li>Recovery failure.</li>
+                                        <li>Logging.</li>
+                                        <li>Testing.</li>
+                                    </ul>
+                                </span>
+                            </div>
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-lg leading-normal"
+                            >
+                                <i
+                                    data-lucide="ban"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-red-500"
+                                ></i>
+                                <span class="text-emerald-200">
+                                    Even wrapping your call with
+                                    <code>try...catch</code> block is
+                                    not helpful. In fact that one just
+                                    adds indentation and makes the
+                                    code harder to read.
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-emerald-800 bg-emerald-900/60 px-4 py-3"
+                        >
+                            <div class="text-lime-300">
+                                <i
+                                    data-lucide="shield-check"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-lime-300"
+                                >
+                                    After
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-emerald-50"
+                                >
+                                    Failure is a value
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-emerald-800 border-b border-emerald-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-emerald-100"
+                                >
+                                    Keep
+                                    <span
+                                        class="font-semibold text-lime-300"
+                                        >one</span
+                                    >
+                                    try/catch at the edge. It wraps
+                                    anything that throws.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        core/result.ts
+                                    </div>
+                                    <pre><code class="language-typescript">function attempt&lt;T&gt;(run: () =&gt; T): Result&lt;T&gt; {
+  try {
+    return ok(run());
+  } catch (thrown) {
+    return err(toError(thrown));
+  }
+}</code></pre>
+                                </div>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-lime-300"
+                                        >RESULT</span
+                                    >
+                                    <i
+                                        data-lucide="package-check"
+                                        class="h-5 w-5 text-lime-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-emerald-100"
+                                >
+                                    One tiny union makes success and
+                                    failure explicit.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        core/result.ts
+                                    </div>
+                                    <pre><code class="language-typescript">type Result&lt;T, E = Error&gt; =
+  | { ok: true; value: T }
+  | { ok: false; error: E };</code></pre>
+                                </div>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-lime-300"
+                                        >CALLER</span
+                                    >
+                                    <i
+                                        data-lucide="split"
+                                        class="h-5 w-5 text-lime-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-emerald-100"
+                                >
+                                    Check
+                                    <code class="text-lime-300"
+                                        >ok</code
+                                    >
+                                    and TypeScript narrows the rest.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        app.ts (after)
+                                    </div>
+                                    <pre><code class="language-typescript">const users = await fetchUsers();
+if (!users.ok) {
+  showMessage(root, 'Could not load.');
+  return;
+}
+const loaded = users.value;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <footer
+                    class="border-t-2 border-lime-400 bg-emerald-900 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-emerald-950 p-3 text-lime-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div>
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-lime-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-xl font-extrabold leading-snug text-white md:text-2xl"
+                            >
+                                Throw at the boundary. Everywhere
+                                else, return a
+                                <span class="text-lime-300"
+                                    >Result</span
+                                >.
+                            </p>
+                            <p
+                                class="mt-1 text-base text-emerald-200"
+                            >
+                                Applied to storage, saves, level
+                                loading and rendering in Vulcan Vim.
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/design-patterns"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-emerald-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Design Patterns"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Design Patterns</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
+                >
+                    <span class="text-yellow-500">JS</span>/<span
+                        class="text-sky-500"
+                        >TS</span
+                    >/
+                    <img
+                        src="../nodejs-logo.svg"
+                        alt="Node.js"
+                        class="h-5 w-auto shrink-0 sm:rotate-90"
+                    />
+                </span>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
+                >
+                    Error Handling
+                </span>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
+                >
+                    <a
+                        href="https://go.dev/blog/errors-are-values"
+                        target="_blank"
+                        class="text-sky-500 underline"
+                    >
+                        Errors Are Values
+                    </a>
+                </span>
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
