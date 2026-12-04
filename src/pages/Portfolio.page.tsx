@@ -16,6 +16,7 @@ type Project = Group['projects'][number];
 const groups = data as Array<{
     type: 'org' | 'other';
     name: string;
+    link?: string;
     description: string | null;
     projects: Array<{
         name: string;
@@ -39,12 +40,13 @@ function ProjectGroup({ group }: { group: Group }) {
     return (
         <Box component="section" sx={{ mb: 6 }}>
             <Typography variant="h2" sx={{ mb: 1 }}>
-                {group.type === 'org' ? (
+                {group.link ? (
                     <Link
-                        href={`https://github.com/${group.name}`}
+                        href={group.link}
                         target="_blank"
                         color="inherit"
                         underline="hover"
+                        className="link"
                     >
                         {group.name}
                     </Link>
