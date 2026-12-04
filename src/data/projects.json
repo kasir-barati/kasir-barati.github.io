@@ -69,6 +69,21 @@
                         "address": "https://github.com/Ponos-OS/fithara"
                     }
                 ]
+            },
+            {
+                "name": "Vulcan Vim",
+                "alt": "Vulcan Vim, a game for forging your Vim skills",
+                "description": "Forge your Vim skills here",
+                "links": [
+                    {
+                        "buttonName": "GitHub",
+                        "address": "https://github.com/kasir-barati/vulcan-vim"
+                    },
+                    {
+                        "buttonName": "Website",
+                        "address": "https://ponos-os.github.io/vulcan-vim/"
+                    }
+                ]
             }
         ]
     },
