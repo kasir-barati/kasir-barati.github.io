@@ -48,5 +48,111 @@
             "Isolation",
             "Concurrency"
         ]
+    },
+    {
+        "id": "d137b811-83a7-468c-951e-e36067d45744",
+        "title": "Lost Updates",
+        "description": "Two transactions read the same balance, both commit, and one withdrawal disappears. Prevent it with atomic updates, row locks or SERIALIZABLE.",
+        "href": "/postgres-flashcards/lost-updates.html",
+        "tags": [
+            "PostgreSQL",
+            "Concurrency",
+            "Locking",
+            "Transactions"
+        ]
+    },
+    {
+        "id": "5a4a5f73-3535-49f8-acf4-9d5fb3e242de",
+        "title": "Transactions & ACID",
+        "description": "Transfer money without losing it: atomic transactions, savepoints and why transactions should stay short.",
+        "href": "/postgres-flashcards/transactions.html",
+        "tags": ["PostgreSQL", "Transactions", "ACID", "Savepoints"]
+    },
+    {
+        "id": "d7251579-9363-4769-b0ec-fa8baf06fc3a",
+        "title": "NULL Traps",
+        "description": "NOT IN returning no rows, NULL = NULL being unknown, and unique constraints that allow duplicate NULLs.",
+        "href": "/postgres-flashcards/null-traps.html",
+        "tags": ["PostgreSQL", "SQL", "NULL", "Constraints"]
+    },
+    {
+        "id": "8d2b26e4-b84a-470b-9be3-1856b66e4b71",
+        "title": "LEFT JOIN Traps",
+        "description": "A condition in WHERE can silently turn a LEFT JOIN into an INNER JOIN, and joining two one-to-many tables inflates your sums.",
+        "href": "/postgres-flashcards/left-join-traps.html",
+        "tags": ["PostgreSQL", "SQL", "Joins", "Aggregation"]
+    },
+    {
+        "id": "3e902ba9-64aa-4098-b1b0-dd8200ab4bd9",
+        "title": "Top N per Group",
+        "description": "GROUP BY collapses rows while window functions keep them. Get the latest or top N rows per group with ROW_NUMBER and DISTINCT ON.",
+        "href": "/postgres-flashcards/top-n-per-group.html",
+        "tags": [
+            "PostgreSQL",
+            "SQL",
+            "Window Functions",
+            "Aggregation"
+        ]
+    },
+    {
+        "id": "b767de94-07cf-42b3-b608-5225f65419f0",
+        "title": "Slow Queries & EXPLAIN ANALYZE",
+        "description": "Investigate a slow query with EXPLAIN ANALYZE and learn why PostgreSQL may ignore your index.",
+        "href": "/postgres-flashcards/slow-queries.html",
+        "tags": ["PostgreSQL", "Performance", "EXPLAIN", "Indexes"]
+    },
+    {
+        "id": "bc2050cd-3bec-42fa-b8bb-e17e60c92e2d",
+        "title": "N+1 Queries",
+        "description": "Why simple looking ORM code can send hundreds of queries, and how to load related rows in one or two.",
+        "href": "/postgres-flashcards/n-plus-one.html",
+        "tags": ["PostgreSQL", "Performance", "ORM", "SQL"]
+    },
+    {
+        "id": "999e1451-a291-4bcc-a727-5149dc71c61f",
+        "title": "Offset vs Keyset Pagination",
+        "description": "Large offsets read every row they skip. Keyset pagination jumps straight to the next page.",
+        "href": "/postgres-flashcards/keyset-pagination.html",
+        "tags": ["PostgreSQL", "Performance", "Pagination", "Indexes"]
+    },
+    {
+        "id": "1a3c5920-64be-444c-8ec9-bf7d901b9eac",
+        "title": "JSONB vs Tables",
+        "description": "When JSONB fits and when it is a poor substitute for relational modeling, plus how to index it.",
+        "href": "/postgres-flashcards/jsonb-vs-tables.html",
+        "tags": ["PostgreSQL", "JSONB", "Database Design", "Indexes"]
+    },
+    {
+        "id": "23322b51-aa82-4005-b31d-8b01f7ce6dc7",
+        "title": "Upserts with ON CONFLICT",
+        "description": "Check-then-insert is a race condition. Use ON CONFLICT with RETURNING to insert or update in one statement.",
+        "href": "/postgres-flashcards/upsert.html",
+        "tags": ["PostgreSQL", "SQL", "Concurrency", "Upsert"]
+    },
+    {
+        "id": "91a88b5f-d569-4919-bde9-ae3c1e444381",
+        "title": "MVCC, Vacuum & Bloat",
+        "description": "Every update leaves a dead row behind. How VACUUM and autovacuum clean up, and what makes tables bloat.",
+        "href": "/postgres-flashcards/mvcc-and-vacuum.html",
+        "tags": ["PostgreSQL", "Internals", "MVCC", "Vacuum"]
+    },
+    {
+        "id": "fe083488-bcfd-4926-8cec-69a063aa3d8f",
+        "title": "Zero-Downtime Column Rename",
+        "description": "Rename a column on a huge production table without downtime using the expand and contract pattern.",
+        "href": "/postgres-flashcards/zero-downtime-migrations.html",
+        "tags": [
+            "PostgreSQL",
+            "Migrations",
+            "Zero Downtime",
+            "Production"
+        ]
+    },
+    {
+        "id": "a91cac57-4b38-42b3-8331-2894e0b3959f",
+        "title": "SQL Injection & Least Privilege",
+        "description": "String concatenation lets input become SQL. Use parameterized queries and database roles with only the permissions they need.",
+        "href": "/postgres-flashcards/sql-injection.html",
+        "tags": ["PostgreSQL", "Security", "SQL Injection", "Roles"]
     }
 ]
