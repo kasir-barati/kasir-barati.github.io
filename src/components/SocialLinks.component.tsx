@@ -1,11 +1,13 @@
 import FacebookIcon from '@mui/icons-material/Facebook';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import InstagramIcon from '@mui/icons-material/Instagram';
+import YouTubeIcon from '@mui/icons-material/YouTube';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import RedditIcon from '@mui/icons-material/Reddit';
 import XIcon from '@mui/icons-material/X';
 import { IconButton, Stack, Tooltip } from '@mui/material';
 import { AtSignIcon } from 'lucide-react';
+import { AparatIcon } from './AparatIcon.component';
 import { DevToIcon } from './DevtoIcon.component';
 
 const socialLinks = [
@@ -20,9 +22,24 @@ const socialLinks = [
         icon: <GitHubIcon />,
     },
     {
+        title: 'Dev.to',
+        href: 'https://dev.to/kasir-barati',
+        icon: <DevToIcon />,
+    },
+    {
         title: 'Email',
         href: 'mailto:kasir.barati@gmail.com',
         icon: <AtSignIcon />,
+    },
+    {
+        title: 'YouTube',
+        href: 'https://www.youtube.com/@kasir-barati',
+        icon: <YouTubeIcon />,
+    },
+    {
+        title: 'Aparat',
+        href: 'https://www.aparat.com/node.js.developers.kh',
+        icon: <AparatIcon />,
     },
     {
         title: 'Reddit',
@@ -35,19 +52,14 @@ const socialLinks = [
         icon: <XIcon />,
     },
     {
-        title: 'Facebook',
-        href: 'https://www.facebook.com/kasirbarati',
-        icon: <FacebookIcon />,
-    },
-    {
         title: 'Instagram',
         href: 'https://www.instagram.com/node.js.developers.kh/',
         icon: <InstagramIcon />,
     },
     {
-        title: 'Dev.to',
-        href: 'https://dev.to/kasir-barati',
-        icon: <DevToIcon />,
+        title: 'Facebook',
+        href: 'https://www.facebook.com/kasirbarati',
+        icon: <FacebookIcon />,
     },
 ];
 
