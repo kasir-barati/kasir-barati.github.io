@@ -10,6 +10,7 @@
         "build": "pnpm lint && tsc && vite build",
         "preview": "vite preview",
         "format": "prettier -w .",
+        "format:check": "prettier --check .",
         "lint": "eslint",
         "deploy": "npm run build && gh-pages -d dist",
         "prepare": "husky"
