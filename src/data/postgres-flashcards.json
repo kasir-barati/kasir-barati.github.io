@@ -48,5 +48,12 @@
             "Isolation",
             "Concurrency"
         ]
+    },
+    {
+        "id": "1a3c5920-64be-444c-8ec9-bf7d901b9eac",
+        "title": "When to Use JSONB",
+        "description": "When to use JSONB and how GIN index can help your queries to be executed faster.",
+        "href": "/postgres-flashcards/jsonb-vs-tables.html",
+        "tags": ["PostgreSQL", "JSONB", "Database Design", "Indexes"]
     }
 ]
