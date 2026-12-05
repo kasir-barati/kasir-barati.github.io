@@ -9,6 +9,7 @@ import { IconButton, Stack, Tooltip } from '@mui/material';
 import { AtSignIcon } from 'lucide-react';
 import { AparatIcon } from './AparatIcon.component';
 import { DevToIcon } from './DevtoIcon.component';
+import { StackoverflowIcon } from './StackoverflowIcon.component';
 
 const socialLinks = [
     {
@@ -45,6 +46,11 @@ const socialLinks = [
         title: 'Reddit',
         href: 'https://www.reddit.com/user/m-jawad-b-khorasani',
         icon: <RedditIcon />,
+    },
+    {
+        title: 'Stackoverflow',
+        href: 'https://stackoverflow.com/users/kasir-barati',
+        icon: <StackoverflowIcon />,
     },
     {
         title: 'X',
