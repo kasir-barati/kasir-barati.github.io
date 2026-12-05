@@ -1,8 +1,9 @@
 import js from '@eslint/js';
 import json from '@eslint/json';
-import { defineConfig, globalIgnores } from 'eslint/config';
+import perfectionist from 'eslint-plugin-perfectionist';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -19,6 +20,15 @@ export default defineConfig(
     {
         files: ['**/*.{ts,tsx}'],
         extends: [tseslint.configs.recommended],
+        rules: {
+            '@typescript-eslint/no-unused-vars': [
+                'warn',
+                {
+                    argsIgnorePattern: '^_[^_].*$|^_$',
+                    varsIgnorePattern: '^_[^_].*$|^_$',
+                },
+            ],
+        },
     },
     {
         files: ['src/**/*.{ts,tsx}'],
@@ -27,6 +37,17 @@ export default defineConfig(
             reactRefresh.configs.vite,
         ],
         languageOptions: { globals: globals.browser },
+    },
+    {
+        files: ['**/*.{js,ts,tsx}'],
+        plugins: { perfectionist },
+        rules: {
+            'perfectionist/sort-named-imports': 'error',
+            'perfectionist/sort-exports': 'error',
+            'perfectionist/sort-imports': 'error',
+            'perfectionist/sort-named-exports': 'error',
+            'perfectionist/sort-enums': 'error',
+        },
     },
     {
         files: ['*.{js,ts}', 'eslint-rules/*.js'],

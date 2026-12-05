@@ -6,6 +6,7 @@ import {
     CardContent,
     Typography,
 } from '@mui/material';
+
 import { CopyToClipboardButton } from './CopyToClipboardButton.component';
 import { TagList } from './TagList.component';
 

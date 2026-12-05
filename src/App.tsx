@@ -1,9 +1,10 @@
 import { Box, CssBaseline } from '@mui/material';
 import { HashRouter, Route, Routes, useLocation } from 'react-router';
-import { collections } from './data/collections';
+
 import { Navbar } from './components/Navbar.component';
 import { navBarItems } from './components/navbar.items';
 import { Notification } from './components/Notification.component';
+import { collections } from './data/collections';
 import { CollectionList } from './pages/CollectionList.page';
 import { ThemeProvider } from './providers/Theme.provider';
 

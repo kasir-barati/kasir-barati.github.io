@@ -1,5 +1,5 @@
 import { AlertColor } from '@mui/material';
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export type NotificationState = {
     text: string;

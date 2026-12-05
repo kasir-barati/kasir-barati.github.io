@@ -7,6 +7,7 @@ import {
     Link,
     Typography,
 } from '@mui/material';
+
 import { Page } from '../components/Page.component';
 import data from '../data/projects.json';
 

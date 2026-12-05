@@ -6,6 +6,7 @@ import {
     Typography,
 } from '@mui/material';
 import { PropsWithChildren } from 'react';
+
 import { Page } from '../components/Page.component';
 import { TagList } from '../components/TagList.component';
 import languages from '../data/languages.json';

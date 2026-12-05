@@ -1,5 +1,6 @@
 import { IconButton, Tooltip } from '@mui/material';
 import { MoonIcon, SunIcon } from 'lucide-react';
+
 import { useAppDispatch, useAppSelector } from '../hooks/redux.hook';
 import { toggleTheme } from '../redux/theme.slice';
 

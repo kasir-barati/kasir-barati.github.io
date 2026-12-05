@@ -1,4 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
+
 import { notificationReducer } from './notification.slice';
 import { themeReducer } from './theme.slice';
 

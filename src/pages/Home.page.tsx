@@ -7,6 +7,7 @@ import {
     useTheme,
 } from '@mui/material';
 import { ReactTyped } from 'react-typed';
+
 import avatarSrc from '../assets/me.jpg';
 import { MyParticles } from '../components/MyParticles.component';
 import { SocialLinks } from '../components/SocialLinks.component';

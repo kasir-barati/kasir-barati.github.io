@@ -1,4 +1,5 @@
 import { Theme, useMediaQuery } from '@mui/material';
+
 import { DesktopNavbar } from './DesktopNavbar.component';
 import { MobileNavbar } from './MobileNavbar.component';
 

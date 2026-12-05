@@ -14,6 +14,7 @@ import {
 import { MenuIcon } from 'lucide-react';
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router';
+
 import { Brand } from './Brand.component';
 import { navBarItems, noteLinks } from './navbar.items';
 import { SearchBox } from './SearchBox.component';

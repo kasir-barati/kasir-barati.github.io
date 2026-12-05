@@ -6,6 +6,7 @@ import {
     CardMedia,
     Typography,
 } from '@mui/material';
+
 import { Page } from '../components/Page.component';
 import books from '../data/books.json';
 

@@ -1,4 +1,4 @@
-import { PaletteMode, createTheme } from '@mui/material';
+import { createTheme, PaletteMode } from '@mui/material';
 
 // Mirrors the digital twin palette in twin/src/styles.py
 const palettes = {
