@@ -10,6 +10,7 @@ import { AtSignIcon } from 'lucide-react';
 import { AparatIcon } from './AparatIcon.component';
 import { DevToIcon } from './DevtoIcon.component';
 import { StackoverflowIcon } from './StackoverflowIcon.component';
+import { TikTokIcon } from './TikTok.component';
 
 const socialLinks = [
     {
@@ -56,6 +57,11 @@ const socialLinks = [
         title: 'X',
         href: 'https://x.com/kasir_barati',
         icon: <XIcon />,
+    },
+    {
+        title: 'TikTok',
+        href: 'https://www.tiktok.com/@kasir_barai',
+        icon: <TikTokIcon />,
     },
     {
         title: 'Instagram',
