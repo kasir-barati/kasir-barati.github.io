@@ -6,11 +6,12 @@ import RedditIcon from '@mui/icons-material/Reddit';
 import XIcon from '@mui/icons-material/X';
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import { IconButton, Stack, Tooltip } from '@mui/material';
-import { AtSignIcon } from 'lucide-react';
 
 import { AparatIcon } from './AparatIcon.component';
 import { DevToIcon } from './DevtoIcon.component';
+import { GmailIcon } from './GmailIcon.component';
 import { StackoverflowIcon } from './StackoverflowIcon.component';
+import { ThreadsIcon } from './ThreadsIcon.component';
 import { TikTokIcon } from './TikTok.component';
 
 const socialLinks = [
@@ -30,9 +31,9 @@ const socialLinks = [
         icon: <DevToIcon />,
     },
     {
-        title: 'Email',
+        title: 'Gmail',
         href: 'mailto:kasir.barati@gmail.com',
-        icon: <AtSignIcon />,
+        icon: <GmailIcon />,
     },
     {
         title: 'YouTube',
@@ -53,6 +54,11 @@ const socialLinks = [
         title: 'Stackoverflow',
         href: 'https://stackoverflow.com/users/kasir-barati',
         icon: <StackoverflowIcon />,
+    },
+    {
+        title: 'threads',
+        href: 'https://www.threads.com/@node.js.developers.kh',
+        icon: <ThreadsIcon />,
     },
     {
         title: 'X',
