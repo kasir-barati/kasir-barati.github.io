@@ -55,5 +55,12 @@
         "description": "When to use JSONB and how GIN index can help your queries to be executed faster.",
         "href": "/postgres-flashcards/jsonb-vs-tables.html",
         "tags": ["PostgreSQL", "JSONB", "Database Design", "Indexes"]
+    },
+    {
+        "id": "999e1451-a291-4bcc-a727-5149dc71c61f",
+        "title": "Offset vs Keyset Pagination",
+        "description": "Large offsets read every row they skip. Keyset pagination jumps straight to the next page.",
+        "href": "/postgres-flashcards/keyset-pagination.html",
+        "tags": ["PostgreSQL", "Performance", "Pagination", "Indexes"]
     }
 ]
