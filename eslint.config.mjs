@@ -14,7 +14,7 @@ const jsoncFiles = ['tsconfig*.json', '.vscode/*.json'];
 export default defineConfig(
     globalIgnores(['dist', 'twin']),
     {
-        files: ['**/*.{js,ts,tsx}'],
+        files: ['**/*.{js,mjs,ts,tsx}'],
         extends: [js.configs.recommended],
     },
     {
@@ -39,7 +39,7 @@ export default defineConfig(
         languageOptions: { globals: globals.browser },
     },
     {
-        files: ['**/*.{js,ts,tsx}'],
+        files: ['**/*.{js,mjs,ts,tsx}'],
         plugins: { perfectionist },
         rules: {
             'perfectionist/sort-named-imports': 'error',
@@ -50,7 +50,7 @@ export default defineConfig(
         },
     },
     {
-        files: ['*.{js,ts}', 'eslint-rules/*.js'],
+        files: ['*.{js,mjs,ts}', 'eslint-rules/*.js'],
         languageOptions: { globals: globals.node },
     },
     {
