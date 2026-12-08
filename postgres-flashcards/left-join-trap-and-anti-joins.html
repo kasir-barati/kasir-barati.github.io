@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>
+            LEFT JOIN Trap & Anti Joins — Postgres Flashcard
+        </title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <link rel="stylesheet" href="theme.css" />
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
+            integrity="sha384-6rHCa21MIzRgy01wZnsoz1V0fjZjOvXWb6egWWI/pJpsBUhzWV5B7uQZYDsRabbI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+            hljs.initLineNumbersOnLoad();
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-slate-950 p-4 text-slate-300 antialiased"
+    >
+        <main
+            class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 max-w-270 flex-col aspect-square overflow-clip rounded-lg border-2 border-sky-800 bg-sky-950 shadow-2xl shadow-sky-950/50"
+            >
+                <header
+                    class="border-b-2 border-sky-600 bg-sky-800 px-6 py-5 text-slate-300"
+                >
+                    <div class="max-w-4xl">
+                        <h1
+                            class="text-4xl font-black tracking-tight text-gray-900"
+                        >
+                            A careless
+                            <span class="text-sky-500">WHERE</span>
+                            undoes your
+                            <span class="text-sky-500"
+                                >LEFT JOIN</span
+                            >
+                        </h1>
+                    </div>
+                </header>
+                <section
+                    class="grid flex-1 grid-cols-2 divide-x divide-sky-800"
+                >
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-rose-300">
+                                <i
+                                    data-lucide="triangle-alert"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-rose-300"
+                                >
+                                    The risk
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    The rows you wanted are gone
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-slate-300"
+                                >
+                                    Imagine you wanna fetch all users
+                                    and their paid orders?
+                                    <br />
+                                    Unmatched rows have
+                                    <code class="text-sky-200"
+                                        >NULL</code
+                                    >
+                                    on the right side. A
+                                    <code class="text-sky-200"
+                                        >WHERE</code
+                                    >
+                                    condition on that side
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >filters them out</span
+                                    >.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        query.sql
+                                    </div>
+                                    <pre><code class="language-sql">SELECT u.name, o.total
+FROM users u
+LEFT JOIN orders o
+  ON o.user_id = u.id
+WHERE o.status = 'paid';</code></pre>
+                                </div>
+                                <div
+                                    class="mt-3 flex items-center justify-between gap-2"
+                                >
+                                    <figure
+                                        class="flex flex-1 flex-col items-center"
+                                    >
+                                        <svg
+                                            viewBox="0 0 140 76"
+                                            class="w-full"
+                                            role="img"
+                                            aria-label="LEFT JOIN keeps all of A and the overlap with B"
+                                        >
+                                            <circle
+                                                cx="44"
+                                                cy="38"
+                                                r="36"
+                                                class="fill-sky-400 stroke-sky-200"
+                                                stroke-width="1.5"
+                                            />
+                                            <circle
+                                                cx="96"
+                                                cy="38"
+                                                r="36"
+                                                class="fill-none stroke-sky-200"
+                                                stroke-width="1.5"
+                                            />
+                                            <text
+                                                x="34"
+                                                y="42"
+                                                text-anchor="middle"
+                                                font-size="10"
+                                                font-weight="700"
+                                                class="fill-sky-950"
+                                            >
+                                                users
+                                            </text>
+                                            <text
+                                                x="106"
+                                                y="42"
+                                                text-anchor="middle"
+                                                font-size="10"
+                                                font-weight="700"
+                                                class="fill-slate-300"
+                                            >
+                                                orders
+                                            </text>
+                                        </svg>
+                                        <figcaption
+                                            class="text-sm font-bold text-sky-300"
+                                        >
+                                            LEFT JOIN
+                                        </figcaption>
+                                    </figure>
+                                    <div
+                                        class="flex shrink-0 flex-col items-center gap-1 text-rose-300"
+                                    >
+                                        <code class="text-sm"
+                                            >WHERE o.status</code
+                                        >
+                                        <i
+                                            data-lucide="arrow-right"
+                                            class="h-6 w-6"
+                                        ></i>
+                                    </div>
+                                    <figure
+                                        class="flex flex-1 flex-col items-center"
+                                    >
+                                        <svg
+                                            viewBox="0 0 140 76"
+                                            class="w-full"
+                                            role="img"
+                                            aria-label="After the WHERE only the overlap remains, like an INNER JOIN"
+                                        >
+                                            <defs>
+                                                <clipPath id="clip-b">
+                                                    <circle
+                                                        cx="96"
+                                                        cy="38"
+                                                        r="36"
+                                                    />
+                                                </clipPath>
+                                            </defs>
+                                            <circle
+                                                cx="44"
+                                                cy="38"
+                                                r="36"
+                                                class="fill-none stroke-rose-300"
+                                                stroke-width="1.5"
+                                                stroke-dasharray="4 3"
+                                            />
+                                            <circle
+                                                cx="44"
+                                                cy="38"
+                                                r="36"
+                                                clip-path="url(#clip-b)"
+                                                class="fill-sky-400"
+                                            />
+                                            <circle
+                                                cx="96"
+                                                cy="38"
+                                                r="36"
+                                                class="fill-none stroke-sky-200"
+                                                stroke-width="1.5"
+                                            />
+                                            <text
+                                                x="34"
+                                                y="42"
+                                                text-anchor="middle"
+                                                font-size="10"
+                                                font-weight="700"
+                                                class="fill-rose-300"
+                                            >
+                                                gone
+                                            </text>
+                                            <text
+                                                x="106"
+                                                y="42"
+                                                text-anchor="middle"
+                                                font-size="10"
+                                                font-weight="700"
+                                                class="fill-slate-300"
+                                            >
+                                                orders
+                                            </text>
+                                        </svg>
+                                        <figcaption
+                                            class="text-sm font-bold text-sky-300"
+                                        >
+                                            INNER JOIN
+                                        </figcaption>
+                                    </figure>
+                                </div>
+                                <div class="px-4 py-3">
+                                    <p
+                                        class="text-xl leading-normal text-slate-300"
+                                    >
+                                        Users without a paid order
+                                        disappear: effectively an
+                                        <code class="text-sky-500"
+                                            >INNER JOIN</code
+                                        >.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-sky-300">
+                                <i
+                                    data-lucide="shield-check"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-sky-300"
+                                >
+                                    The safeguards
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Filter and aggregate in the right
+                                    place
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-base leading-normal text-slate-300"
+                            >
+                                <i
+                                    data-lucide="lightbulb"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                ></i>
+                                <span class="text-slate-400"
+                                    >ON decides which rows match.
+                                    WHERE decides which joined rows
+                                    survive.</span
+                                >
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Condition in ON</span
+                                    >
+                                    <i
+                                        data-lucide="filter"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    Every user is kept, with
+                                    <code class="text-sky-200"
+                                        >NULL</code
+                                    >
+                                    when nothing matches.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        users_paid_orders.sql
+                                    </div>
+                                    <pre><code class="language-sql">SELECT u.name, o.total
+FROM users u
+LEFT JOIN orders o
+  ON o.user_id = u.id
+ AND o.status = 'paid';</code></pre>
+                                </div>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Avoid fan-out</span
+                                    >
+                                    <i
+                                        data-lucide="git-fork"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    Joining two child tables
+                                    multiplies rows: a user with 2
+                                    orders and 3 refunds becomes 6
+                                    rows, so every order is counted 3
+                                    times and every refund 2 times.
+                                    Sum each table per user first,
+                                    then join.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        totals.sql
+                                    </div>
+                                    <pre><code class="language-sql">SELECT u.id, o.spent, r.refunded
+FROM users u
+LEFT JOIN (SELECT user_id, sum(total) spent
+  FROM orders GROUP BY 1) o ON o.user_id = u.id
+LEFT JOIN (SELECT user_id, sum(total) refunded
+  FROM refunds GROUP BY 1) r ON r.user_id = u.id;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <footer
+                    class="border-t-2 border-sky-600 bg-sky-800 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-sky-950 p-3 text-sky-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-sky-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-2xl font-extrabold leading-snug text-black"
+                            >
+                                Right-side filters belong in
+                                <span class="text-sky-300">ON</span>.
+                            </p>
+                            <p class="mt-1 text-base text-slate-300">
+                                But there is one case where a
+                                <code class="text-sky-500"
+                                    >WHERE</code
+                                >
+                                on the right table is correct: finding
+                                rows that have no match.
+                                <br />
+                            </p>
+                            <details>
+                                <summary>
+                                    It's called an
+                                    <a
+                                        href="https://www.crunchydata.com/blog/rise-of-the-anti-join"
+                                        target="_blank"
+                                        class="text-orange-500"
+                                        >anti-join</a
+                                    >
+                                </summary>
+
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        query.sql
+                                    </div>
+                                    <pre><code class="language-sql">SELECT u.name
+FROM users u
+LEFT JOIN orders o
+    ON o.user_id = u.id
+WHERE o.id IS NULL;</code></pre>
+                                </div>
+                                <ul class="list-disc ml-6">
+                                    <li>
+                                        The
+                                        <code class="text-sky-500"
+                                            >LEFT JOIN</code
+                                        >
+                                        keeps every user. A user with
+                                        no orders gets one row with
+                                        <code class="text-sky-500"
+                                            >NULL</code
+                                        >
+                                        in all the
+                                        <code class="text-sky-500"
+                                            >o.*</code
+                                        >
+                                        columns.
+                                    </li>
+                                    <li>
+                                        A user who has orders never
+                                        has
+                                        <code class="text-sky-500"
+                                            >NULL</code
+                                        >
+                                        in
+                                        <code class="text-sky-500"
+                                            >o.id</code
+                                        >, because it's the primary
+                                        key and can't be
+                                        <code class="text-sky-500"
+                                            >NULL</code
+                                        >.
+                                    </li>
+                                    <li>
+                                        So
+                                        <code class="text-sky-500"
+                                            >WHERE o.id IS NULL</code
+                                        >
+                                        keeps only the rows where the
+                                        join found nothing. The result
+                                        is the
+                                        <b
+                                            >users who have never
+                                            ordered</b
+                                        >.
+                                    </li>
+                                </ul>
+                                <br />
+                                In the
+                                <a
+                                    href="https://www.drawio.com/docs/diagram-types/venn-diagrams/"
+                                    target="_blank"
+                                    class="text-orange-500"
+                                    >Venn picture</a
+                                >, this is the "A only" region without
+                                the overlap. That's the diagram in the
+                                reference image with
+                                <code class="text-sky-500"
+                                    >WHERE B.Key IS NULL</code
+                                >.
+                                <br />
+                                The earlier trap and this case look
+                                alike, but they differ in what they
+                                want:
+                                <ul class="list-disc ml-6">
+                                    <li>
+                                        Trap:
+                                        <code class="text-sky-500"
+                                            >WHERE o.status =
+                                            'paid'</code
+                                        >
+                                        tests a real value, which is
+                                        never true for the
+                                        <code class="text-sky-500"
+                                            >NULL</code
+                                        >
+                                        rows. It
+                                        <b>silently</b> removes the
+                                        unmatched users you wanted to
+                                        keep.
+                                    </li>
+                                    <li>
+                                        Exception:
+                                        <code class="text-sky-500"
+                                            >WHERE o.id IS NULL</code
+                                        >
+                                        tests for
+                                        <code class="text-sky-500"
+                                            >NULL</code
+                                        >
+                                        on purpose. It removes the
+                                        matched rows and keeps the
+                                        unmatched ones.
+                                    </li>
+                                </ul>
+                                <br />
+                                Two details make it work:
+                                <ul class="list-disc ml-6">
+                                    <li>
+                                        Test a column that can't be
+                                        <code class="text-sky-500"
+                                            >NULL</code
+                                        >
+                                        in real data, usually the
+                                        primary key. If you test a
+                                        nullable column like
+                                        <code class="text-sky-500"
+                                            >o.status</code
+                                        >, you also match orders whose
+                                        status is actually
+                                        <code class="text-sky-500"
+                                            >NULL</code
+                                        >
+                                        (I know this is a contrived
+                                        example and the status a a
+                                        mandatory field).
+                                    </li>
+                                    <li>
+                                        Moving this condition into
+                                        <code class="text-sky-500"
+                                            >ON</code
+                                        >
+                                        would change the meaning, and
+                                        the query would stop answering
+                                        "who has no orders".
+                                    </li>
+                                </ul>
+                                <br />
+                                <code class="text-sky-500"
+                                    >NOT EXISTS</code
+                                >
+                                expresses the same thing and is often
+                                just as fast. Postgres plans both as
+                                an anti-join.
+                            </details>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/postgres-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-sky-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Postgres Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Postgres Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >kasir-barati</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >SQL</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Joins</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Aggregation</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
