@@ -253,8 +253,14 @@ WHERE o.status = 'paid';</code></pre>
                                     <p
                                         class="text-xl leading-normal text-slate-300"
                                     >
-                                        Users without a paid order
-                                        disappear: effectively an
+                                        Users without a paid order or
+                                        orders with empty status
+                                        (assume the
+                                        <code class="text-sky-500"
+                                            >status</code
+                                        >
+                                        is nullable) disappear:
+                                        effectively an
                                         <code class="text-sky-500"
                                             >INNER JOIN</code
                                         >.
