@@ -62,5 +62,18 @@
         "description": "Large offsets read every row they skip. Keyset pagination jumps straight to the next page.",
         "href": "/postgres-flashcards/keyset-pagination.html",
         "tags": ["PostgreSQL", "Performance", "Pagination", "Indexes"]
+    },
+    {
+        "id": "8d2b26e4-b84a-470b-9be3-1856b66e4b71",
+        "title": "LEFT JOIN Trap & Anti Joins",
+        "description": "A condition in WHERE can silently turn a LEFT JOIN into an INNER JOIN, and joining two one-to-many tables inflates your sums.",
+        "href": "/postgres-flashcards/left-join-trap-and-anti-joins.html",
+        "tags": [
+            "PostgreSQL",
+            "SQL",
+            "Joins",
+            "Anti Joins",
+            "Aggregation"
+        ]
     }
 ]
