@@ -75,5 +75,19 @@
             "Anti Joins",
             "Aggregation"
         ]
+    },
+    {
+        "id": "d137b811-83a7-468c-951e-e36067d45744",
+        "title": "How to protect your app against updates happening concurrently",
+        "description": "Imagine you have 2 withdrawal requests. Therefore 2 transactions reading the same balance, both commit, and one withdrawal disappears if you are not careful. Prevent it with atomic updates, row locks or SERIALIZABLE.",
+        "href": "/postgres-flashcards/lost-updates.html",
+        "tags": [
+            "PostgreSQL",
+            "Concurrency",
+            "Locking",
+            "Transactions",
+            "SQL",
+            "ACID"
+        ]
     }
 ]
