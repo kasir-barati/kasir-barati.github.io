@@ -201,7 +201,7 @@ sequenceDiagram
                                 </p>
                                 <div class="code-card mt-2">
                                     <div class="code-card-title">
-                                        withdraw.sql
+                                        query.sql
                                     </div>
                                     <pre><code class="language-sql">UPDATE accounts
 SET balance = balance - 90
@@ -231,38 +231,42 @@ RETURNING balance;</code></pre>
                                 </p>
                                 <div class="code-card mt-2">
                                     <div class="code-card-title">
-                                        withdraw.sql
+                                        query.sql
                                     </div>
                                     <pre><code class="language-sql">BEGIN;
 SELECT balance FROM accounts
 WHERE id = 1 FOR UPDATE;
--- check, then UPDATE
+-- app code: if balance &lt; 90, ROLLBACK instead (see the diagram below)
+UPDATE accounts
+SET balance = balance - 90
+WHERE id = 1;
 COMMIT;</code></pre>
                                 </div>
-                                <p
-                                    class="mt-2 text-base leading-normal text-slate-400"
-                                >
-                                    Wrapping both queries in a
-                                    transaction at
-                                    <code class="text-rose-300"
-                                        >READ COMMITTED</code
-                                    >
-                                    does not help: a plain
-                                    <code class="text-rose-300"
-                                        >SELECT</code
-                                    >
-                                    takes no lock. If the math fits in
-                                    one SQL statement, the problem
-                                    disappears (see the fix on the
-                                    right). Multi-statement jobs are
-                                    the
-                                    <a
-                                        href="/postgres-flashcards/isolation-levels.html"
-                                        class="text-orange-500 underline"
-                                        >isolation levels</a
-                                    >
-                                    story.
-                                </p>
+                                <details class="mt-2">
+                                    <summary>
+                                        Visualization of the requests
+                                        going back and forth...
+                                    </summary>
+                                    <pre class="mermaid mt-2">
+sequenceDiagram
+    participant A as Request 1
+    participant B as Request 2
+    participant DB as Postgres
+    A->>DB: BEGIN
+    A->>DB: SELECT balance FOR UPDATE
+    DB-->>A: 100 (row locked)
+    B->>DB: BEGIN
+    B->>DB: SELECT balance FOR UPDATE
+    Note over B,DB: B waits for the lock
+    Note over A: app: 100 >= 90, approve
+    A->>DB: UPDATE balance = balance - 90
+    A->>DB: COMMIT
+    Note over DB: lock released
+    DB-->>B: 10 (row locked)
+    Note over B: app: 10 < 90, reject
+    B->>DB: ROLLBACK
+                                </pre>
+                                </details>
                             </div>
                         </div>
                     </article>
@@ -324,7 +328,7 @@ COMMIT;</code></pre>
                 </a>
                 <span
                     class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
-                    >PostgreSQL</span
+                    >SQL</span
                 >
                 <span
                     class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
