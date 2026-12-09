@@ -10,6 +10,7 @@ import { IconButton, Stack, Tooltip } from '@mui/material';
 import { AparatIcon } from './AparatIcon.component';
 import { DevToIcon } from './DevtoIcon.component';
 import { GmailIcon } from './GmailIcon.component';
+import { MediumIcon } from './MediumIcon.component';
 import { StackoverflowIcon } from './StackoverflowIcon.component';
 import { ThreadsIcon } from './ThreadsIcon.component';
 import { TikTokIcon } from './TikTok.component';
@@ -29,6 +30,11 @@ const socialLinks = [
         title: 'Dev.to',
         href: 'https://dev.to/kasir-barati',
         icon: <DevToIcon />,
+    },
+    {
+        title: 'Medium',
+        href: 'https://medium.com/@kasir.barati',
+        icon: <MediumIcon />,
     },
     {
         title: 'Gmail',
