@@ -65,7 +65,7 @@
     },
     {
         "id": "8d2b26e4-b84a-470b-9be3-1856b66e4b71",
-        "title": "LEFT JOIN Trap & Anti Joins",
+        "title": "LEFT JOIN Trap & Anti Joins -- How to stop race conditions in SQL",
         "description": "A condition in WHERE can silently turn a LEFT JOIN into an INNER JOIN, and joining two one-to-many tables inflates your sums.",
         "href": "/postgres-flashcards/left-join-trap-and-anti-joins.html",
         "tags": [
@@ -89,5 +89,12 @@
             "SQL",
             "ACID"
         ]
+    },
+    {
+        "id": "91a88b5f-d569-4919-bde9-ae3c1e444381",
+        "title": "MVCC, Vacuum & Bloat",
+        "description": "Every update leaves a dead row behind. How VACUUM and autovacuum clean up, and what makes tables bloat.",
+        "href": "/postgres-flashcards/mvcc-and-vacuum.html",
+        "tags": ["PostgreSQL", "Internals", "MVCC", "Vacuum"]
     }
 ]
