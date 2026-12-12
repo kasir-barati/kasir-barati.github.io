@@ -111,6 +111,44 @@
                                         >bloat</span
                                     >).
                                 </p>
+                                <details class="mt-2">
+                                    <summary>
+                                        What is a dead tuple?
+                                    </summary>
+
+                                    A <b>tuple</b> is one physical
+                                    version of a row. The word comes
+                                    from math (as in quin<i>tuple</i>,
+                                    an ordered group of values), and
+                                    Postgres uses it because one row
+                                    can exist on disk as several
+                                    versions at once. Inside a tuple
+                                    is a small header (which
+                                    transaction created it, which one
+                                    replaced or deleted it, and a
+                                    pointer to the newer version),
+                                    followed by your column values.
+                                    <br />
+                                    When you
+                                    <code class="text-sky-500"
+                                        >UPDATE</code
+                                    >
+                                    a name from "Bob" to "Ada",
+                                    Postgres doesn't overwrite "Bob":
+                                    it writes a
+                                    <b>complete new copy</b> of the
+                                    row and marks the old one as
+                                    replaced. The old copy is kept so
+                                    that running transactions can
+                                    still see "Bob". Once none of them
+                                    can need it, it becomes a
+                                    <b>dead tuple</b>, taking up space
+                                    until
+                                    <code class="text-sky-500"
+                                        >VACUUM</code
+                                    >
+                                    frees it for new rows.
+                                </details>
                                 <div class="code-card mt-2">
                                     <div class="code-card-title">
                                         dead_rows.sql
