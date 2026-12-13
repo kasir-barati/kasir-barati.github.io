@@ -5,5 +5,12 @@
         "description": "Where should a component, its styles, tests and stories live? A quick rule of thumb for organizing a ReactJS codebase so it stays discoverable, testable and easy to scale across a team.",
         "href": "/react-flashcards/component-organization.html",
         "tags": ["ReactJS", "Architecture", "Flashcards"]
+    },
+    {
+        "id": "b949adc4-2cf5-4307-b81d-20f786933abf",
+        "title": "Stale list or infinite loop? Syncing state with server data",
+        "description": "Why does listing an array in useEffect loop forever, and why is join() in the dependency list only half a fix? A small reorderable list example.",
+        "href": "/react-flashcards/effect-dependencies-new-array.html",
+        "tags": ["ReactJS", "Hooks", "Flashcards"]
     }
 ]
