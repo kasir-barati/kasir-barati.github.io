@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <title>
+            Stale list or infinite loop? Syncing state with server
+            data - ReactJS Flashcard
+        </title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+            integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH"
+            crossorigin="anonymous"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <script
+            src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"
+            integrity="sha384-wjfDDhOPPdjtva8vWBhWeVprSpmxisEu5aYT3q1JyACqXpdKpo3PWZTMVq24MBix"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+        </script>
+        <script type="module">
+            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.esm.min.mjs';
+            mermaid.initialize({ theme: 'dark' });
+        </script>
+    </head>
+    <body
+        class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex items-start justify-center gap-4 p-4 font-sans"
+    >
+        <main
+            class="flex w-full max-w-3xl flex-col items-center justify-center gap-4 sm:flex-row sm:items-start"
+        >
+            <!-- Flashcard -->
+            <div
+                class="w-full min-w-0 flex-1 rounded-3xl bg-slate-900 shadow-2xl ring-1 ring-white/10 overflow-hidden"
+            >
+                <!-- Header -->
+                <div
+                    class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 px-6 py-5"
+                >
+                    <div
+                        class="flex items-center justify-between gap-3"
+                    >
+                        <h1
+                            class="text-2xl font-bold text-white tracking-tight"
+                        >
+                            Stale list or infinite loop? Syncing state
+                            with server data
+                        </h1>
+                        <i
+                            data-lucide="atom"
+                            class="h-8 w-8 shrink-0 text-white"
+                        ></i>
+                    </div>
+                </div>
+
+                <!-- Body -->
+                <div
+                    class="p-6 grid grid-cols-1 gap-5 text-sm text-slate-200"
+                >
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2"
+                        >
+                            <i
+                                data-lucide="bug"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            Spot the problem
+                        </h2>
+                        <p class="mt-2">
+                            Imagine you have a list of notes you can
+                            <b>reorder</b> with up and down buttons,
+                            then save.
+                            <code class="text-indigo-200"
+                                >savedKeys</code
+                            >
+                            is the order on the server (what React app
+                            got when it fetched the data).
+                            <code class="text-indigo-200">order</code>
+                            is your unsaved copy, so it needs its own
+                            state. When the saved order changes, the
+                            copy has to reset.
+                        </p>
+                        <pre
+                            class="mt-2"
+                        ><code class="language-javascript">// notes come from the server, in their saved order:
+// [{ id: "a", text: "Milk" }, { id: "b", text: "Eggs" }]
+function NoteList({ notes }) {
+  const savedKeys = notes.map((note) =&gt; note.id); // ["a", "b"]
+  const [order, setOrder] = useState(savedKeys);
+
+  useEffect(() =&gt; {
+    setOrder(savedKeys);
+  }, [savedKeys.join("|")]); // "a|b"
+
+  // ...renders the notes in `order`, with up and down buttons
+}</code></pre>
+                        <p class="mt-2">
+                            Play with it:
+                            <a
+                                href="https://github.com/kasir-barati/bugs/tree/react-effect-dependencies-new-array"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="break-all text-rose-200 underline"
+                                >runnable example on GitHub</a
+                            >
+                        </p>
+                        <p class="mt-3">
+                            <b>Why reset at all?</b> Remove the effect
+                            and see what happens. The changes on your
+                            smartphone will not show itself in the
+                            other sessions.
+                            <br />
+                            <code class="text-indigo-200"
+                                >useState</code
+                            >
+                            reads its starting value only on the first
+                            render (the
+                            <code class="text-sky-500"
+                                >initialState</code
+                            >
+                            "is ignored after the initial render",
+                            <a
+                                href="https://react.dev/reference/react/useState#parameters"
+                                class="font-semibold text-purple-500 underline mb-1"
+                                target="_blank"
+                                >learn more</a
+                            >). So even though a later render
+                            recalculates the variable, but keeps the
+                            state. That's why when we long poll the
+                            backend or subscribe to the changes
+                            happening in notes we need the
+                            <code class="text-sky-500"
+                                >useEffect</code
+                            >
+                            to catch the changes.
+                        </p>
+                        <pre class="mermaid mt-3">
+sequenceDiagram
+    participant B as Backend
+    participant V as savedKeys&lt;br/&gt;(variable)
+    participant S as order&lt;br/&gt;(state)
+    participant U as Screen
+    B-&gt;&gt;V: First render: a, b
+    V-&gt;&gt;S: useState copies a, b
+    S-&gt;&gt;U: shows a, b
+    Note over B: You reorder on your phone,&lt;br/&gt;the server now has b, a
+    loop Long polling
+        U-&gt;&gt;B: tell me when notes change
+    end
+    B-&gt;&gt;V: answers b, a, NoteList rerenders
+    V--xS: useState ignores it ONLY<br/>if we do not have the useEffect
+    S-&gt;&gt;U: still a, b (out of date)
+</pre>
+                        <p class="mt-2">
+                            <b>Why join?</b> The author wants the copy
+                            to reset only when the saved order
+                            changes. But
+                            <code class="text-rose-200">map</code>
+                            returns a new array on every render, so
+                            React never sees the same
+                            <code class="text-rose-200"
+                                >savedKeys</code
+                            >
+                            twice. Joining turns it into a string, and
+                            strings are compared by their text:
+                            <code class="text-rose-200">"a|b"</code>
+                            stays equal to
+                            <code class="text-rose-200">"a|b"</code>
+                            until the saved order really changes.
+                        </p>
+                        <p class="mt-2">
+                            <b>So what is wrong?</b> It works, but the
+                            effect <b>reads</b>
+                            <code class="text-rose-200"
+                                >savedKeys</code
+                            >
+                            and <b>watches</b> something else. The
+                            linter rule
+                            <code class="text-rose-200"
+                                >react/exhaustive-effect-dependencies</code
+                            >
+                            reports that mismatch.
+                        </p>
+                    </section>
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2"
+                        >
+                            <i
+                                data-lucide="triangle-alert"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            The tempting fix
+                        </h2>
+                        <pre
+                            class="mt-2"
+                        ><code class="language-javascript">useEffect(() =&gt; {
+  setOrder(savedKeys);
+}, [savedKeys]);</code></pre>
+                        <p class="mt-2">
+                            Like I said,
+                            <code class="text-amber-200">map</code>
+                            builds a <b>new array on every render</b>.
+                            React compares dependencies with
+                            <code class="text-amber-200"
+                                >Object.is</code
+                            >, so it always looks changed.
+                        </p>
+                        <pre class="mermaid mx-auto mt-3 max-w-md">
+flowchart TD
+    R["Render: map builds a new savedKeys"] --> E["Effect sees a changed dependency"]
+    E --> S["setOrder(savedKeys)"]
+    S --> N["order is a new array, render again"]
+    N --> R
+    style N fill:#7f1d1d,stroke:#f87171
+</pre>
+                        <p class="mt-2 text-slate-400">
+                            It never stops ("Maximum update depth
+                            exceeded"), and every move you make is
+                            undone at once.
+                        </p>
+                    </section>
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            The fix
+                        </h2>
+                        <pre
+                            class="mt-2"
+                        ><code class="language-javascript">const savedKeys = notes.map((note) =&gt; note.id);
+const savedOrder = savedKeys.join("|");
+
+// what you see, up and down buttons change it
+const [order, setOrder] = useState(savedKeys);
+// which saved order your copy was made from
+const [copiedFrom, setCopiedFrom] = useState(savedOrder);
+
+// did the server send a different order since then?
+if (copiedFrom !== savedOrder) {
+  setCopiedFrom(savedOrder);
+  setOrder(savedKeys); // throw away the old copy
+}</code></pre>
+                        <pre class="mermaid mt-3">
+sequenceDiagram
+    participant B as Backend
+    participant V as savedKeys&lt;br/&gt;(variable)
+    participant S as order&lt;br/&gt;(state)
+    participant U as Screen
+    B-&gt;&gt;V: First render: a, b
+    V-&gt;&gt;S: useState copies a, b
+    S-&gt;&gt;U: shows a, b
+    Note over B: You reorder on your phone,&lt;br/&gt;the server now has b, a
+    loop Long polling
+        U-&gt;&gt;B: tell me when notes change
+    end
+    B-&gt;&gt;V: answers b, a, NoteList rerenders
+    Note over V,S: copiedFrom "a|b" is not savedOrder "b|a"
+    V-&gt;&gt;S: overwrite order with b, a
+    Note over S: React renders again at once
+    S-&gt;&gt;U: shows b, a
+</pre>
+                        <p class="mt-2">
+                            Moving a note on this screen changes only
+                            <code class="text-emerald-200">order</code
+                            >, so the two strings still match and your
+                            move stays. There is no effect, so there
+                            is no dependency list left to get wrong.
+                        </p>
+                    </section>
+                    <section
+                        class="rounded-xl bg-slate-800/40 border border-slate-700/60 p-4"
+                    >
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2"
+                        >
+                            <i
+                                data-lucide="shield-check"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            What this prevents
+                        </h2>
+                        <p class="mt-2">
+                            A dependency list that does not match the
+                            code is easy to break. If someone later
+                            makes the effect read a second value and
+                            does not list it, a change to that value
+                            does not rerun the effect, so it works
+                            with stale data.
+                        </p>
+                    </section>
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2"
+                        >
+                            <i
+                                data-lucide="brain"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            Quick check
+                        </h2>
+                        <details
+                            class="mt-2 rounded-xl border border-slate-700 bg-slate-800/60 p-3"
+                        >
+                            <summary class="cursor-pointer">
+                                You press the down button. Does the
+                                order reset?
+                            </summary>
+                            <p class="mt-2 text-slate-400">
+                                No.
+                                <code class="text-indigo-200"
+                                    >order</code
+                                >
+                                changes, but
+                                <code class="text-indigo-200"
+                                    >savedOrder</code
+                                >
+                                comes from the server data, which did
+                                not.
+                            </p>
+                        </details>
+                        <details
+                            class="mt-2 rounded-xl border border-slate-700 bg-slate-800/60 p-3"
+                        >
+                            <summary class="cursor-pointer">
+                                Would
+                                <code class="text-indigo-200"
+                                    >useMemo</code
+                                >
+                                around
+                                <code class="text-indigo-200"
+                                    >savedKeys</code
+                                >
+                                stop the loop?
+                            </summary>
+                            <p class="mt-2 text-slate-400">
+                                Yes, if
+                                <code class="text-indigo-200"
+                                    >notes</code
+                                >
+                                keeps the same instance. But then
+                                correctness depends on an
+                                optimization, and the extra render
+                                from the effect is still there.
+                            </p>
+                        </details>
+                    </section>
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2"
+                        >
+                            <i
+                                data-lucide="target"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            Last Word
+                        </h2>
+                        <p class="mt-2">
+                            Compare <b>values</b>, not freshly built
+                            objects. If you feel the urge to silence
+                            the dependency rule, the code probably
+                            does not need that effect.
+                        </p>
+                    </section>
+                </div>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/react-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 bg-slate-800 text-xs font-semibold text-slate-100 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-slate-900 hover:shadow-lg active:translate-x-0 sm:text-sm"
+                    title="Go to ReactJS Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>ReactJS Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 bg-slate-800 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >React Hooks</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
