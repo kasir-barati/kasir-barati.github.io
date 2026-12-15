@@ -8,6 +8,7 @@ import YouTubeIcon from '@mui/icons-material/YouTube';
 import { IconButton, Stack, Tooltip } from '@mui/material';
 
 import { AparatIcon } from './AparatIcon.component';
+import { BloggerIcon } from './BloggerIcon.component';
 import { DevToIcon } from './DevtoIcon.component';
 import { GmailIcon } from './GmailIcon.component';
 import { MediumIcon } from './MediumIcon.component';
@@ -35,6 +36,11 @@ const socialLinks = [
         title: 'Medium',
         href: 'https://medium.com/@kasir.barati',
         icon: <MediumIcon />,
+    },
+    {
+        title: 'Blogger',
+        href: 'https://kasir-barati.blogspot.com/',
+        icon: <BloggerIcon />,
     },
     {
         title: 'Gmail',
