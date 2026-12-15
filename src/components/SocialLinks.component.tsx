@@ -9,6 +9,7 @@ import { IconButton, Stack, Tooltip } from '@mui/material';
 
 import { AparatIcon } from './AparatIcon.component';
 import { BloggerIcon } from './BloggerIcon.component';
+import { DailymotionIcon } from './DailymotionIcon.component';
 import { DevToIcon } from './DevtoIcon.component';
 import { GmailIcon } from './GmailIcon.component';
 import { MediumIcon } from './MediumIcon.component';
@@ -51,6 +52,11 @@ const socialLinks = [
         title: 'YouTube',
         href: 'https://www.youtube.com/@kasir-barati',
         icon: <YouTubeIcon />,
+    },
+    {
+        title: 'Dailymotion',
+        href: 'https://www.dailymotion.com/user/kasir-barati',
+        icon: <DailymotionIcon />,
     },
     {
         title: 'Aparat',
