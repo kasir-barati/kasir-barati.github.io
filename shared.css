@@ -92,3 +92,17 @@ pre code.hljs {
 .hljs-ln td.hljs-ln-numbers {
     padding-right: 1rem;
 }
+
+/* Diagrams keep their natural size and scroll instead of shrinking */
+.mermaid {
+    overflow-x: auto;
+}
+
+.mermaid svg {
+    margin-inline: auto;
+}
+
+/* Never clip a label that measures wider or taller than expected */
+.mermaid foreignObject {
+    overflow: visible;
+}

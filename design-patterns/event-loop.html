@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
     <head>
         <meta charset="UTF-8" />
         <meta
@@ -13,7 +13,7 @@
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
         />
-        <link rel="stylesheet" href="./shared.css" />
+        <link rel="stylesheet" href="../shared.css" />
         <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
         <script
             src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
@@ -69,534 +69,894 @@
             </div>
         </header>
 
-        <main class="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-            <div
-                class="bg-slate-800 rounded-2xl shadow-2xl border border-slate-700/70 p-6 sm:p-8 mb-10"
-            >
-                <p class="text-slate-400 mb-5">
-                    Click through the phases. "Next" from the last
-                    phase wraps back to the first, that's the loop.
-                    Before the loop advances past any callback, not
-                    just once per phase, but after every single
-                    callback returns Node drains nextTick, then
-                    Promise microtasks. A phase with five queued
-                    callbacks means five separate microtask drains,
-                    one after each.
-                </p>
-
-                <div
-                    id="loop-dots"
-                    class="flex items-center justify-center gap-2 mb-5"
-                ></div>
-
-                <div
-                    id="loop-panel"
-                    class="w-full rounded-xl px-6 py-6 text-center border transition-colors min-h-48 flex flex-col items-center justify-center hover:-translate-y-px hover:shadow-xl hover:shadow-black/50"
-                ></div>
-
-                <div class="mt-5 flex items-center justify-between">
-                    <button
-                        id="loop-prev"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-slate-700 hover:bg-slate-600 text-slate-100 px-4 py-2 text-sm font-semibold transition"
-                    >
-                        ← Prev
-                    </button>
-                    <span
-                        id="loop-counter"
-                        class="text-slate-500 font-mono"
-                    ></span>
-                    <button
-                        id="loop-next"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-slate-700 hover:bg-slate-600 text-slate-100 px-4 py-2 text-sm font-semibold transition"
-                    >
-                        Next →
-                    </button>
+        <main
+            class="mx-auto max-w-4xl px-5 py-10 sm:px-8 space-y-8 leading-relaxed text-slate-300"
+        >
+            <nav>
+                <ol class="grid gap-2 sm:grid-cols-3 text-sm">
+                    <li>
+                        <a
+                            href="#what"
+                            class="block rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 hover:border-cyan-500"
+                            >1. What is it?</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#why"
+                            class="block rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 hover:border-cyan-500"
+                            >2. What it does for us</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#how"
+                            class="block rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 hover:border-cyan-500"
+                            >3. How it works</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#pattern"
+                            class="block rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 hover:border-cyan-500"
+                            >4. Design pattern</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#elsewhere"
+                            class="block rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 hover:border-cyan-500"
+                            >5. Other languages</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#deeper"
+                            class="block rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 hover:border-cyan-500"
+                            >6. Deeper: Node.js phases</a
+                        >
+                    </li>
+                </ol>
+                <div class="mt-5 text-center">
+                    <a
+                        href="https://visualizejs.com/javascript/event-loop"
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-400"
+                        >Play with the interactive visualizer
+                        <!-- game
+                        Source: https://www.svgrepo.com/svg/538774/game/
+                        License: SVG Repo License — https://www.svgrepo.com/page/licensing/#SVG%20Repo -->
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            style="display: none"
+                        >
+                            <symbol
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="icon"
+                                style="
+                                    vertical-align: middle;
+                                    fill: currentColor;
+                                    overflow: hidden;
+                                "
+                                version="1.1"
+                                viewBox="0 0 1024 1024"
+                                id="svgrepo-538774"
+                            >
+                                <path
+                                    d="M655.368849 680.388267c6.5536 1.032533 14.549333 5.888 22.212267 11.758933l34.722133-28.2624 38.4 45.960533 63.3088 64.1536c12.928 13.098667 33.083733 23.159467 50.013867 31.351467 20.0448 9.7024 43.144533 8.661333 63.744-1.8432 14.464-7.3728 31.940267-27.3408 35.8912-49.467733 8.021333-44.885333 8.285867-91.306667-2.363734-136.226134l-47.249066-199.3984c-9.838933-41.531733-24.7808-81.5872-45.4144-118.135466-49.476267-87.6544-141.3888-108.305067-233.378134-60.962134-81.2032 41.796267-169.659733 40.260267-251.562666-1.416533-48.8192-24.849067-104.388267-33.800533-154.692267-8.900267-47.761067 23.637333-78.1824 67.8912-96.128 118.536534C96.674449 449.706667 72.414182 553.591467 55.117116 661.205333c-5.6576 35.217067-2.321067 69.717333 8.132266 102.391467 12.9024 40.311467 56.7808 59.2384 96.162134 41.838933 27.170133-12.0064 53.76-30.165333 74.709333-52.906666l49.7664-54.016 34.747733-41.480534c-2.602667 23.3728 10.103467 29.636267 34.056534 41.540267l-56.6784 66.542933c-59.3152 69.632-141.6448 124.416-222.378667 83.677867C0.520849 811.886933-8.464751 715.409067 5.564049 634.112 21.743249 540.322133 44.185916 450.141867 72.106982 359.3728c15.658667-50.884267 37.5552-98.158933 74.112-135.3728 50.747733-51.652267 119.953067-72.456533 191.650134-57.352533 77.115733 16.238933 139.136 83.2768 245.956266 38.647466l67.0208-28.0064c104.0896-43.485867 218.402133 2.926933 268.8512 104.174934 32.452267 65.134933 52.616533 133.8368 67.208534 205.952l32.247466 159.3344c13.5936 67.191467 0.4608 164.3008-63.394133 199.509333-85.649067 47.223467-169.181867-12.936533-232.2944-86.749867l-68.096-79.1296z"
+                                    fill="#EE2DA7"
+                                />
+                                <path
+                                    d="M712.303249 663.8848l-34.722133 28.2624c-7.671467-5.870933-15.658667-10.7264-22.212267-11.758933l-20.9664-3.3024-258.781867 0.4096-22.912 21.077333c-23.944533-11.912533-36.6592-18.167467-34.056533-41.540267 16.119467-19.234133 43.4176-31.086933 70.4256-31.1552l249.9328-0.64c31.189333-0.0768 54.7328 16.443733 73.2928 38.656z"
+                                    fill="#EE2DA7"
+                                />
+                                <path
+                                    d="M712.303249 663.8848c-18.56-22.212267-42.103467-38.7328-73.2928-38.656l-249.9328 0.64c-27.008 0.068267-54.306133 11.921067-70.4256 31.1552l-34.747733 41.480533-49.7664 54.016c-20.957867 22.741333-47.5392 40.900267-74.709334 52.906667-39.381333 17.408-83.259733-1.518933-96.162133-41.838933-10.453333-32.674133-13.7984-67.1744-8.132267-102.391467 17.297067-107.613867 41.565867-211.498667 77.755734-313.668267 17.937067-50.6368 48.366933-94.8992 96.128-118.536533 50.304-24.891733 105.864533-15.940267 154.692266 8.900267 81.902933 41.6768 170.368 43.2128 251.562667 1.416533 91.989333-47.351467 183.893333-26.692267 233.378133 60.962133 20.6336 36.548267 35.566933 76.603733 45.4144 118.135467l47.249067 199.3984c10.641067 44.919467 10.385067 91.3408 2.363733 136.226133-3.959467 22.126933-21.4272 42.094933-35.8912 49.467734-20.608 10.504533-43.6992 11.5456-63.744 1.8432-16.9216-8.192-37.077333-18.2528-50.013866-31.351467l-63.3088-64.1536-38.4-45.960533z m44.654933-314.274133c0-21.896533-17.749333-39.645867-39.645866-39.645867s-39.645867 17.749333-39.645867 39.645867 17.749333 39.645867 39.645867 39.645866 39.645867-17.749333 39.645866-39.645866zM324.096316 509.8496l0.759466-46.933333 60.3904-1.399467c11.810133-0.273067 23.261867-18.218667 21.034667-29.038933-2.210133-10.7008-14.8992-23.005867-25.309867-23.0656l-55.8592-0.315734-1.4336-48.264533c-0.443733-14.907733-7.082667-29.533867-19.652266-32.64-13.2096-3.268267-32.605867 4.642133-33.194667 18.816l-2.449067 58.914133c-34.6368 9.591467-66.6368-7.4496-78.574933 18.798934-4.078933 8.96 0.4864 34.542933 11.272533 35.2512l66.4576 4.360533 2.474667 56.7552c0.7936 18.261333 16.324267 25.309867 33.851733 22.016 12.9024-2.423467 19.976533-16.315733 20.2496-33.2544z m348.8768-76.032c0-22.024533-17.851733-39.8848-39.8848-39.8848s-39.8848 17.851733-39.8848 39.8848 17.851733 39.8848 39.8848 39.8848 39.8848-17.851733 39.8848-39.8848z m169.361066-0.3328c0-22.2208-18.013867-40.2432-40.2432-40.2432s-40.2432 18.013867-40.2432 40.2432 18.013867 40.2432 40.2432 40.2432 40.2432-18.013867 40.2432-40.2432z m-84.010666 85.102933c0-22.306133-18.082133-40.379733-40.379734-40.379733s-40.379733 18.082133-40.379733 40.379733 18.082133 40.379733 40.379733 40.379734 40.379733-18.082133 40.379734-40.379734z"
+                                    fill="#FED4ED"
+                                />
+                                <path
+                                    d="M324.096316 509.8496c-0.273067 16.9472-7.3472 30.830933-20.2496 33.2544-17.518933 3.293867-33.0496-3.754667-33.851734-22.016l-2.474666-56.7552-66.4576-4.360533c-10.786133-0.708267-15.351467-26.2912-11.272534-35.2512 11.938133-26.24 43.946667-9.207467 78.574934-18.798934l2.449066-58.914133c0.5888-14.173867 19.985067-22.084267 33.194667-18.816 12.578133 3.106133 19.208533 17.732267 19.652267 32.64l1.4336 48.264533 55.8592 0.315734c10.410667 0.059733 23.099733 12.3648 25.309866 23.0656 2.2272 10.820267-9.224533 28.765867-21.034666 29.038933l-60.3904 1.399467-0.759467 46.933333z"
+                                    fill="#EE2DA7"
+                                />
+                                <path
+                                    d="M717.943782 518.587733m-40.379733 0a40.379733 40.379733 0 1 0 80.759467 0 40.379733 40.379733 0 1 0-80.759467 0Z"
+                                    fill="#EE2DA7"
+                                />
+                                <path
+                                    d="M802.090982 433.4848m-40.2432 0a40.2432 40.2432 0 1 0 80.4864 0 40.2432 40.2432 0 1 0-80.4864 0Z"
+                                    fill="#EE2DA7"
+                                />
+                                <path
+                                    d="M633.088316 433.8176m-39.8848 0a39.8848 39.8848 0 1 0 79.7696 0 39.8848 39.8848 0 1 0-79.7696 0Z"
+                                    fill="#EE2DA7"
+                                />
+                                <path
+                                    d="M717.320849 349.610667m-39.645867 0a39.645867 39.645867 0 1 0 79.291734 0 39.645867 39.645867 0 1 0-79.291734 0Z"
+                                    fill="#EE2DA7"
+                                />
+                            </symbol>
+                        </svg>
+                        <svg class="w-6 h-6" aria-hidden="true">
+                            <use href="#svgrepo-538774" /></svg
+                    ></a>
                 </div>
-            </div>
+            </nav>
 
-            <script>
-                const loopPhases = [
-                    {
-                        label: '⏱ Timer Queue',
-                        sub: 'setTimeout / setInterval',
-                        desc: 'Runs callbacks whose timer has expired. A 0ms setTimeout lands here - not immediately.',
-                        bg: 'bg-amber-950/30',
-                        border: 'border-amber-800/50',
-                        badge: 'bg-amber-900/60 text-amber-300',
-                        subColor: 'text-amber-200/80',
-                    },
-                    {
-                        label: '📁 I/O Queue (Poll)',
-                        sub: 'fs / net / child_process',
-                        desc: 'Executes I/O callbacks. If nothing is ready and no timers are due, the loop can block here waiting for events.',
-                        bg: 'bg-emerald-950/30',
-                        border: 'border-emerald-800/50',
-                        badge: 'bg-emerald-900/60 text-emerald-300',
-                        subColor: 'text-emerald-200/80',
-                    },
-                    {
-                        label: '✅ Check Queue',
-                        sub: 'setImmediate',
-                        desc: 'Runs callbacks scheduled with setImmediate, right after the poll phase completes.',
-                        bg: 'bg-violet-950/30',
-                        border: 'border-violet-800/50',
-                        badge: 'bg-violet-900/60 text-violet-300',
-                        subColor: 'text-violet-200/80',
-                    },
-                    {
-                        label: '🔒 Close Queue',
-                        sub: 'server / socket / stream close',
-                        desc: "Runs 'close' callbacks, e.g. socket.on('close', ...). The final phase before the loop repeats.",
-                        bg: 'bg-rose-950/30',
-                        border: 'border-rose-800/50',
-                        badge: 'bg-red-900/60 text-red-300',
-                        subColor: 'text-rose-200/80',
-                    },
-                ];
-
-                let loopIdx = 0;
-                const loopPanel =
-                    document.getElementById('loop-panel');
-                const loopDots = document.getElementById('loop-dots');
-                const loopCounter =
-                    document.getElementById('loop-counter');
-
-                function renderLoop() {
-                    const p = loopPhases[loopIdx];
-                    loopPanel.className = `w-full rounded-xl px-6 py-6 text-center border transition-colors min-h-48 flex flex-col items-center justify-center hover:-translate-y-px hover:shadow-xl hover:shadow-black/50 ${p.bg} ${p.border}`;
-                    loopPanel.innerHTML = `
-                    <div class="mb-5 pb-4 border-b border-slate-700/60 w-full flex items-center justify-center gap-2">
-                        <span class="bg-blue-900/60 text-blue-300 font-bold px-3 py-1 rounded-full">microtasks</span>
-                        <span class="text-slate-400 font-mono">drain fully (nextTick → Promise) before entering the queue</span>
-                    </div>
-                    <span class="${p.badge} font-bold px-3 py-1 rounded-full text-lg">${p.label}</span>
-                    <span class="block ${p.subColor} mt-2 font-mono">${p.sub}</span>
-                    <p class="text-slate-300 mt-4 max-w-md leading-relaxed">${p.desc}</p>
-                    <div class="mt-5 pt-4 border-t border-slate-700/60 w-full flex items-center justify-center gap-2">
-                        <span class="bg-blue-900/60 text-blue-300 font-bold px-3 py-1 rounded-full">microtasks</span>
-                        <span class="text-slate-400 font-mono">drain fully (nextTick → Promise) before the next phase</span>
-                    </div>
-                `;
-                    loopDots.innerHTML = loopPhases
-                        .map(
-                            (_, i) =>
-                                `<span class="w-2 h-2 rounded-full transition-colors ${
-                                    i === loopIdx
-                                        ? 'bg-blue-500'
-                                        : 'bg-slate-600'
-                                }"></span>`,
-                        )
-                        .join('');
-                    loopCounter.textContent =
-                        `${loopIdx + 1} / ${loopPhases.length}` +
-                        (loopIdx === loopPhases.length - 1
-                            ? '  ⟳ next wraps to Timer'
-                            : '');
-                }
-
-                document
-                    .getElementById('loop-prev')
-                    .addEventListener('click', () => {
-                        loopIdx =
-                            (loopIdx - 1 + loopPhases.length) %
-                            loopPhases.length;
-                        renderLoop();
-                    });
-                document
-                    .getElementById('loop-next')
-                    .addEventListener('click', () => {
-                        loopIdx = (loopIdx + 1) % loopPhases.length;
-                        renderLoop();
-                    });
-
-                renderLoop();
-            </script>
-
-            <!-- ===== CLOSE QUEUE EXPLANATION ===== -->
-            <div
-                class="bg-slate-800 rounded-2xl shadow-2xl border border-slate-700/70 p-6 sm:p-8 mb-10"
+            <section
+                id="what"
+                class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 scroll-mt-6"
             >
-                <h2
-                    class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-3"
-                >
-                    <span class="text-2xl">🔒</span> What goes in the
-                    <span
-                        class="font-mono bg-rose-900/40 text-rose-200 px-2 py-0.5 rounded text-base"
-                        >close</span
-                    >
-                    queue?
+                <h2 class="text-2xl font-bold text-white mb-4">
+                    1. What is it?
                 </h2>
-                <p class="text-slate-300 mb-4">
+                <p class="text-xl text-slate-100">
+                    A loop that keeps asking:
+                    <strong
+                        >"Has the currently running code finished?
+                        Then which waiting function runs
+                        next?"</strong
+                    >
+                </p>
+                <p class="mt-4">
+                    JavaScript runs your code on
+                    <strong>one thread</strong>, so it does one thing
+                    at a time:
+                </p>
+                <ol class="ml-6 mt-1 list-decimal">
+                    <li>
+                        Your code runs now, including any synchronous
+                        callbacks.
+                    </li>
+                    <li>
+                        Some of it says "run this function later": a
+                        timer, a file read. <br />
+                        Slow work (network, disk, timers) is handed
+                        off to someone else: the browser, or in NodeJS
+                        the operating system and
+                        <a
+                            class="text-sky-900 underline"
+                            href="https://libuv.org/"
+                        >
+                            <code>libuv</code></a
+                        >.
+                    </li>
+                    <li>
+                        Those functions wait in queues, in other words
+                        it had delegated those slow works, but when
+                        the work finishes, its callback waits in a
+                        queue until the event loop picks it up.
+                    </li>
+                    <li>
+                        When nothing is running, the event loop picks
+                        the next one and runs it.
+                    </li>
+                </ol>
+                <details
+                    class="mt-4 rounded-r-xl border-l-4 border-sky-500 bg-sky-950/30 p-4 text-sky-200"
+                >
+                    <summary>
+                        <b>"Callback"</b> in general says nothing
+                        about timing. So do not conflate it with
+                        asynchronous:
+                    </summary>
+                    <pre
+                        class="mt-1"
+                    ><code class="language-javascript">// Synchronous callback
+[1, 2].map((n) => n * 2);
+// Asynchronous callback
+fs.readFile('/Users/joe/test.txt', 'utf8', (err, data) => {});</code></pre>
+                </details>
+                <p class="mt-4">
+                    Think of one waiter in a restaurant. The waiter
+                    does not stand in the kitchen until your food is
+                    cooked. They take the order, serve other tables,
+                    and come back when the dish is ready.
+                </p>
+            </section>
+
+            <section
+                id="why"
+                class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 scroll-mt-6"
+            >
+                <h2 class="text-2xl font-bold text-white mb-4">
+                    2. What does it do for us?
+                </h2>
+                <p class="mb-4">
+                    One thread can serve many requests at once,
+                    because waiting costs nothing.
+                </p>
+                <svg
+                    viewBox="0 0 640 200"
+                    class="w-full"
+                    role="img"
+                    aria-label="Blocking code handles three requests one after another, the event loop overlaps their waiting time"
+                    font-size="14"
+                >
+                    <g fill="#e2e8f0">
+                        <text x="0" y="20" font-weight="bold">
+                            Blocking: wait for each one
+                        </text>
+                        <text x="0" y="115" font-weight="bold">
+                            Event loop: wait for all at once
+                        </text>
+                    </g>
+                    <g fill="#22d3ee">
+                        <rect x="0" y="32" width="24" height="22" />
+                        <rect x="204" y="32" width="24" height="22" />
+                        <rect x="408" y="32" width="24" height="22" />
+                        <rect x="0" y="127" width="24" height="18" />
+                        <rect x="26" y="149" width="24" height="18" />
+                        <rect x="52" y="171" width="24" height="18" />
+                    </g>
+                    <g fill="#334155">
+                        <rect x="24" y="32" width="180" height="22" />
+                        <rect
+                            x="228"
+                            y="32"
+                            width="180"
+                            height="22"
+                        />
+                        <rect
+                            x="432"
+                            y="32"
+                            width="180"
+                            height="22"
+                        />
+                        <rect
+                            x="24"
+                            y="127"
+                            width="180"
+                            height="18"
+                        />
+                        <rect
+                            x="50"
+                            y="149"
+                            width="180"
+                            height="18"
+                        />
+                        <rect
+                            x="76"
+                            y="171"
+                            width="180"
+                            height="18"
+                        />
+                    </g>
+                    <g fill="#94a3b8" font-size="12">
+                        <text x="80" y="48">request 1 waiting</text>
+                        <text x="284" y="48">request 2 waiting</text>
+                        <text x="488" y="48">request 3 waiting</text>
+                        <text x="80" y="141">request 1 waiting</text>
+                        <text x="106" y="163">request 2 waiting</text>
+                        <text x="132" y="185">request 3 waiting</text>
+                    </g>
+                </svg>
+                <p class="mt-3 text-sm text-slate-400">
+                    <span class="text-cyan-400">Cyan</span>: your
+                    JavaScript running. Grey: waiting for a database,
+                    file or API.
+                </p>
+                <details
+                    class="mt-4 rounded-r-xl border-l-4 border-amber-500 bg-amber-950/30 p-4 text-amber-200"
+                >
+                    <summary>
+                        The catch: a long calculation (a huge loop,
+                        <code class="text-sky-900"
+                            >fs.readFileSync</code
+                        >
+                        on a big file) keeps the thread busy, and
+                        every other request waits. Do <b>not</b> block
+                        the event loop. Here are a list of real
+                        examples of what will happen if you block your
+                        event loop:
+                    </summary>
+
+                    <ol class="ml-6 list-decimal mt-1">
+                        <li>
+                            <a
+                                href="https://www.linkedin.com/in/yunongxiao/"
+                                target="_blank"
+                                class="text-sky-500 underline"
+                                >Yunong Xiao</a
+                            >
+                            at Netflix back in 2014 encountered a
+                            latency problem. Essentially Express.js
+                            recursively was iterating through all the
+                            route handlers for all endpoints. And
+                            those handlers were stored in one global
+                            array. Express was then invoking all
+                            handlers until it was able to find the
+                            right route handler 😱!
+                            <br />
+                            <b>Lesson</b>: cheap synchronous work
+                            stops being cheap when its input grows
+                            without limit (<a
+                                href="https://www.infoq.com/news/2014/12/expressjs-burned-netflix"
+                                target="_blank"
+                                class="text-sky-500 underline"
+                                >read more</a
+                            >). Here Express was adding to a global
+                            list indefinitely which in return was
+                            blocking the poor event loop 🥲.
+                        </li>
+                        <li>
+                            <a
+                                href="https://www.linkedin.com/in/jay-bell-b7017681/"
+                                target="_blank"
+                                class="text-sky-500 underline"
+                                >Jay Bell</a
+                            >
+                            trellis pods in their Kubernetes cluster
+                            was getting killed even though in the logs
+                            were saying that the pod was just
+                            processing requests without any issue. And
+                            when they checked their observability
+                            tools to make sure if this is a resource
+                            issue they realized that it was not!
+                            <br />
+                            The pods were failing their live-ness
+                            checks and subsequently killed by
+                            Kubernetes. So after their agents
+                            investigated it they realized that the
+                            event loop would get blocked long enough
+                            that live-ness checks was not handled in
+                            time. Thus Kubernetes was killing the
+                            pods.
+                            <br />
+                            So there they were calling
+                            <code class="text-sky-900"
+                                >JSON.parse</code
+                            >
+                            twice in an internal data access library
+                            and that guy was contributing to the
+                            overall issue of blocking the event loop
+                            (<a
+                                href="https://tech.trellis.org/blog/2026-05-20-Surviving-the-Parsing-Storm/"
+                                target="_blank"
+                                class="text-sky-500 underline"
+                                >read more</a
+                            >).
+                        </li>
+                    </ol>
+                    <a
+                        href="https://medium.com/@RisingStack/node-js-war-stories-debugging-issues-in-production-df3f7c50d15e"
+                        class="text-sky-500 underline"
+                        >More issues here</a
+                    >.
+                </details>
+            </section>
+
+            <section
+                id="how"
+                class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 scroll-mt-6"
+            >
+                <h2 class="text-2xl font-bold text-white mb-4">
+                    3. How does it work?
+                </h2>
+                <pre class="mermaid">
+flowchart LR
+    A["Call stack<br/>runs your code"] -- "hands off slow work" --> B["Browser, or <br/>OS + libuv<br/>does the waiting"]
+    B -- "done" --> C["Queues<br/>hold the callbacks"]
+    C -- "event loop picks one<br/>when the stack is empty" --> A
+                </pre>
+                <p class="mt-4">There are two kinds of queues:</p>
+                <ul class="mt-2 list-disc pl-5 space-y-1">
+                    <li>
+                        <strong class="text-slate-100"
+                            >Microtasks</strong
+                        >
+                        (VIP line): Promise callbacks and
+                        <code class="text-sky-900">await</code>. Node
+                        adds
+                        <code class="text-sky-900"
+                            >process.nextTick</code
+                        >, which goes first (except in the top-level
+                        code of an ES module, see the quiz below).
+                    </li>
+                    <li>
+                        <strong class="text-slate-100">Tasks</strong>
+                        (normal line): timers, I/O, events.
+                    </li>
+                </ul>
+                <p class="mt-4">
+                    The rule: finish the current code, empty the VIP
+                    line completely, take
+                    <strong>one</strong> task, repeat.
+                </p>
+                <p class="mt-6 mb-3">
+                    Guess the output of this Node.js script:
+                </p>
+                <div class="code-card">
+                    <div class="code-card-title">
+                        quiz.cjs (CommonJS)
+                    </div>
+                    <pre><code class="language-javascript">console.log('A');
+
+setTimeout(() =&gt; console.log('timeout'), 0);
+Promise.resolve().then(() =&gt; console.log('promise'));
+process.nextTick(() =&gt; console.log('nextTick'));
+
+console.log('B');</code></pre>
+                </div>
+                <details
+                    class="mt-3 rounded-xl border border-slate-700 p-4"
+                >
+                    <summary
+                        class="cursor-pointer font-semibold text-slate-100"
+                    >
+                        Show the answer
+                    </summary>
+                    <ol class="mt-3 list-decimal pl-5 space-y-1">
+                        <li>
+                            <code class="text-sky-900">A</code>,
+                            <code class="text-sky-900">B</code>: the
+                            current code always finishes first.
+                        </li>
+                        <li>
+                            <code class="text-sky-900">nextTick</code
+                            >,
+                            <code class="text-sky-900">promise</code>:
+                            then the microtasks.
+                        </li>
+                        <li>
+                            <code class="text-sky-900">timeout</code>:
+                            then a task, even with a delay of 0.
+                        </li>
+                    </ol>
+                    <p class="mt-4">
+                        <strong class="text-slate-100"
+                            >Run it as an ES module</strong
+                        >
+                        (<code class="text-sky-900">quiz.mjs</code>)
+                        and you get:
+                        <code class="text-sky-900">A</code>,
+                        <code class="text-sky-900">B</code>,
+                        <code class="text-sky-900">promise</code>,
+                        <code class="text-sky-900">nextTick</code>,
+                        <code class="text-sky-900">timeout</code>.
+                    </p>
+                    <p class="mt-2">
+                        Why? Node runs the top-level code of an ES
+                        module from inside the Promise microtask
+                        queue. That queue is already being emptied, so
+                        <code class="text-sky-900">promise</code> runs
+                        before Node gets to the
+                        <code class="text-sky-900">nextTick</code>
+                        queue. Inside a timer or I/O callback,
+                        <code class="text-sky-900">nextTick</code>
+                        goes first in both module systems.
+                    </p>
+                </details>
+            </section>
+
+            <section
+                id="pattern"
+                class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 scroll-mt-6"
+            >
+                <h2 class="text-2xl font-bold text-white mb-4">
+                    4. Which design pattern is this?
+                </h2>
+                <p>
                     The
                     <strong class="text-slate-100"
-                        >close queue</strong
-                    >
-                    is the <em class="text-slate-100">final</em> phase
-                    of the Node.js event loop. It holds callbacks that
-                    are invoked when a resource is
-                    <strong class="text-slate-100">closed</strong>.
-                    These are typically registered via
-                    <code
-                        class="bg-slate-700 px-1.5 py-0.5 rounded text-sm text-slate-200"
-                        >.on('close', ...)</code
-                    >
-                    or the callback passed to
-                    <code
-                        class="bg-slate-700 px-1.5 py-0.5 rounded text-sm text-slate-200"
-                        >.close(...)</code
-                    >.
+                        >Reactor pattern</strong
+                    >: instead of one thread per request waiting
+                    around, a single loop waits for
+                    <em>all</em> events and calls the handler
+                    registered for whichever one is ready.
                 </p>
-
-                <div class="grid sm:grid-cols-2 gap-4 text-sm">
-                    <div
-                        class="bg-slate-700/50 rounded-xl p-4 border border-slate-600"
+                <pre class="mermaid mt-4">
+sequenceDiagram
+    participant App as Your code
+    participant EL as Event loop (reactor)
+    participant OS as OS / libuv
+    App->>EL: register handler
+    EL->>OS: tell me when it is ready
+    OS-->>EL: ready
+    EL->>App: call the handler
+                </pre>
+                <p class="mt-4">
+                    You will also meet the
+                    <strong class="text-slate-100"
+                        >Observer pattern</strong
                     >
-                        <span class="font-semibold text-slate-100"
-                            >🖥 Server</span
-                        >
-                        <ul
-                            class="mt-1 space-y-1 text-slate-300 list-disc list-inside"
-                        >
-                            <li>
-                                <code
-                                    class="bg-slate-800 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                                    >server.close(callback)</code
-                                >
-                            </li>
-                            <li>
-                                <code
-                                    class="bg-slate-800 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                                    >server.on('close', cb)</code
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                    <div
-                        class="bg-slate-700/50 rounded-xl p-4 border border-slate-600"
-                    >
-                        <span class="font-semibold text-slate-100"
-                            >🔌 Socket / Stream</span
-                        >
-                        <ul
-                            class="mt-1 space-y-1 text-slate-300 list-disc list-inside"
-                        >
-                            <li>
-                                <code
-                                    class="bg-slate-800 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                                    >socket.on('close', cb)</code
-                                >
-                            </li>
-                            <li>
-                                <code
-                                    class="bg-slate-800 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                                    >stream.on('close', cb)</code
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                    <div
-                        class="bg-slate-700/50 rounded-xl p-4 border border-slate-600 sm:col-span-2"
-                    >
-                        <span class="font-semibold text-slate-100"
-                            >👶 Child Process</span
-                        >
-                        <ul
-                            class="mt-1 space-y-1 text-slate-300 list-disc list-inside"
-                        >
-                            <li>
-                                <code
-                                    class="bg-slate-800 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                                    >child.on('close', cb)</code
-                                >
-                                - emitted when the child process has
-                                terminated
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+                    (<code class="text-sky-900"
+                        >emitter.on('data', handler)</code
+                    >). Note that
+                    <code class="text-sky-900">emit</code> itself is
+                    synchronous; it is not the event loop.
+                </p>
+            </section>
 
-                <div
-                    class="mt-4 bg-rose-950/30 border-l-4 border-rose-500 rounded-r-xl p-4 text-rose-200"
-                >
-                    <span class="font-semibold">⏳ When?</span>
-                    The close queue runs <strong>after</strong> the
-                    check queue (<code
-                        class="bg-rose-900/40 px-1.5 py-0.5 rounded text-xs text-rose-200"
-                        >setImmediate</code
-                    >) and <strong>before</strong> the event loop
-                    restarts. Microtasks (nextTick &amp; Promise) are
-                    drained <em>after every phase</em>, including
-                    after the close queue.
-                </div>
-            </div>
-
-            <!-- ===== SIDE-BY-SIDE CODE ===== -->
-            <div
-                class="bg-slate-800 rounded-2xl shadow-2xl border border-slate-700/70 p-6 sm:p-8 mb-10"
+            <section
+                id="elsewhere"
+                class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 scroll-mt-6"
             >
-                <h2
-                    class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-4"
-                >
-                    Node
-                    <svg
-                        class="w-10"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 128 128"
+                <h2 class="text-2xl font-bold text-white mb-4">
+                    5. Where else do you see it?
+                </h2>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <div
+                        class="rounded-xl border border-slate-700 bg-slate-800/60 p-4"
                     >
-                        <path
-                            fill="#83CD29"
-                            d="M112.771 30.334L68.674 4.729c-2.781-1.584-6.402-1.584-9.205 0L14.901 30.334C12.031 31.985 10 35.088 10 38.407v51.142c0 3.319 2.084 6.423 4.954 8.083l11.775 6.688c5.628 2.772 7.617 2.772 10.178 2.772 8.333 0 13.093-5.039 13.093-13.828v-50.49c0-.713-.371-1.774-1.071-1.774h-5.623C42.594 41 41 42.061 41 42.773v50.49c0 3.896-3.524 7.773-10.11 4.48L18.723 90.73c-.424-.23-.723-.693-.723-1.181V38.407c0-.482.555-.966.982-1.213l44.424-25.561c.415-.235 1.025-.235 1.439 0l43.882 25.555c.42.253.272.722.272 1.219v51.142c0 .488.183.963-.232 1.198l-44.086 25.576c-.378.227-.847.227-1.261 0l-11.307-6.749c-.341-.198-.746-.269-1.073-.086-3.146 1.783-3.726 2.02-6.677 3.043-.726.253-1.797.692.41 1.929l14.798 8.754a9.294 9.294 0 004.647 1.246c1.642 0 3.25-.426 4.667-1.246l43.885-25.582c2.87-1.672 4.23-4.764 4.23-8.083V38.407c0-3.319-1.36-6.414-4.229-8.073zM77.91 81.445c-11.726 0-14.309-3.235-15.17-9.066-.1-.628-.633-1.379-1.272-1.379h-5.731c-.709 0-1.279.86-1.279 1.566 0 7.466 4.059 16.512 23.453 16.512 14.039 0 22.088-5.455 22.088-15.109 0-9.572-6.467-12.084-20.082-13.886-13.762-1.819-15.16-2.738-15.16-5.962 0-2.658 1.184-6.203 11.374-6.203 9.105 0 12.461 1.954 13.842 8.091.118.577.645.991 1.24.991h5.754c.354 0 .692-.143.94-.396.24-.272.367-.613.335-.979-.891-10.568-7.912-15.493-22.112-15.493-12.631 0-20.166 5.334-20.166 14.275 0 9.698 7.497 12.378 19.622 13.577 14.505 1.422 15.633 3.542 15.633 6.395 0 4.955-3.978 7.066-13.309 7.066z"
+                        <h3 class="font-bold text-white">Dart</h3>
+                        <p class="mt-1 text-sm">
+                            Very close to JavaScript: an event queue
+                            plus a microtask queue.
+                        </p>
+                    </div>
+                    <div
+                        class="rounded-xl border border-slate-700 bg-slate-800/60 p-4"
+                    >
+                        <h3 class="font-bold text-white">Python</h3>
+                        <p class="mt-1 text-sm">
+                            <code class="text-sky-900">asyncio</code>:
+                            you start the loop yourself with
+                            <code class="text-sky-900"
+                                >asyncio.run()</code
+                            >.
+                        </p>
+                    </div>
+                    <div
+                        class="rounded-xl border border-slate-700 bg-slate-800/60 p-4"
+                    >
+                        <h3 class="font-bold text-white">Rust</h3>
+                        <p class="mt-1 text-sm">
+                            No built-in loop; a runtime such as Tokio
+                            provides it, often on many threads.
+                        </p>
+                    </div>
+                    <div
+                        class="rounded-xl border border-slate-700 bg-slate-800/60 p-4"
+                    >
+                        <h3 class="font-bold text-white">Go</h3>
+                        <p class="mt-1 text-sm">
+                            Hidden in the runtime. You write
+                            blocking-style code and goroutines are
+                            parked while they wait.
+                        </p>
+                    </div>
+                    <div
+                        class="rounded-xl border border-slate-700 bg-slate-800/60 p-4"
+                    >
+                        <h3 class="font-bold text-white">Java</h3>
+                        <p class="mt-1 text-sm">
+                            Netty and Vert.x are built around event
+                            loops.
+                        </p>
+                    </div>
+                    <div
+                        class="rounded-xl border border-slate-700 bg-slate-800/60 p-4"
+                    >
+                        <h3 class="font-bold text-white">C</h3>
+                        <p class="mt-1 text-sm">
+                            Nginx and Redis run their own event loops;
+                            libuv is the C library Node uses.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="deeper"
+                class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 scroll-mt-6"
+            >
+                <h2 class="text-2xl font-bold text-white mb-4">
+                    6. Deeper: the Node.js phases
+                </h2>
+                <p class="mb-4">
+                    In Node.js the "normal line" is really several
+                    queues, visited in a fixed order. One full round
+                    is an iteration. Click a phase:
+                </p>
+                <svg
+                    viewBox="0 0 640 340"
+                    class="w-full"
+                    text-anchor="middle"
+                    role="group"
+                    aria-label="The loop goes through timers, poll, check and close, then repeats"
+                >
+                    <defs>
+                        <marker
+                            id="arrow"
+                            viewBox="0 0 10 10"
+                            refX="8"
+                            refY="5"
+                            markerWidth="7"
+                            markerHeight="7"
+                            orient="auto"
+                        >
+                            <path
+                                d="M0 0L10 5L0 10z"
+                                fill="#64748b"
+                            />
+                        </marker>
+                    </defs>
+                    <g
+                        fill="none"
+                        stroke="#64748b"
+                        stroke-width="2"
+                        marker-end="url(#arrow)"
+                    >
+                        <path d="M427 50Q510 55 510 134" />
+                        <path d="M510 204Q510 285 429 290" />
+                        <path d="M213 290Q130 285 130 206" />
+                        <path d="M130 136Q130 55 211 50" />
+                    </g>
+                    <g
+                        class="phase cursor-pointer"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <rect
+                            x="215"
+                            y="18"
+                            width="210"
+                            height="64"
+                            rx="14"
+                            fill="#1e293b"
+                            stroke="#475569"
+                            stroke-width="2"
                         />
-                    </svg>
-                    Snippet
-                </h2>
-                <p class="text-slate-300 mb-5">
-                    Run the demo with the probe preloaded to see each
-                    log line annotated with the loop iteration and the
-                    phase.
+                        <text
+                            x="320"
+                            y="45"
+                            fill="#f1f5f9"
+                            font-weight="bold"
+                            font-size="16"
+                        >
+                            1. timers
+                        </text>
+                        <text
+                            x="320"
+                            y="68"
+                            fill="#94a3b8"
+                            font-size="12"
+                        >
+                            setTimeout, setInterval
+                        </text>
+                    </g>
+                    <g
+                        class="phase cursor-pointer"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <rect
+                            x="405"
+                            y="138"
+                            width="210"
+                            height="64"
+                            rx="14"
+                            fill="#1e293b"
+                            stroke="#475569"
+                            stroke-width="2"
+                        />
+                        <text
+                            x="510"
+                            y="165"
+                            fill="#f1f5f9"
+                            font-weight="bold"
+                            font-size="16"
+                        >
+                            2. poll
+                        </text>
+                        <text
+                            x="510"
+                            y="188"
+                            fill="#94a3b8"
+                            font-size="12"
+                        >
+                            I/O: network, files
+                        </text>
+                    </g>
+                    <g
+                        class="phase cursor-pointer"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <rect
+                            x="215"
+                            y="258"
+                            width="210"
+                            height="64"
+                            rx="14"
+                            fill="#1e293b"
+                            stroke="#475569"
+                            stroke-width="2"
+                        />
+                        <text
+                            x="320"
+                            y="285"
+                            fill="#f1f5f9"
+                            font-weight="bold"
+                            font-size="16"
+                        >
+                            3. check
+                        </text>
+                        <text
+                            x="320"
+                            y="308"
+                            fill="#94a3b8"
+                            font-size="12"
+                        >
+                            setImmediate
+                        </text>
+                    </g>
+                    <g
+                        class="phase cursor-pointer"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <rect
+                            x="25"
+                            y="138"
+                            width="210"
+                            height="64"
+                            rx="14"
+                            fill="#1e293b"
+                            stroke="#475569"
+                            stroke-width="2"
+                        />
+                        <text
+                            x="130"
+                            y="165"
+                            fill="#f1f5f9"
+                            font-weight="bold"
+                            font-size="16"
+                        >
+                            4. close
+                        </text>
+                        <text
+                            x="130"
+                            y="188"
+                            fill="#94a3b8"
+                            font-size="12"
+                        >
+                            socket.on('close')
+                        </text>
+                    </g>
+                    <text
+                        x="320"
+                        y="164"
+                        fill="#93c5fd"
+                        font-size="13"
+                    >
+                        after every callback:
+                    </text>
+                    <text
+                        x="320"
+                        y="186"
+                        fill="#93c5fd"
+                        font-size="13"
+                    >
+                        nextTick, then Promises
+                    </text>
+                </svg>
+                <p
+                    id="phase-desc"
+                    class="mt-3 min-h-14 text-center text-slate-100"
+                    aria-live="polite"
+                ></p>
+                <p class="mt-3 text-sm text-slate-400">
+                    libuv also has two internal steps between timers
+                    and poll (pending callbacks, and idle/prepare).
+                    You rarely need them.
                 </p>
 
-                <div
-                    class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start"
-                >
-                    <!-- Left: event-loop-demo.js -->
-                    <div>
-                        <div class="code-card">
-                            <div class="code-card-title">
-                                event-loop-demo.js (main script)
-                            </div>
-                            <pre><code class="language-javascript">const fs = require('fs');
-const http = require('http');
+                <h3 class="mt-8 mb-3 text-lg font-bold text-white">
+                    See it in action
+                </h3>
+                <p class="mb-3">
+                    Everything below is scheduled from inside an I/O
+                    callback, so we start in the poll phase and the
+                    order is always the same. The numbers are the
+                    output order.
+                </p>
+                <div class="code-card">
+                    <div class="code-card-title">demo.cjs</div>
+                    <pre><code class="language-javascript">const fs = require('node:fs');
 
-console.log('=== Event Loop Order ===\n');
+fs.readFile(__filename, () =&gt; {
+  console.log('1. poll: file read finished');
 
-// -------- Close queue --------
-const server = http.createServer((req, res) => res.end('OK'));
-server.on('close', () => {
-  console.log('8. [Close] server closed');
-});
-
-server.listen(0, () => {
-  console.log(`Server listening on port ${server.address().port}`);
-  setImmediate(() => {
-    console.log('Closing server...');
-    server.close();
+  setTimeout(() =&gt; console.log('6. timers: setTimeout'), 0);
+  setImmediate(() =&gt; {
+    console.log('4. check: first setImmediate');
+    Promise.resolve().then(() =&gt; console.log('   microtask in between'));
   });
-});
+  setImmediate(() =&gt; console.log('5. check: second setImmediate'));
 
-// -------- 1. Microtasks (nextTick) --------
-process.nextTick(() => {
-  console.log('1. [Micro] nextTick');
-});
-
-// -------- 2. Microtasks (Promise) --------
-Promise.resolve().then(() => {
-  console.log('2. [Micro] Promise');
-});
-
-// -------- 3. Timer queue --------
-setTimeout(() => {
-  console.log('3. [Timer] setTimeout 0ms');
-}, 0);
-
-// -------- 4. I/O queue --------
-fs.readFile(__filename, () => {
-  console.log('4. [I/O] fs.readFile');
-});
-
-// -------- 5. Check queue --------
-setImmediate(() => {
-  console.log('5. [Check] setImmediate');
-});
-
-// -------- Microtasks between phases --------
-setTimeout(() => {
-  process.nextTick(() => console.log('   [Micro] nextTick (after timer)'));
-  Promise.resolve().then(() => console.log('   [Micro] Promise (after timer)'));
-}, 0);
-
-fs.readFile(__filename, () => {
-  process.nextTick(() => console.log('   [Micro] nextTick (after I/O)'));
-  Promise.resolve().then(() => console.log('   [Micro] Promise (after I/O)'));
-});
-
-setImmediate(() => {
-  process.nextTick(() => console.log('   [Micro] nextTick (after check)'));
-  Promise.resolve().then(() => console.log('   [Micro] Promise (after check)'));
-});
-
-server.on('close', () => {
-  process.nextTick(() => console.log('   [Micro] nextTick (after close)'));
-  Promise.resolve().then(() => console.log('   [Micro] Promise (after close)'));
+  Promise.resolve().then(() =&gt; console.log('3. microtask: Promise'));
+  process.nextTick(() =&gt; console.log('2. microtask: nextTick'));
 });</code></pre>
-                        </div>
-                    </div>
-
-                    <!-- Right: probe-iter.js -->
-                    <div>
-                        <div class="code-card">
-                            <div class="code-card-title">
-                                probe-iter.js (preload with
-                                <code
-                                    class="bg-slate-700 px-1 py-0.5 rounded text-xs"
-                                    >-r</code
-                                >)
-                            </div>
-                            <pre><code class="language-javascript">// Annotates every log line with loop iteration + phase
-const async_hooks = require('async_hooks');
-const types = new Map();
-
-async_hooks.createHook({
-  init(id, type) { types.set(id, type); }
-}).enable();
-
-let iter = 0;
-// a "sentinel" immediate re-armed every iteration marks each check phase
-(
-  function mark() {
-    iter++;
-    const im = setImmediate(mark);
-    im.unref && im.unref();
-  }
-)();
-
-iter = 0;
-
-const PHASE = {
-  Timeout: 'TIMER phase',
-  Immediate: 'CHECK phase',
-  FSREQCALLBACK: 'POLL phase (I/O)',
-  TickObject: 'nextTick drain',
-  PROMISE: 'microtask drain'
-};
-const orig = console.log.bind(console);
-
-console.log = (...a) => {
-  const t = types.get(async_hooks.executionAsyncId()) || 'sync';
-  orig(`[iter ${iter}] [${(PHASE[t] || t).padEnd(17)}] ${a.join(' ')}`);
-};</code></pre>
-                        </div>
-                    </div>
                 </div>
-
-                <div
-                    class="mt-5 flex flex-wrap items-center gap-3 text-sm"
+                <details
+                    class="mt-3 rounded-xl border border-slate-700 p-4"
                 >
-                    <span
-                        class="inline-flex items-center gap-1 bg-emerald-900/40 text-emerald-200 px-3 py-1.5 rounded-full border border-emerald-700/50"
+                    <summary
+                        class="cursor-pointer font-semibold text-slate-100"
                     >
-                        <span class="text-base">▶</span> Run with
-                        <code
-                            class="bg-emerald-800/40 px-1.5 py-0.5 rounded text-xs text-emerald-200"
-                            >node -r ./probe-iter.js
-                            event-loop-demo.js</code
+                        The logs
+                    </summary>
+                    <pre><code class="nohljsln">1. poll: file read finished
+2. microtask: nextTick
+3. microtask: Promise
+4. check: first setImmediate
+    microtask in between
+5. check: second setImmediate
+6. timers: setTimeout</code></pre>
+                </details>
+                <h3 class="mt-8 mb-3 text-lg font-bold text-white">
+                    Two surprises
+                </h3>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>
+                        In the main script (outside any callback), the
+                        order of
+                        <code class="text-sky-900"
+                            >setTimeout(fn, 0)</code
                         >
-                    </span>
-                    <span class="text-slate-500 text-xs"
-                        >- the probe wraps
-                        <code
-                            class="bg-slate-700 px-1 py-0.5 rounded text-xs"
-                            >console.log</code
-                        ></span
-                    >
-                </div>
-            </div>
-
-            <!-- ===== EXPECTED OUTPUT (instrumented) ===== -->
-            <div
-                class="bg-slate-800 rounded-2xl shadow-2xl border border-slate-700/70 p-6 sm:p-8"
-            >
-                <h2
-                    class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-3"
-                >
-                    <i
-                        data-lucide="terminal"
-                        class="h-10 w-10 text-green-400"
-                        stroke-width="3"
-                    ></i>
-                    Expected Console Output (with probe)
-                </h2>
-                <p class="text-slate-300 mb-4">
-                    Each line is prefixed with the loop iteration
-                    <code
-                        class="bg-slate-700 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                        >[iter X]</code
-                    >
-                    and the phase name. This reveals exactly when each
-                    callback executes.
-                </p>
-
-                <div
-                    class="bg-slate-950 border border-slate-800 rounded-xl p-5 text-sm font-mono text-slate-200 overflow-x-auto"
-                >
-                    <pre><span class="text-slate-500">[iter 0] [sync             ] === Event Loop Order ===</span>
-
-<span class="text-slate-500">[iter 0] [nextTick drain   ] Server listening on port 46159</span>
-<span class="text-blue-400">[iter 0] [nextTick drain   ] 1. [Micro] nextTick</span>
-<span class="text-pink-400">[iter 0] [microtask drain  ] 2. [Micro] Promise</span>
-<span class="text-yellow-400">[iter 0] [TIMER phase      ] 3. [Timer] setTimeout 0ms</span>
-<span class="text-blue-400">[iter 0] [nextTick drain   ]    [Micro] nextTick (after timer)</span>
-<span class="text-pink-400">[iter 0] [microtask drain  ]    [Micro] Promise (after timer)</span>
-
-<span class="text-violet-400">[iter 1] [CHECK phase      ] 5. [Check] setImmediate</span>
-<span class="text-blue-400">[iter 1] [nextTick drain   ]    [Micro] nextTick (after check)</span>
-<span class="text-pink-400">[iter 1] [microtask drain  ]    [Micro] Promise (after check)</span>
-
-<span class="text-cyan-400">[iter 1] [CHECK phase      ] Closing server...</span>
-<span class="text-rose-400">[iter 1] [nextTick drain   ] 8. [Close] server closed</span>
-<span class="text-blue-400">[iter 1] [nextTick drain   ]    [Micro] nextTick (after close)</span>
-<span class="text-pink-400">[iter 1] [microtask drain  ]    [Micro] Promise (after close)</span>
-
-<span class="text-emerald-400">[iter 3] [POLL phase (I/O) ] 4. [I/O] fs.readFile</span>
-<span class="text-blue-400">[iter 3] [nextTick drain   ]    [Micro] nextTick (after I/O)</span>
-<span class="text-pink-400">[iter 3] [microtask drain  ]    [Micro] Promise (after I/O)</span></pre>
-                </div>
-
-                <!-- ===== WHY THE ITERATION GAP ===== -->
-                <div
-                    class="mt-5 bg-slate-700/40 border border-slate-600 rounded-xl p-4 text-sm"
-                >
-                    <h4
-                        class="text-slate-100 font-semibold flex items-center gap-2"
-                    >
-                        <span>🧠</span> Why
-                        <span class="text-emerald-400">iter 3</span>
-                        for I/O?
-                    </h4>
-                    <p class="text-slate-300 mt-1 leading-relaxed">
-                        The sentinel
-                        <code
-                            class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200"
-                            >setImmediate</code
+                        and
+                        <code class="text-sky-900"
+                            >setImmediate(fn)</code
                         >
-                        increments
-                        <code
-                            class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200"
-                            >iter</code
+                        is not guaranteed.
+                    </li>
+                    <li>
+                        <code class="text-sky-900"
+                            >server.close()</code
                         >
-                        on <em>every</em> check phase. The file read
-                        completes asynchronously and its callback is
-                        placed in the I/O queue. Because the file
-                        isn't ready during the first Poll phase (iter
-                        0), the loop progresses to Check (iter 1) and
-                        Close. Once the file is read (which happens in
-                        the background), the callback is picked up in
-                        the <strong>next</strong> Poll phase, which is
-                        <span class="text-emerald-400">iter 3</span>
-                        (iter 2 would be the Poll phase where no I/O
-                        was ready again, so it moved on).
-                        <br />
-                        <br />
-                        This is what we meant by
-                        <strong
-                            >"Microtasks (nextTick & Promise) are
-                            drained after every phase, including after
-                            the close queue"</strong
-                        >
-                    </p>
-                </div>
-            </div>
+                        does <em>not</em> use the close phase: a
+                        server's
+                        <code class="text-sky-900">'close'</code>
+                        event is emitted with
+                        <code class="text-sky-900"
+                            >process.nextTick</code
+                        >.
+                    </li>
+                </ul>
+            </section>
         </main>
+
+        <script>
+            const phases = [
+                'Runs callbacks of expired timers. A 0ms setTimeout lands here, they are not executed immediately.',
+                'Runs I/O callbacks. With nothing else to do, the loop waits here for events.',
+                'Runs setImmediate callbacks, right after poll.',
+                'Runs close callbacks of destroyed handles, such as a socket. Then the loop starts over.',
+            ];
+            const boxes = document.querySelectorAll('.phase');
+            const desc = document.getElementById('phase-desc');
+            let phase = 0;
+
+            function render() {
+                boxes.forEach((box, i) =>
+                    box
+                        .querySelector('rect')
+                        .setAttribute(
+                            'stroke',
+                            i === phase ? '#22d3ee' : '#475569',
+                        ),
+                );
+                desc.textContent = phases[phase];
+            }
+
+            boxes.forEach((box, i) => {
+                const select = () => {
+                    phase = i;
+                    render();
+                };
+                box.addEventListener('click', select);
+                box.addEventListener('keydown', (event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ')
+                        return;
+                    event.preventDefault();
+                    select();
+                });
+            });
+
+            render();
+        </script>
 
         <footer class="border-t border-slate-800">
             <div
@@ -608,6 +968,14 @@ console.log = (...a) => {
             </div>
         </footer>
 
+        <script type="module">
+            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.esm.min.mjs';
+            mermaid.initialize({
+                flowchart: { useMaxWidth: false },
+                sequence: { useMaxWidth: false },
+                theme: 'dark',
+            });
+        </script>
         <script src="https://unpkg.com/lucide@1.81.0/dist/umd/lucide.min.js"></script>
         <script>
             lucide.createIcons();
