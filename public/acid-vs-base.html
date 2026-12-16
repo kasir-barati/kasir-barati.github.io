@@ -12,6 +12,9 @@
         <script type="module">
             import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
             mermaid.initialize({
+                flowchart: { useMaxWidth: false },
+                sequence: { useMaxWidth: false },
+
                 startOnLoad: true,
                 theme: 'dark',
                 themeVariables: { fontSize: '14px' },
