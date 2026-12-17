@@ -96,5 +96,12 @@
         "description": "Every update leaves a dead row behind. How VACUUM and autovacuum clean up, and what makes tables bloat.",
         "href": "/postgres-flashcards/mvcc-and-vacuum.html",
         "tags": ["PostgreSQL", "Internals", "MVCC", "Vacuum"]
+    },
+    {
+        "id": "bc2050cd-3bec-42fa-b8bb-e17e60c92e2d",
+        "title": "N+1 Queries and potential issues in Postgres",
+        "description": "Why simple looking ORM code can send hundreds of queries, and how to load related rows in one or two.",
+        "href": "/postgres-flashcards/n-plus-one.html",
+        "tags": ["PostgreSQL", "Performance", "ORM", "SQL"]
     }
 ]
