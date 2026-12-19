@@ -12,5 +12,12 @@
         "description": "Why does listing an array in useEffect loop forever, and why is join() in the dependency list only half a fix? A small reorderable list example.",
         "href": "/react-flashcards/effect-dependencies-new-array.html",
         "tags": ["ReactJS", "Hooks", "Flashcards"]
+    },
+    {
+        "id": "aa323ae8-546c-4e8a-91e0-d199433bc028",
+        "title": "Why resetting state in useEffect crashes when an item is deleted",
+        "description": "Resetting state in useEffect runs one render too late. See how deleting a selected list item crashes that render.",
+        "href": "/react-flashcards/reset-state-in-effect.html",
+        "tags": ["ReactJS", "Hooks", "Flashcards"]
     }
 ]
