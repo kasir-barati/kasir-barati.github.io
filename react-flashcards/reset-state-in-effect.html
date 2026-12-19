@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <title>
+            Why resetting state in useEffect crashes when an item is
+            deleted - ReactJS Flashcard
+        </title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+            integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH"
+            crossorigin="anonymous"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <script
+            src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"
+            integrity="sha384-wjfDDhOPPdjtva8vWBhWeVprSpmxisEu5aYT3q1JyACqXpdKpo3PWZTMVq24MBix"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+        </script>
+        <script type="module">
+            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.esm.min.mjs';
+            mermaid.initialize({
+                flowchart: { useMaxWidth: false },
+                sequence: { useMaxWidth: false },
+                theme: 'dark',
+            });
+        </script>
+    </head>
+    <body
+        class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex items-start justify-center gap-4 p-4 font-sans"
+    >
+        <main
+            class="flex w-full max-w-3xl flex-col items-center justify-center gap-4 sm:flex-row sm:items-start"
+        >
+            <!-- Flashcard -->
+            <div
+                class="w-full min-w-0 flex-1 rounded-3xl bg-slate-900 shadow-2xl ring-1 ring-white/10 overflow-hidden"
+            >
+                <!-- Header -->
+                <div
+                    class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 px-6 py-5"
+                >
+                    <div
+                        class="flex items-center justify-between gap-3"
+                    >
+                        <h1
+                            class="text-2xl font-bold text-white tracking-tight"
+                        >
+                            Why resetting state in useEffect crashes
+                            when an item is deleted
+                        </h1>
+                        <i
+                            data-lucide="atom"
+                            class="h-8 w-8 shrink-0 text-white"
+                        ></i>
+                    </div>
+                </div>
+
+                <!-- Body -->
+                <div
+                    class="p-6 grid grid-cols-1 gap-5 text-sm text-slate-200"
+                >
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2"
+                        >
+                            <i
+                                data-lucide="bug"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            Spot the problem
+                        </h2>
+                        <p class="mt-2">
+                            A list of notes. Click one to select it
+                            and see it below the list. When
+                            <code class="text-indigo-200">notes</code>
+                            changes, we reset the selection in an
+                            effect.
+                        </p>
+                        <pre
+                            class="mt-2"
+                        ><code class="language-javascript">function NoteList({ notes }) {
+  const [selectedId, setSelectedId] = useState(null);
+
+  useEffect(() =&gt; {
+    setSelectedId(null);
+  }, [notes]);
+
+  return (
+    &lt;&gt;
+      &lt;ul&gt;
+        {notes.map((note) =&gt; (
+          &lt;li key={note.id}&gt;
+            &lt;button onClick={() =&gt; setSelectedId(note.id)}&gt;
+              {note.text}
+            &lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      {selectedId &amp;&amp; (
+        &lt;p&gt;Selected: {notes.find((note) =&gt; note.id === selectedId).text}&lt;/p&gt;
+      )}
+    &lt;/&gt;
+  );
+}</code></pre>
+                        <p class="mt-2">
+                            Play with it:
+                            <a
+                                href="https://github.com/kasir-barati/bugs/tree/react-reset-state-in-effect"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="break-all text-rose-200 underline"
+                                >runnable example on GitHub</a
+                            >
+                        </p>
+                    </section>
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2"
+                        >
+                            <i
+                                data-lucide="bomb"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            Select Eggs, then delete it
+                        </h2>
+                        <p class="mt-2">
+                            <code class="text-rose-200">notes</code>
+                            no longer has Eggs, but
+                            <code class="text-rose-200"
+                                >selectedId</code
+                            >
+                            is state, so it still points to it. The
+                            page crashes with
+                            <code class="text-rose-200"
+                                >TypeError: can't access property
+                                "text", notes.find(...) is
+                                undefined</code
+                            >.
+                        </p>
+                        <pre class="mermaid mx-auto mt-3 max-w-md">
+sequenceDiagram
+    participant R as Render
+    participant E as Effect
+    Note over R: Eggs is deleted
+    R-&gt;&gt;R: selectedId is still b
+    R-&gt;&gt;R: notes.find(b) is undefined
+    R--xE: TypeError, the effect never runs
+</pre>
+                        <p class="mt-2">
+                            The effect was supposed to reset
+                            <code class="text-rose-200"
+                                >selectedId</code
+                            >, but it runs <b>after</b> the render,
+                            and that render already crashed.
+                        </p>
+                        <p class="mt-2">
+                            The linter rule
+                            <code class="text-rose-200"
+                                >react/set-state-in-effect</code
+                            >
+                            flags the pattern behind it: an effect
+                            that only sets state. It does not stop the
+                            crash, it points at the cause.
+                        </p>
+                    </section>
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            The fix
+                        </h2>
+                        <pre
+                            class="mt-2"
+                        ><code class="language-javascript">const [selectedId, setSelectedId] = useState(null);
+const selected = notes.find((note) =&gt; note.id === selectedId);
+
+// ...
+{selected &amp;&amp; &lt;p&gt;Selected: {selected.text}&lt;/p&gt;}</code></pre>
+                        <p class="mt-2">
+                            Store only the id and look the note up
+                            <b>during</b> render. A deleted note
+                            simply finds nothing, so there is nothing
+                            to reset and no effect.
+                        </p>
+                    </section>
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2"
+                        >
+                            <i
+                                data-lucide="brain"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            Quick check
+                        </h2>
+                        <details
+                            class="mt-2 rounded-xl border border-slate-700 bg-slate-800/60 p-3"
+                        >
+                            <summary class="cursor-pointer">
+                                Is the extra render only a performance
+                                problem?
+                            </summary>
+                            <p class="mt-2 text-slate-400">
+                                No. During that render your state
+                                disagrees with your data. It may show
+                                old values, or crash as above.
+                            </p>
+                        </details>
+                    </section>
+                    <section>
+                        <h2
+                            class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2"
+                        >
+                            <i
+                                data-lucide="target"
+                                class="mr-1 inline h-4 w-4 align-text-bottom"
+                            ></i>
+                            Last Word
+                        </h2>
+                        <p class="mt-2">
+                            An effect cannot protect the render that
+                            comes <b>before</b> it. Do not copy data
+                            into state to fix it later. Derive it
+                            <b>during</b> render.
+                        </p>
+                    </section>
+                </div>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/react-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 bg-slate-800 text-xs font-semibold text-slate-100 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-slate-900 hover:shadow-lg active:translate-x-0 sm:text-sm"
+                    title="Go to ReactJS Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>ReactJS Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 bg-slate-800 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Linter</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
