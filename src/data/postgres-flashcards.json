@@ -103,5 +103,12 @@
         "description": "Why simple looking ORM code can send hundreds of queries, and how to load related rows in one or two.",
         "href": "/postgres-flashcards/n-plus-one.html",
         "tags": ["PostgreSQL", "Performance", "ORM", "SQL"]
+    },
+    {
+        "id": "d7251579-9363-4769-b0ec-fa8baf06fc3a",
+        "title": "NULL Traps",
+        "description": "NOT IN returning no rows, NULL = NULL being unknown, and unique constraints that allow duplicate NULLs.",
+        "href": "/postgres-flashcards/null-traps.html",
+        "tags": ["PostgreSQL", "SQL", "NULL", "Constraints"]
     }
 ]
