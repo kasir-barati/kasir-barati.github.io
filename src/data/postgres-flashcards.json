@@ -110,5 +110,12 @@
         "description": "NOT IN returning no rows, NULL = NULL being unknown, and unique constraints that allow duplicate NULLs.",
         "href": "/postgres-flashcards/null-traps.html",
         "tags": ["PostgreSQL", "SQL", "NULL", "Constraints"]
+    },
+    {
+        "id": "b767de94-07cf-42b3-b608-5225f65419f0",
+        "title": "Slow Queries & EXPLAIN ANALYZE",
+        "description": "Investigate a slow query with EXPLAIN ANALYZE and learn why PostgreSQL may ignore your index.",
+        "href": "/postgres-flashcards/slow-queries.html",
+        "tags": ["PostgreSQL", "Performance", "EXPLAIN", "Indexes"]
     }
 ]
