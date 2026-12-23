@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>NULL Traps — Postgres Flashcard</title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <link rel="stylesheet" href="theme.css" />
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
+            integrity="sha384-6rHCa21MIzRgy01wZnsoz1V0fjZjOvXWb6egWWI/pJpsBUhzWV5B7uQZYDsRabbI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+            hljs.initLineNumbersOnLoad();
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-slate-950 p-4 text-slate-300 antialiased"
+    >
+        <main
+            class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 max-w-270 flex-col aspect-square overflow-clip rounded-lg border-2 border-sky-800 bg-sky-950 shadow-2xl shadow-sky-950/50"
+            >
+                <header
+                    class="border-b-2 border-sky-600 bg-sky-800 px-6 py-5 text-slate-300"
+                >
+                    <div class="max-w-4xl">
+                        <h1
+                            class="text-4xl font-black tracking-tight text-gray-900"
+                        >
+                            <span class="text-sky-200">NULL</span>
+                            means unknown,
+                            <strong class="text-red-800">not</strong>
+                            empty.
+                        </h1>
+                    </div>
+                </header>
+                <section
+                    class="grid flex-1 grid-cols-2 divide-x divide-sky-800"
+                >
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-rose-300">
+                                <i
+                                    data-lucide="triangle-alert"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-rose-300"
+                                >
+                                    The risk
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    One
+                                    <span class="text-sky-200"
+                                        >NULL</span
+                                    >
+                                    empties the result
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-slate-300"
+                                >
+                                    Imagine we want to fetch all users
+                                    who have never placed an order (<a
+                                        href="https://www.crunchydata.com/blog/rise-of-the-anti-join"
+                                        target="_blank"
+                                        class="underline text-orange-500"
+                                        >anti-join</a
+                                    >). Let's also assume
+                                    <code class="text-sky-200"
+                                        >orders.user_id</code
+                                    >
+                                    is optional and can be
+                                    <code class="text-sky-200"
+                                        >NULL</code
+                                    >
+                                    (a guest checkout, for example).
+                                    <br />
+                                    Comparing with
+                                    <code class="text-sky-200"
+                                        >NULL</code
+                                    >
+                                    yields
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >unknown</span
+                                    >, and
+                                    <code class="text-sky-200"
+                                        >WHERE</code
+                                    >
+                                    only keeps rows that are true, so
+                                    <strong
+                                        >it silently returns
+                                        nothing</strong
+                                    >.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        query.sql
+                                    </div>
+                                    <pre><code class="language-sql">SELECT * FROM users
+WHERE id NOT IN (
+  SELECT user_id FROM orders
+);
+-- one NULL user_id in orders
+-- is enough to get 0 rows
+
+SELECT NULL = NULL;  -- NULL
+SELECT 1 &lt;&gt; NULL;    -- NULL</code></pre>
+                                </div>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        Why is no user returned?
+                                    </summary>
+                                    <p class="mt-2 text-slate-400">
+                                        Say the subquery returns
+                                        <code class="text-sky-200"
+                                            >1, NULL, 2</code
+                                        >.
+                                        <code class="text-sky-200"
+                                            >NOT IN</code
+                                        >
+                                        is a chain of
+                                        <code class="text-sky-200"
+                                            >&lt;&gt;</code
+                                        >
+                                        joined by
+                                        <code class="text-sky-200"
+                                            >AND</code
+                                        >.
+                                    </p>
+                                    <div class="code-card mt-2">
+                                        <div class="code-card-title">
+                                            evaluation.sql
+                                        </div>
+                                        <pre><code class="language-sql">id &lt;&gt; 1 AND id &lt;&gt; NULL AND id &lt;&gt; 2
+
+-- user 1, has an order
+FALSE AND NULL AND TRUE  -- FALSE
+
+-- user 5, never ordered
+TRUE AND NULL AND TRUE   -- NULL</code></pre>
+                                    </div>
+                                    <p class="mt-2 text-slate-400">
+                                        A matching user gets
+                                        <code class="text-sky-200"
+                                            >FALSE</code
+                                        >, everyone else gets
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >. No row can ever be
+                                        <code class="text-sky-200"
+                                            >TRUE</code
+                                        >.
+                                    </p>
+                                </details>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-sky-300">
+                                <i
+                                    data-lucide="shield-check"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-sky-300"
+                                >
+                                    The safeguards
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Say what you mean about NULL
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-base leading-normal text-slate-300"
+                            >
+                                <i
+                                    data-lucide="lightbulb"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                ></i>
+                                <span class="text-slate-400"
+                                    >A CHECK constraint passes when
+                                    its result is NULL. Add NOT NULL
+                                    if the value is required.</span
+                                >
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >NOT EXISTS</span
+                                    >
+                                    <i
+                                        data-lucide="search-x"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    Behaves as expected when the
+                                    subquery contains
+                                    <code class="text-sky-200"
+                                        >NULL</code
+                                    >s.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        users_without_orders.sql
+                                    </div>
+                                    <pre><code class="language-sql">SELECT * FROM users u
+WHERE NOT EXISTS (
+  SELECT 1 FROM orders o
+  WHERE o.user_id = u.id
+);</code></pre>
+                                </div>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        Why does the
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >
+                                        not break this one?
+                                    </summary>
+                                    <p class="mt-2 text-slate-400">
+                                        An order with a
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >
+                                        <code class="text-sky-200"
+                                            >user_id</code
+                                        >
+                                        never matches
+                                        <code class="text-sky-200"
+                                            >o.user_id = u.id</code
+                                        >, so the subquery skips it.
+                                        <code class="text-sky-200"
+                                            >EXISTS</code
+                                        >
+                                        only asks whether any row came
+                                        back, so it is always
+                                        <code class="text-sky-200"
+                                            >TRUE</code
+                                        >
+                                        or
+                                        <code class="text-sky-200"
+                                            >FALSE</code
+                                        >. User 5 has no matching
+                                        order and is returned.
+                                    </p>
+                                </details>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >NULL-aware tools</span
+                                    >
+                                    <i
+                                        data-lucide="wrench"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    Ways to handle
+                                    <code class="text-sky-200"
+                                        >NULL</code
+                                    >
+                                    on purpose.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        null_safe.sql
+                                    </div>
+                                    <pre><code class="language-sql">a IS NOT DISTINCT FROM b
+COALESCE(discount, 0) -- fallback
+UNIQUE NULLS NOT DISTINCT (email) -- allow only one NULL (PostgreSQL 15+)
+count(o.id)</code></pre>
+                                </div>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        When do I need
+                                        <code class="text-sky-200"
+                                            >IS NOT DISTINCT
+                                            FROM</code
+                                        >?
+                                    </summary>
+                                    <p class="mt-2 text-slate-400">
+                                        A profile form saves an
+                                        optional phone number. Update
+                                        the row only if the value
+                                        really changed. Here you use
+                                        the opposite form,
+                                        <code class="text-sky-200"
+                                            >IS DISTINCT FROM</code
+                                        >.
+                                    </p>
+                                    <div class="code-card mt-2">
+                                        <div class="code-card-title">
+                                            update_phone.sql
+                                        </div>
+                                        <pre><code class="language-sql">UPDATE users SET phone = $2
+WHERE id = $1
+  AND phone IS DISTINCT FROM $2;</code></pre>
+                                    </div>
+                                    <p class="mt-2 text-slate-400">
+                                        <strong class="text-sky-300"
+                                            >Why:</strong
+                                        >
+                                        With
+                                        <code class="text-sky-200"
+                                            >&lt;&gt;</code
+                                        >, adding a first phone number
+                                        or deleting one is silently
+                                        not saved. Skipping unchanged
+                                        rows also avoids creating dead
+                                        tuples.
+                                    </p>
+                                    <p class="mt-2 text-slate-400">
+                                        <strong class="text-rose-300"
+                                            >Watch out:</strong
+                                        >
+                                        an ordinary index on that
+                                        column, such as
+                                        <code class="text-sky-200"
+                                            >CREATE INDEX ON users
+                                            (phone)</code
+                                        >, does not speed it up. Find
+                                        rows with an indexed condition
+                                        such as
+                                        <code class="text-sky-200"
+                                            >id = $1</code
+                                        >
+                                        first, and use
+                                        <code class="text-sky-200"
+                                            >=</code
+                                        >
+                                        for ordinary lookups.
+                                    </p>
+                                </details>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        When do I need
+                                        <code class="text-sky-200"
+                                            >COALESCE</code
+                                        >?
+                                    </summary>
+                                    <p class="mt-2 text-slate-400">
+                                        At checkout, most items have
+                                        no discount.
+                                        <code class="text-sky-200"
+                                            >price - NULL</code
+                                        >
+                                        is
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >, so an item priced 100 with
+                                        no discount gets an empty
+                                        total instead of 100.
+                                    </p>
+                                    <div class="code-card mt-2">
+                                        <div class="code-card-title">
+                                            line_totals.sql
+                                        </div>
+                                        <pre><code class="language-sql">SELECT price - COALESCE(discount, 0)
+  AS total
+FROM order_items
+WHERE order_id = $1;</code></pre>
+                                    </div>
+                                    <p class="mt-2 text-slate-400">
+                                        <strong class="text-sky-300"
+                                            >Why:</strong
+                                        >
+                                        the fallback is applied while
+                                        reading, and the stored value
+                                        still says that no discount
+                                        was set. If
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >
+                                        always means 0, declare the
+                                        column
+                                        <code class="text-sky-200"
+                                            >NOT NULL DEFAULT 0</code
+                                        >
+                                        instead. Keep it nullable if
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >
+                                        means something else, such as
+                                        not known yet (a delivery fee
+                                        not quoted yet, where 0 would
+                                        mean free) or use another
+                                        value (<code
+                                            class="text-sky-200"
+                                            >COALESCE(custom_price,
+                                            list_price)</code
+                                        >).
+                                    </p>
+                                    <p class="mt-2 text-slate-400">
+                                        <strong class="text-rose-300"
+                                            >Watch out:</strong
+                                        >
+                                        <code class="text-sky-200"
+                                            >WHERE COALESCE(discount,
+                                            0) = 0</code
+                                        >
+                                        cannot use an ordinary index
+                                        such as
+                                        <code class="text-sky-200"
+                                            >CREATE INDEX ON
+                                            order_items
+                                            (discount)</code
+                                        >, because the index stores
+                                        <code class="text-sky-200"
+                                            >discount</code
+                                        >, not the result of
+                                        <code class="text-sky-200"
+                                            >COALESCE</code
+                                        >. Write
+                                        <code class="text-sky-200"
+                                            >discount IS NULL OR
+                                            discount = 0</code
+                                        >.
+                                    </p>
+                                </details>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        When do I need
+                                        <code class="text-sky-200"
+                                            >NULLS NOT DISTINCT</code
+                                        >?
+                                    </summary>
+                                    <p class="mt-2 text-slate-400">
+                                        A shop has shipping rates per
+                                        country. A
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >
+                                        country means the default
+                                        rate, and each product may
+                                        have only one.
+                                    </p>
+                                    <div class="code-card mt-2">
+                                        <div class="code-card-title">
+                                            shipping_rates.sql
+                                        </div>
+                                        <pre><code class="language-sql">CREATE TABLE shipping_rates (
+  product_id bigint NOT NULL,
+  country    text,
+  price      numeric NOT NULL,
+  UNIQUE NULLS NOT DISTINCT
+    (product_id, country)
+);</code></pre>
+                                    </div>
+                                    <p class="mt-2 text-slate-400">
+                                        <strong class="text-sky-300"
+                                            >Why:</strong
+                                        >
+                                        by default two
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >s are not equal, so duplicate
+                                        default rates get in. The
+                                        database rejects them even
+                                        when two requests insert at
+                                        once, which a check in
+                                        application code cannot
+                                        guarantee.
+                                    </p>
+                                    <p class="mt-2 text-slate-400">
+                                        <strong class="text-rose-300"
+                                            >Watch out:</strong
+                                        >
+                                        on an optional
+                                        <code class="text-sky-200"
+                                            >email</code
+                                        >
+                                        column it allows only one user
+                                        without an email.
+                                        <code class="text-sky-200"
+                                            >UNIQUE</code
+                                        >
+                                        without that option is usually
+                                        what you want there.
+                                    </p>
+                                </details>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        Why does a user with no orders
+                                        count as 1?
+                                    </summary>
+                                    <p class="mt-2 text-slate-400">
+                                        <code class="text-sky-200"
+                                            >count(*)</code
+                                        >
+                                        counts rows,
+                                        <code class="text-sky-200"
+                                            >count(col)</code
+                                        >
+                                        counts only the rows where
+                                        <code class="text-sky-200"
+                                            >col</code
+                                        >
+                                        is not
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >. A
+                                        <code class="text-sky-200"
+                                            >LEFT JOIN</code
+                                        >
+                                        keeps a user with no orders as
+                                        one row, with
+                                        <code class="text-sky-200"
+                                            >NULL</code
+                                        >
+                                        in every order column.
+                                    </p>
+                                    <div class="code-card mt-2">
+                                        <div class="code-card-title">
+                                            orders_per_user.sql
+                                        </div>
+                                        <pre><code class="language-sql">SELECT u.id,
+  count(*)    AS wrong,
+  count(o.id) AS correct
+FROM users u
+LEFT JOIN orders o
+  ON o.user_id = u.id
+GROUP BY u.id;</code></pre>
+                                    </div>
+                                    <p class="mt-2 text-slate-400">
+                                        For a user with no orders,
+                                        <code class="text-sky-200"
+                                            >wrong</code
+                                        >
+                                        is 1 and
+                                        <code class="text-sky-200"
+                                            >correct</code
+                                        >
+                                        is 0.
+                                    </p>
+                                </details>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <footer
+                    class="border-t-2 border-sky-600 bg-sky-800 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-sky-950 p-3 text-sky-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-sky-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-2xl font-extrabold leading-snug text-black"
+                            >
+                                Prefer
+                                <span class="text-sky-300"
+                                    >NOT EXISTS</span
+                                >
+                                over NOT IN.
+                            </p>
+                            <p class="mt-1 text-base text-slate-300">
+                                Declare columns
+                                <code class="text-sky-200"
+                                    >NOT NULL</code
+                                >
+                                unless unknown is a real state.
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/postgres-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-sky-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Postgres Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Postgres Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >SQL</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >SQL</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >NULL</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Constraints</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
