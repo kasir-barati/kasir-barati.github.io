@@ -363,12 +363,26 @@ CREATE INDEX ON users (created_at);</code></pre>
                                         class="h-5 w-5 text-sky-300"
                                     ></i>
                                 </div>
-                                <p
-                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                <ul
+                                    class="mt-2 ml-5 list-disc text-base leading-normal text-slate-300"
                                 >
-                                    Check scan types, estimated vs
-                                    actual rows, loops and buffers.
-                                </p>
+                                    <li>
+                                        <b>Scan type:</b> how is the
+                                        table read?
+                                    </li>
+                                    <li>
+                                        <b>Rows:</b> is the estimate
+                                        close to the actual count?
+                                    </li>
+                                    <li>
+                                        <b>Loops:</b> how often does
+                                        the step repeat?
+                                    </li>
+                                    <li>
+                                        <b>Buffers:</b> how many pages
+                                        are touched?
+                                    </li>
+                                </ul>
                                 <div class="code-card mt-2">
                                     <div class="code-card-title">
                                         explain.sql
@@ -379,6 +393,53 @@ DELETE FROM sessions
 WHERE expires_at &lt; now();
 ROLLBACK;</code></pre>
                                 </div>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary
+                                        class="cursor-pointer font-semibold"
+                                    >
+                                        What do I do with the answers?
+                                    </summary>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        Start with the step that takes
+                                        the most time (actual time ×
+                                        loops), then check:
+                                    </p>
+                                    <ul
+                                        class="mt-2 ml-5 list-disc text-base leading-normal"
+                                    >
+                                        <li>
+                                            <code class="text-sky-200"
+                                                >Seq Scan</code
+                                            >
+                                            on a big table, few rows
+                                            returned: add an index, or
+                                            rewrite the filter so it
+                                            can use one.
+                                        </li>
+                                        <li>
+                                            Estimated rows far from
+                                            actual: run
+                                            <code class="text-sky-200"
+                                                >ANALYZE</code
+                                            >.
+                                        </li>
+                                        <li>
+                                            Many loops: make each run
+                                            cheaper, often by indexing
+                                            the join column.
+                                        </li>
+                                        <li>
+                                            Many buffers for few rows:
+                                            the query reads too much;
+                                            a better index usually
+                                            helps.
+                                        </li>
+                                    </ul>
+                                </details>
                             </div>
                             <div class="px-4 py-3">
                                 <div
@@ -393,12 +454,28 @@ ROLLBACK;</code></pre>
                                         class="h-5 w-5 text-sky-300"
                                     ></i>
                                 </div>
-                                <p
-                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                <ul
+                                    class="mt-2 ml-5 list-disc text-base leading-normal text-slate-300"
                                 >
-                                    Index the expression, compare the
-                                    raw column, refresh statistics.
-                                </p>
+                                    <li>
+                                        Filtering on
+                                        <code class="text-sky-200"
+                                            >lower(email)</code
+                                        >? Index exactly that.
+                                    </li>
+                                    <li>
+                                        Don't cast
+                                        <code class="text-sky-200"
+                                            >created_at</code
+                                        >; compare it to a range.
+                                    </li>
+                                    <li>
+                                        Row estimates off? Run
+                                        <code class="text-sky-200"
+                                            >ANALYZE</code
+                                        >.
+                                    </li>
+                                </ul>
                                 <div class="code-card mt-2">
                                     <div class="code-card-title">
                                         fix.sql
