@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>
+            Slow Queries &amp; EXPLAIN ANALYZE — Postgres Flashcard
+        </title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <link rel="stylesheet" href="theme.css" />
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
+            integrity="sha384-6rHCa21MIzRgy01wZnsoz1V0fjZjOvXWb6egWWI/pJpsBUhzWV5B7uQZYDsRabbI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+            hljs.initLineNumbersOnLoad();
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-slate-950 p-4 text-slate-300 antialiased"
+    >
+        <main
+            class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 max-w-270 flex-col aspect-square overflow-clip rounded-lg border-2 border-sky-800 bg-sky-950 shadow-2xl shadow-sky-950/50"
+            >
+                <header
+                    class="border-b-2 border-sky-600 bg-sky-800 px-6 py-5 text-slate-300"
+                >
+                    <div class="max-w-4xl">
+                        <h1
+                            class="text-4xl font-black tracking-tight text-gray-900"
+                        >
+                            Measure before you index.
+                        </h1>
+                    </div>
+                </header>
+                <section
+                    class="grid flex-1 grid-cols-2 divide-x divide-sky-800"
+                >
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-rose-300">
+                                <i
+                                    data-lucide="triangle-alert"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-rose-300"
+                                >
+                                    The risk
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Why is my index ignored?
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-slate-300"
+                                >
+                                    In PostgreSQL we might end up with
+                                    our queries which either
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >can't use the index</span
+                                    >
+                                    we have created for those fields,
+                                    or Postgres simply
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >chooses not to</span
+                                    >
+                                    use them.
+                                </p>
+                            </div>
+                            <div class="px-4 py-3">
+                                <span
+                                    class="text-sm font-bold tracking-widest text-sky-300"
+                                    >It can't</span
+                                >
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        schema.sql
+                                    </div>
+                                    <pre><code class="language-sql">CREATE TABLE users (
+  email      VARCHAR(200) NOT NULL,
+  name       VARCHAR(200) NOT NULL,
+  created_at TIMESTAMPTZ  NOT NULL
+);
+
+CREATE INDEX ON users (email);
+CREATE INDEX ON users (name);
+CREATE INDEX ON users (created_at);</code></pre>
+                                </div>
+                                <div
+                                    class="mt-2 flex items-start gap-3 text-base leading-normal text-slate-400"
+                                >
+                                    <i
+                                        data-lucide="lightbulb"
+                                        class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                    ></i>
+                                    <span
+                                        >A normal (B-tree) index
+                                        serves
+                                        <code class="text-sky-200"
+                                            >=</code
+                                        >,
+                                        <code class="text-sky-200"
+                                            >&lt;</code
+                                        >,
+                                        <code class="text-sky-200"
+                                            >&lt;=</code
+                                        >,
+                                        <code class="text-sky-200"
+                                            >&gt;</code
+                                        >,
+                                        <code class="text-sky-200"
+                                            >&gt;=</code
+                                        >,
+                                        <code class="text-sky-200"
+                                            >BETWEEN</code
+                                        >,
+                                        <code class="text-sky-200"
+                                            >IN</code
+                                        >,
+                                        <code class="text-sky-200"
+                                            >IS NULL</code
+                                        >
+                                        and
+                                        <code class="text-sky-200"
+                                            >IS NOT NULL</code
+                                        >.</span
+                                    >
+                                </div>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        <code class="text-sky-200"
+                                            >WHERE lower(email) =
+                                            'ada@example.com'</code
+                                        >
+                                    </summary>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        The index holds emails as they
+                                        were saved,
+                                        <b class="text-indigo-500"
+                                            >NOT</b
+                                        >
+                                        their lowercase form. Postgres
+                                        <b>can't</b> look up a value
+                                        it never indexed.
+                                    </p>
+                                </details>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        <code class="text-sky-200"
+                                            >WHERE created_at::date =
+                                            '2026-01-01'</code
+                                        >
+                                    </summary>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        The index is sorted by full
+                                        timestamps. The cast asks for
+                                        dates, which would have to be
+                                        <b>computed row by row</b>.
+                                    </p>
+                                </details>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary class="cursor-pointer">
+                                        <code class="text-sky-200"
+                                            >WHERE name LIKE ...</code
+                                        >
+                                    </summary>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        A normal index on text is
+                                        sorted by your database's
+                                        language rules, called its
+                                        "collation". Under
+                                        <code class="text-sky-200"
+                                            >en_US.UTF-8</code
+                                        >, apple comes before Banana,
+                                        as in a dictionary.
+                                    </p>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        <code class="text-sky-200"
+                                            >LIKE</code
+                                        >
+                                        matches character by
+                                        character, so it can't use
+                                        that order. Only the
+                                        <code class="text-sky-200"
+                                            >C</code
+                                        >
+                                        collation sorts that way: by
+                                        byte value, where Banana comes
+                                        before apple.
+                                    </p>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        <code class="text-sky-200"
+                                            >WHERE name LIKE
+                                            'son%'</code
+                                        >
+                                    </p>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        The start is known, so an
+                                        index sorted character by
+                                        character can jump to it.
+                                        Create one:
+                                    </p>
+                                    <pre
+                                        class="mt-2"
+                                    ><code class="language-sql">CREATE INDEX ON users
+  (name varchar_pattern_ops);</code></pre>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        <code class="text-sky-200"
+                                            >WHERE name LIKE
+                                            '%son'</code
+                                        >
+                                    </p>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        The start is unknown, so there
+                                        is nowhere to jump to. Neither
+                                        index helps.
+                                    </p>
+                                </details>
+                            </div>
+                            <div class="px-4 py-3">
+                                <span
+                                    class="text-sm font-bold tracking-widest text-sky-300"
+                                    >It chooses not to</span
+                                >
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    Reading the whole table (<code
+                                        class="text-sky-200"
+                                        >Seq Scan</code
+                                    >) looks cheaper.
+                                </p>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary
+                                        class="cursor-pointer font-semibold"
+                                    >
+                                        When does that happen?
+                                    </summary>
+                                    <ul
+                                        class="mt-2 ml-5 list-disc text-base leading-normal"
+                                    >
+                                        <li>The table is small.</li>
+                                        <li>
+                                            The query matches a large
+                                            share of the rows.
+                                        </li>
+                                        <li>
+                                            Statistics are outdated,
+                                            so the row estimate is
+                                            wrong.
+                                        </li>
+                                    </ul>
+                                </details>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-sky-300">
+                                <i
+                                    data-lucide="shield-check"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-sky-300"
+                                >
+                                    The safeguards
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Read the plan, then fix
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-base leading-normal text-slate-300"
+                            >
+                                <i
+                                    data-lucide="lightbulb"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                ></i>
+                                <span class="text-slate-400"
+                                    >EXPLAIN ANALYZE really runs the
+                                    statement. Roll back when it
+                                    writes.</span
+                                >
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >EXPLAIN ANALYZE</span
+                                    >
+                                    <i
+                                        data-lucide="scan-search"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <ul
+                                    class="mt-2 ml-5 list-disc text-base leading-normal text-slate-300"
+                                >
+                                    <li>
+                                        <b>Scan type:</b> how is the
+                                        table read?
+                                    </li>
+                                    <li>
+                                        <b>Rows:</b> is the estimate
+                                        close to the actual count?
+                                    </li>
+                                    <li>
+                                        <b>Loops:</b> how often does
+                                        the step repeat?
+                                    </li>
+                                    <li>
+                                        <b>Buffers:</b> how many pages
+                                        are touched?
+                                    </li>
+                                </ul>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        explain.sql
+                                    </div>
+                                    <pre><code class="language-sql">BEGIN;
+EXPLAIN (ANALYZE, BUFFERS)
+DELETE FROM sessions
+WHERE expires_at &lt; now();
+ROLLBACK;</code></pre>
+                                </div>
+                                <details
+                                    class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                                >
+                                    <summary
+                                        class="cursor-pointer font-semibold"
+                                    >
+                                        What do I do with the answers?
+                                    </summary>
+                                    <p
+                                        class="mt-2 text-base leading-normal"
+                                    >
+                                        Start with the step that takes
+                                        the most time (actual time ×
+                                        loops), then check:
+                                    </p>
+                                    <ul
+                                        class="mt-2 ml-5 list-disc text-base leading-normal"
+                                    >
+                                        <li>
+                                            <code class="text-sky-200"
+                                                >Seq Scan</code
+                                            >
+                                            on a big table, few rows
+                                            returned: add an index, or
+                                            rewrite the filter so it
+                                            can use one.
+                                        </li>
+                                        <li>
+                                            Estimated rows far from
+                                            actual: run
+                                            <code class="text-sky-200"
+                                                >ANALYZE</code
+                                            >.
+                                        </li>
+                                        <li>
+                                            Many loops: make each run
+                                            cheaper, often by indexing
+                                            the join column.
+                                        </li>
+                                        <li>
+                                            Many buffers for few rows:
+                                            the query reads too much;
+                                            a better index usually
+                                            helps.
+                                        </li>
+                                    </ul>
+                                </details>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Make it indexable</span
+                                    >
+                                    <i
+                                        data-lucide="wrench"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <ul
+                                    class="mt-2 ml-5 list-disc text-base leading-normal text-slate-300"
+                                >
+                                    <li>
+                                        Filtering on
+                                        <code class="text-sky-200"
+                                            >lower(email)</code
+                                        >? Index exactly that.
+                                    </li>
+                                    <li>
+                                        Don't cast
+                                        <code class="text-sky-200"
+                                            >created_at</code
+                                        >; compare it to a range.
+                                    </li>
+                                    <li>
+                                        Row estimates off? Run
+                                        <code class="text-sky-200"
+                                            >ANALYZE</code
+                                        >.
+                                    </li>
+                                </ul>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        fix.sql
+                                    </div>
+                                    <pre><code class="language-sql">CREATE INDEX ON users (lower(email));
+
+WHERE created_at &gt;= '2026-01-01'
+  AND created_at &lt;  '2026-01-02'
+
+ANALYZE users;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <footer
+                    class="border-t-2 border-sky-600 bg-sky-800 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-sky-950 p-3 text-sky-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-sky-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-2xl font-extrabold leading-snug text-black"
+                            >
+                                Bad
+                                <span class="text-sky-300"
+                                    >row estimates</span
+                                >
+                                are the first thing to look for.
+                            </p>
+                            <p class="mt-1 text-base text-slate-300">
+                                Find the expensive queries with
+                                <code class="text-sky-200"
+                                    >pg_stat_statements</code
+                                >.
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/postgres-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-sky-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Postgres Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Postgres Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >SQL</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >EXPLAIN</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >Indexes</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
