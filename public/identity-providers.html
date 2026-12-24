@@ -1,0 +1,2059 @@
+<!doctype html>
+<html lang="en" class="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>Keycloak vs Auth0 vs FusionAuth vs ZITADEL</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="./shared.css" />
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
+            integrity="sha384-6rHCa21MIzRgy01wZnsoz1V0fjZjOvXWb6egWWI/pJpsBUhzWV5B7uQZYDsRabbI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+            hljs.initLineNumbersOnLoad();
+        </script>
+    </head>
+
+    <body
+        class="min-h-screen bg-slate-950 text-slate-200 antialiased selection:bg-cyan-400/30"
+    >
+        <header
+            id="top"
+            class="border-b border-slate-800 bg-slate-950/90"
+        >
+            <div class="mx-auto max-w-7xl px-5 py-5 sm:px-8">
+                <div class="flex items-center justify-between gap-4">
+                    <h1
+                        class="text-3xl font-black tracking-tight text-[#999] sm:text-5xl"
+                    >
+                        <a
+                            href="https://www.keycloak.org/?utm_source=kasir-barati.github.io"
+                            target="_blank"
+                            class="underline text-[#008aaa]"
+                            >Keycloak</a
+                        >
+                        vs
+                        <a
+                            href="https://auth0.com/?utm_source=kasir-barati.github.io"
+                            target="_blank"
+                            class="underline text-white"
+                            >Auth0</a
+                        >
+                        vs
+                        <a
+                            href="https://fusionauth.io/?utm_source=kasir-barati.github.io"
+                            target="_blank"
+                            class="underline text-[#f58320]"
+                            >FusionAuth</a
+                        >
+                        vs
+                        <a
+                            href="https://zitadel.com/?utm_source=kasir-barati.github.io"
+                            target="_blank"
+                            class="underline text-[#f2236e]"
+                            >ZITADEL</a
+                        >
+                    </h1>
+                    <a
+                        href="/#/posts"
+                        class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-100 no-underline shadow-md transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-lg active:translate-y-0 sm:px-4 sm:py-2.5 sm:text-base"
+                        title="Go to Posts"
+                    >
+                        <i
+                            data-lucide="file-text"
+                            width="20"
+                            height="20"
+                        ></i>
+                        <span class="hidden sm:inline">Posts</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main
+            class="mx-auto max-w-7xl px-5 pb-14 pt-8 sm:px-8 lg:pb-20"
+        >
+            <p
+                class="mb-4 text-sm font-semibold uppercase tracking-widest text-cyan-400"
+            >
+                Authentication and authorization
+            </p>
+            <p
+                class="mt-6 text-lg leading-8 text-slate-400 sm:text-xl"
+            >
+                Here I would like to talk about four identity
+                providers, all four speak
+                <a
+                    href="https://openid.net/developers/how-connect-works/"
+                    target="_blank"
+                    class="underline"
+                    >OpenID Connect</a
+                >
+                <small
+                    >(an authentication protocol which can work
+                    seamlessly with different systems, applications,
+                    and software, regardless of the platform or
+                    technology they are built on -- AKA it's
+                    interoperable)</small
+                >. They differ in who runs them, what costs money and
+                what you have to build yourself.
+            </p>
+            <nav
+                aria-label="Providers"
+                class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4"
+            >
+                <a
+                    href="#keycloak"
+                    class="flex h-20 items-center justify-center rounded-2xl border border-sky-400/30 bg-slate-900/60 p-4 hover:bg-slate-900"
+                    ><img
+                        src="https://www.keycloak.org/resources/images/logo.svg"
+                        alt="Keycloak logo"
+                        class="h-8 w-auto max-w-full" /></a
+                ><a
+                    href="#auth0"
+                    class="flex h-20 items-center justify-center rounded-2xl border border-orange-400/30 bg-slate-900/60 p-4 hover:bg-slate-900"
+                    ><img
+                        src="./auth0-logo.svg"
+                        alt="Auth0 logo"
+                        class="h-8 w-auto max-w-full" /></a
+                ><a
+                    href="#fusionauth"
+                    class="flex h-20 items-center justify-center rounded-2xl border border-amber-400/30 bg-slate-900/60 p-4 hover:bg-slate-900"
+                    ><img
+                        src="https://cdn.prod.website-files.com/664cfafd1b780dd90b9bc416/664cfafd1b780dd90b9bc79a_logo-white-orange.svg"
+                        alt="FusionAuth logo"
+                        class="h-8 w-auto max-w-full" /></a
+                ><a
+                    href="#zitadel"
+                    class="flex h-20 items-center justify-center rounded-2xl border border-violet-400/30 bg-slate-900/60 p-4 hover:bg-slate-900"
+                    ><img
+                        src="https://cdn.sanity.io/images/y3uu7rkl/production/dc96d585628e721be392cdbacc13202e89af9200-295x80.svg"
+                        alt="ZITADEL logo"
+                        class="h-8 w-auto max-w-full"
+                /></a>
+            </nav>
+
+            <section class="mt-10 grid gap-5 lg:grid-cols-2">
+                <article
+                    id="keycloak"
+                    data-carousel
+                    aria-roledescription="carousel"
+                    aria-label="Keycloak"
+                    class="flex min-w-0 scroll-mt-6 flex-col rounded-2xl border border-sky-400/30 bg-slate-900/60"
+                >
+                    <div
+                        class="flex h-20 items-center justify-between gap-4 border-b border-slate-800 px-6"
+                    >
+                        <img
+                            src="https://www.keycloak.org/resources/images/logo.svg"
+                            alt="Keycloak logo"
+                            class="h-9 w-auto max-w-full"
+                        />
+                        <span
+                            class="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-sky-400/10 text-sky-300"
+                            data-count
+                            >1 / 4</span
+                        >
+                    </div>
+                    <div
+                        data-track
+                        tabindex="0"
+                        class="no-scrollbar flex grow snap-x snap-mandatory overflow-x-auto scroll-smooth"
+                    >
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <p class="text-lg leading-7 text-white">
+                                The open-source workhorse you run
+                                yourself.
+                            </p>
+                            <dl class="mt-4 text-sm">
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        License
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Apache 2.0
+                                    </dd>
+                                </div>
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        Hosting
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Self-hosted
+                                    </dd>
+                                </div>
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        Price
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Free; you pay in operations 😅
+                                    </dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-emerald-300">
+                                Pros
+                            </h3>
+                            <ul class="mt-3 space-y-2 text-slate-300">
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span>No per-user fees.</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span>Free & open source.</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Fine-grained Authorization
+                                        Services, organizations for
+                                        B2B</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Protocol coverage: It
+                                        supports OIDC,
+                                        <a
+                                            href="https://oauth.net/2/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >OAuth 2.0</a
+                                        >,
+                                        <a
+                                            href="https://auth0.com/intro-to-iam/what-is-saml/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >SAML 2.0</a
+                                        >, plus federation with
+                                        <a
+                                            href="https://datatracker.ietf.org/doc/html/rfc4511/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >LDAP</a
+                                        >/<a
+                                            href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >Active Directory</a
+                                        >.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Extensibility: A
+                                        <a
+                                            href="https://stackoverflow.com/questions/62672377/implement-custom-spi-in-keycloak/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >Service Provider
+                                            Interface (SPI)</a
+                                        >
+                                        allows custom themes,
+                                        authentication flows, and user
+                                        storage providers
+                                        <strong
+                                            >written in Java</strong
+                                        >.</span
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-rose-300">
+                                Cons
+                            </h3>
+                            <ul class="mt-3 space-y-2 text-slate-300">
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >You own upgrades, scaling and
+                                        security patches.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Many concepts, steep learning
+                                        curve (and believe me it is
+                                        really steep).</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Custom logic and themes mean
+                                        Java SPIs and templates.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Token-exchange impersonation
+                                        is only a deprecated preview
+                                        (<a
+                                            href="https://www.keycloak.org/2026/12/keycloak-27-breaking-changes?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >ref</a
+                                        >).</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >You have SDKs for
+                                        <strong>most</strong>
+                                        programming languages, e.g.
+                                        <a
+                                            href="https://github.com/Nerzal/gocloak/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >gocloak</a
+                                        >,
+                                        <a
+                                            href="https://github.com/marcospereirampj/python-keycloak/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >python-keycloak</a
+                                        >,
+                                        <a
+                                            href="https://github.com/derlin/mantelo/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >Mantelo</a
+                                        >,
+                                        <a
+                                            href="https://github.com/panva/openid-client/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >openid-client</a
+                                        >
+                                        is what you will be using in
+                                        NodeJS. There are plenty of
+                                        libraries for ReactJS and in
+                                        all honestly picking one which
+                                        is nicely maintained is not
+                                        easy. But still it is not
+                                        straightforward
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-sky-300">
+                                Use it for
+                            </h3>
+                            <p class="mt-3 leading-7 text-slate-300">
+                                Internal tools, enterprise SSO over
+                                LDAP or SAML, on-prem and regulated
+                                environments, large user bases where
+                                per-user pricing hurts.
+                            </p>
+                            <h3 class="mt-6 font-bold text-slate-400">
+                                Skip it if
+                            </h3>
+                            <p class="mt-3 leading-7 text-slate-400">
+                                You have nobody to operate it 😆, or
+                                you need a lightweight solution (the
+                                most basic auth)
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex justify-end gap-2 border-t border-slate-800 px-6 py-3"
+                    >
+                        <button
+                            type="button"
+                            data-prev
+                            class="rounded-full border border-slate-700 p-2 text-slate-200 hover:border-slate-500 disabled:opacity-30"
+                            aria-label="Previous slide"
+                        >
+                            <i
+                                data-lucide="chevron-left"
+                                class="h-4 w-4"
+                            ></i>
+                        </button>
+                        <button
+                            type="button"
+                            data-next
+                            class="rounded-full border border-slate-700 p-2 text-slate-200 hover:border-slate-500 disabled:opacity-30"
+                            aria-label="Next slide"
+                        >
+                            <i
+                                data-lucide="chevron-right"
+                                class="h-4 w-4"
+                            ></i>
+                        </button>
+                    </div>
+                </article>
+                <article
+                    id="auth0"
+                    data-carousel
+                    aria-roledescription="carousel"
+                    aria-label="Auth0"
+                    class="flex min-w-0 scroll-mt-6 flex-col rounded-2xl border border-orange-400/30 bg-slate-900/60"
+                >
+                    <div
+                        class="flex h-20 items-center justify-between gap-4 border-b border-slate-800 px-6"
+                    >
+                        <img
+                            src="./auth0-logo.svg"
+                            alt="Auth0 logo"
+                            class="h-9 w-auto max-w-full"
+                        />
+                        <span
+                            class="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-orange-400/10 text-orange-300"
+                            data-count
+                            >1 / 4</span
+                        >
+                    </div>
+                    <div
+                        data-track
+                        tabindex="0"
+                        class="no-scrollbar flex grow snap-x snap-mandatory overflow-x-auto scroll-smooth"
+                    >
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <p class="text-lg leading-7 text-white">
+                                Managed identity with the smoothest
+                                developer experience.
+                            </p>
+                            <dl class="mt-4 text-sm">
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        License
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Proprietary (<a
+                                            href="https://www.okta.com/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >Okta</a
+                                        >)
+                                    </dd>
+                                </div>
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        Hosting
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        SaaS
+                                    </dd>
+                                </div>
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        Price
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Free up to 25k
+                                        <a
+                                            href="https://auth0.com/blog/auth0-monthly-active-user-mau-explained/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >MAU</a
+                                        >, then grows fast 😉
+                                    </dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-emerald-300">
+                                Pros
+                            </h3>
+                            <ul class="mt-3 space-y-2 text-slate-300">
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Quickstarts and SDKs for
+                                        practically every stack.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span>Nothing to operate.</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Actions (JavaScript hooks),
+                                        social and enterprise
+                                        connections.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        ><a
+                                            href="https://auth0.com/fine-grained-authorization/?utm_source=kasir-barati.github.io"
+                                            target="_blank"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            >Auth0 FGA</a
+                                        >
+                                        for relationship-based
+                                        permissions.</span
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-rose-300">
+                                Cons
+                            </h3>
+                            <ul class="mt-3 space-y-2 text-slate-300">
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Gets expensive as MAU,
+                                        <a
+                                            href="https://auth0.com/blog/using-m2m-authorization/?utm_source=kasir-barati.github.io"
+                                            target="_blank"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            >M2M</a
+                                        >
+                                        tokens and features grow</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Vendor lock-in; no
+                                        self-hosting</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >No impersonate button: you
+                                        build it with Custom Token
+                                        Exchange (<a
+                                            href="https://auth0.com/docs/api/authentication/impersonation-legacy/impersonation/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            ><code
+                                                >POST
+                                                /users/{user_id}/impersonate</code
+                                            ></a
+                                        >
+                                        is legacy API, you can find
+                                        more details
+                                        <a
+                                            href="https://community.auth0.com/t/impersonation-in-2025/189989/3/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >here</a
+                                        >)</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Role management is not on the
+                                        Free plan</span
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-orange-300">
+                                Use it for
+                            </h3>
+                            <p class="mt-3 leading-7 text-slate-300">
+                                B2C and B2B SaaS where shipping fast
+                                matters more than the monthly bill.
+                            </p>
+                            <h3 class="mt-6 font-bold text-slate-400">
+                                Skip it if
+                            </h3>
+                            <p class="mt-3 leading-7 text-slate-400">
+                                Data must stay on your own servers, or
+                                you run many machine-to-machine
+                                clients on a budget. Or you need a
+                                lightweight solution (the most basic
+                                auth)
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex justify-end gap-2 border-t border-slate-800 px-6 py-3"
+                    >
+                        <button
+                            type="button"
+                            data-prev
+                            class="rounded-full border border-slate-700 p-2 text-slate-200 hover:border-slate-500 disabled:opacity-30"
+                            aria-label="Previous slide"
+                        >
+                            <i
+                                data-lucide="chevron-left"
+                                class="h-4 w-4"
+                            ></i>
+                        </button>
+                        <button
+                            type="button"
+                            data-next
+                            class="rounded-full border border-slate-700 p-2 text-slate-200 hover:border-slate-500 disabled:opacity-30"
+                            aria-label="Next slide"
+                        >
+                            <i
+                                data-lucide="chevron-right"
+                                class="h-4 w-4"
+                            ></i>
+                        </button>
+                    </div>
+                </article>
+                <article
+                    id="fusionauth"
+                    data-carousel
+                    aria-roledescription="carousel"
+                    aria-label="FusionAuth"
+                    class="flex min-w-0 scroll-mt-6 flex-col rounded-2xl border border-amber-400/30 bg-slate-900/60"
+                >
+                    <div
+                        class="flex h-20 items-center justify-between gap-4 border-b border-slate-800 px-6"
+                    >
+                        <img
+                            src="https://cdn.prod.website-files.com/664cfafd1b780dd90b9bc416/664cfafd1b780dd90b9bc79a_logo-white-orange.svg"
+                            alt="FusionAuth logo"
+                            class="h-9 w-auto max-w-full"
+                        />
+                        <span
+                            class="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-amber-400/10 text-amber-300"
+                            data-count
+                            >1 / 4</span
+                        >
+                    </div>
+                    <div
+                        data-track
+                        tabindex="0"
+                        class="no-scrollbar flex grow snap-x snap-mandatory overflow-x-auto scroll-smooth"
+                    >
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <p class="text-lg leading-7 text-white">
+                                Developer-friendly, API-first,
+                                self-host or hosted.
+                            </p>
+                            <dl class="mt-4 text-sm">
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        License
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        <strong
+                                            >Closed-source
+                                            core</strong
+                                        >
+                                        (<a
+                                            href="https://fusionauth.io/blog/fusionauth-loves-open-source/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >learn more here</a
+                                        >)
+                                    </dd>
+                                </div>
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        Hosting
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Self-hosted or cloud
+                                    </dd>
+                                </div>
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        Price
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Free Community; paid from
+                                        $162/mo
+                                    </dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-emerald-300">
+                                Pros
+                            </h3>
+                            <ul class="mt-3 space-y-2 text-slate-300">
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Free self-hosted Community
+                                        edition with unlimited
+                                        users.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Clean REST API, simple to run
+                                        with Docker.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Good multi-tenancy and many
+                                        client libraries.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >JWT customization with
+                                        lambdas.</span
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-rose-300">
+                                Cons
+                            </h3>
+                            <ul class="mt-3 space-y-2 text-slate-300">
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >No user impersonation at
+                                        all.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >It come with SDKs for most
+                                        programming languages (<a
+                                            href="https://fusionauth.io/docs/sdks/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >learn more here</a
+                                        >) but it has its own steep
+                                        learning curve.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Machine-to-machine entities
+                                        need a paid plan.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Token exchange (delegation)
+                                        is Enterprise only.</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span>Not open source.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-amber-300">
+                                Use it for
+                            </h3>
+                            <p class="mt-3 leading-7 text-slate-300">
+                                Consumer apps and multi-tenant
+                                products that want to self-host with
+                                less work than Keycloak.
+                            </p>
+                            <h3 class="mt-6 font-bold text-slate-400">
+                                Skip it if
+                            </h3>
+                            <p class="mt-3 leading-7 text-slate-400">
+                                You need native user impersonation or
+                                you might need to have stronger tenant
+                                isolation.
+                                <br />
+                                &mdash;
+                                <a
+                                    href="https://fusionauth.io/docs/concepts/plans-and-limits/limitations?utm_source=kasir-barati.github.io"
+                                    class="text-cyan-300 hover:text-cyan-200 underline"
+                                    target="_blank"
+                                    >Ref</a
+                                >
+                                <br />
+                                You need a lightweight solution (the
+                                most basic auth)
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex justify-end gap-2 border-t border-slate-800 px-6 py-3"
+                    >
+                        <button
+                            type="button"
+                            data-prev
+                            class="rounded-full border border-slate-700 p-2 text-slate-200 hover:border-slate-500 disabled:opacity-30"
+                            aria-label="Previous slide"
+                        >
+                            <i
+                                data-lucide="chevron-left"
+                                class="h-4 w-4"
+                            ></i>
+                        </button>
+                        <button
+                            type="button"
+                            data-next
+                            class="rounded-full border border-slate-700 p-2 text-slate-200 hover:border-slate-500 disabled:opacity-30"
+                            aria-label="Next slide"
+                        >
+                            <i
+                                data-lucide="chevron-right"
+                                class="h-4 w-4"
+                            ></i>
+                        </button>
+                    </div>
+                </article>
+                <article
+                    id="zitadel"
+                    data-carousel
+                    aria-roledescription="carousel"
+                    aria-label="ZITADEL"
+                    class="flex min-w-0 scroll-mt-6 flex-col rounded-2xl border border-violet-400/30 bg-slate-900/60"
+                >
+                    <div
+                        class="flex h-20 items-center justify-between gap-4 border-b border-slate-800 px-6"
+                    >
+                        <img
+                            src="https://cdn.sanity.io/images/y3uu7rkl/production/dc96d585628e721be392cdbacc13202e89af9200-295x80.svg"
+                            alt="ZITADEL logo"
+                            class="h-9 w-auto max-w-full"
+                        />
+                        <span
+                            class="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-violet-400/10 text-violet-300"
+                            data-count
+                            >1 / 4</span
+                        >
+                    </div>
+                    <div
+                        data-track
+                        tabindex="0"
+                        class="no-scrollbar flex grow snap-x snap-mandatory overflow-x-auto scroll-smooth"
+                    >
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <p class="text-lg leading-7 text-white">
+                                Cloud-native, multi-tenant first, with
+                                an audit trail.
+                            </p>
+                            <dl class="mt-4 text-sm">
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        License
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        AGPL-3.0
+                                    </dd>
+                                </div>
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        Hosting
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Self-hosted or cloud
+                                    </dd>
+                                </div>
+                                <div
+                                    class="flex justify-between gap-4 border-b border-slate-800 py-2"
+                                >
+                                    <dt class="text-slate-500">
+                                        Price
+                                    </dt>
+                                    <dd
+                                        class="text-right text-slate-200"
+                                    >
+                                        Free 100
+                                        <a
+                                            href="https://help.zitadel.com/how-is-daily-active-users-calculated/?utm_source=kasir-barati.github.io"
+                                            class="text-cyan-300 hover:text-cyan-200 underline"
+                                            target="_blank"
+                                            >DAU</a
+                                        >; Pro $100/mo
+                                    </dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-emerald-300">
+                                Pros
+                            </h3>
+                            <ul class="mt-3 space-y-2 text-slate-300">
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Organizations and delegated
+                                        role management for B2B</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Impersonation via token
+                                        exchange, logged as an
+                                        event</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Service users: private key
+                                        JWT, client credentials or
+                                        PAT</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-emerald-400"
+                                        aria-hidden="true"
+                                        >+</span
+                                    ><span
+                                        >Lightweight Go service backed
+                                        by PostgreSQL</span
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-rose-300">
+                                Cons
+                            </h3>
+                            <ul class="mt-3 space-y-2 text-slate-300">
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >AGPL can be a legal blocker
+                                        unless you run an unmodified
+                                        version of it</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Smaller community and
+                                        ecosystem</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >ABAC is do-it-yourself with
+                                        Actions and claims</span
+                                    >
+                                </li>
+                                <li class="flex gap-3">
+                                    <span
+                                        class="text-rose-400"
+                                        aria-hidden="true"
+                                        >-</span
+                                    ><span
+                                        >Access tokens are opaque
+                                        unless you choose JWT</span
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full shrink-0 snap-start p-6">
+                            <h3 class="font-bold text-violet-300">
+                                Use it for
+                            </h3>
+                            <p class="mt-3 leading-7 text-slate-300">
+                                New B2B SaaS where every customer is
+                                an organization that manages its own
+                                users.
+                            </p>
+                            <h3 class="mt-6 font-bold text-slate-400">
+                                Skip it if
+                            </h3>
+                            <p class="mt-3 leading-7 text-slate-400">
+                                You want zero infrastructure
+                                management, or you need a lightweight
+                                solution (the most basic auth).
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex justify-end gap-2 border-t border-slate-800 px-6 py-3"
+                    >
+                        <button
+                            type="button"
+                            data-prev
+                            class="rounded-full border border-slate-700 p-2 text-slate-200 hover:border-slate-500 disabled:opacity-30"
+                            aria-label="Previous slide"
+                        >
+                            <i
+                                data-lucide="chevron-left"
+                                class="h-4 w-4"
+                            ></i>
+                        </button>
+                        <button
+                            type="button"
+                            data-next
+                            class="rounded-full border border-slate-700 p-2 text-slate-200 hover:border-slate-500 disabled:opacity-30"
+                            aria-label="Next slide"
+                        >
+                            <i
+                                data-lucide="chevron-right"
+                                class="h-4 w-4"
+                            ></i>
+                        </button>
+                    </div>
+                </article>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">
+                    Which one should you pick?
+                </h2>
+                <div
+                    class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-4"
+                >
+                    <pre class="mermaid">
+flowchart TD
+    A[Can you run it yourself?] --&gt;|No| B[Auth0]
+    A --&gt;|Yes| C[Need SAML, LDAP or&lt;br/&gt;one-click impersonation?]
+    C --&gt;|Yes| D[Keycloak]
+    C --&gt;|No| E[B2B with many orgs&lt;br/&gt;and AGPL is OK?]
+    E --&gt;|Yes| F[ZITADEL]
+    E --&gt;|No| G[FusionAuth&lt;br/&gt;no impersonation]
+</pre>
+                </div>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">
+                    Side by side
+                </h2>
+                <p class="mt-3 leading-7 text-slate-400">
+                    Plans and prices checked in December 2026. Verify
+                    them before you commit.
+                </p>
+                <div
+                    class="mt-6 overflow-x-auto rounded-2xl border border-slate-800"
+                >
+                    <table class="w-full min-w-max text-left text-sm">
+                        <thead class="bg-slate-900">
+                            <tr>
+                                <th class="p-4 text-slate-400">
+                                    Feature
+                                </th>
+                                <th class="p-4 text-[#008aaa]">
+                                    Keycloak
+                                </th>
+                                <th class="p-4 text-white">Auth0</th>
+                                <th class="p-4 text-[#f58320]">
+                                    FusionAuth
+                                </th>
+                                <th class="p-4 text-[#f2236e]">
+                                    ZITADEL
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-t border-slate-800">
+                                <th
+                                    class="p-4 font-semibold text-slate-400"
+                                >
+                                    Impersonation
+                                </th>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    <a
+                                        href="https://documentation.cloud-iam.com/resources/impersonate.html?utm_source=kasir-barati.github.io"
+                                        class="underline"
+                                        target="_blank"
+                                    >
+                                        Built in (admin console)
+                                    </a>
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Build it at Application-Level* or
+                                    <a
+                                        href="https://auth0.com/docs/authenticate/custom-token-exchange?utm_source=kasir-barati.github.io"
+                                        class="underline"
+                                        target="_blank"
+                                        >Custom Token Exchange</a
+                                    >
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Build it
+                                    <a
+                                        href="https://fusionauth.io/docs/authorization/token-exchange?utm_source=kasir-barati.github.io#delegation-and-impersonation"
+                                        class="underline"
+                                        target="_blank"
+                                        >Through Delegation</a
+                                    >
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    <a
+                                        href="https://zitadel.com/docs/guides/integrate/token-exchange/?utm_source=kasir-barati.github.io"
+                                        class="underline"
+                                        target="_blank"
+                                    >
+                                        Token exchange API
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="border-t border-slate-800">
+                                <th
+                                    class="p-4 font-semibold text-slate-400"
+                                >
+                                    Refresh tokens
+                                </th>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Yes, optional rotation
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Yes, rotation and reuse detection
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Yes
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Yes
+                                </td>
+                            </tr>
+                            <tr class="border-t border-slate-800">
+                                <th
+                                    class="p-4 font-semibold text-slate-400"
+                                >
+                                    Service tokens
+                                </th>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Service accounts
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    M2M apps, metered
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Entities, paid plans
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Service users
+                                </td>
+                            </tr>
+                            <tr class="border-t border-slate-800">
+                                <th
+                                    class="p-4 font-semibold text-slate-400"
+                                >
+                                    Access token
+                                </th>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    JWT
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    JWT when an API audience is
+                                    requested
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    JWT
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Opaque by default, JWT optional
+                                </td>
+                            </tr>
+                            <tr class="border-t border-slate-800">
+                                <th
+                                    class="p-4 font-semibold text-slate-400"
+                                >
+                                    RBAC
+                                </th>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Realm and client roles, groups
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Paid plans
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Application roles
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Project roles
+                                </td>
+                            </tr>
+                            <tr class="border-t border-slate-800">
+                                <th
+                                    class="p-4 font-semibold text-slate-400"
+                                >
+                                    ABAC / fine-grained
+                                </th>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Authorization Services
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Actions claims; FGA is
+                                    relationship-based
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    FGA by Permify (support:
+                                    Enterprise)
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    DIY with Actions and claims
+                                </td>
+                            </tr>
+                            <tr class="border-t border-slate-800">
+                                <th
+                                    class="p-4 font-semibold text-slate-400"
+                                >
+                                    SDKs
+                                </th>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    JS adapter, admin client;
+                                    otherwise OIDC libraries
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Widest and most polished
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Many official libraries
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Fewer; some community-made
+                                </td>
+                            </tr>
+                            <tr class="border-t border-slate-800">
+                                <th
+                                    class="p-4 font-semibold text-slate-400"
+                                >
+                                    Ease of integration
+                                </th>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Medium
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Easiest
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-emerald-300"
+                                >
+                                    Easy
+                                </td>
+                                <td
+                                    class="max-w-56 whitespace-normal p-4 align-top text-amber-300"
+                                >
+                                    Easy to medium
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">
+                    Impersonation
+                </h2>
+                <p class="mt-3 leading-7 text-slate-400">
+                    Imagine you want to enable support team to log in
+                    as a user without knowing their password. This is
+                    mostly to reproduce bugs, or in e2e tests to skip
+                    the login form for each persona.
+                </p>
+                <div
+                    class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-4"
+                >
+                    <pre class="mermaid">
+sequenceDiagram
+    actor S as Customer Support / e2e test
+    participant I as Identity provider
+    participant A as Your API
+    S-&gt;&gt;I: Own token + "act as user 42"
+    I-&gt;&gt;I: Is the caller allowed to impersonate?
+    I--&gt;&gt;S: Token with sub = user 42
+    S-&gt;&gt;A: Request
+    A--&gt;&gt;S: What user 42 sees
+</pre>
+                </div>
+                <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+                    <li
+                        class="rounded-xl border border-slate-800 p-4 text-slate-300"
+                    >
+                        <strong class="text-[#008aaa]"
+                            >Keycloak:</strong
+                        >
+                        It is done in their UI, essentially an admin
+                        must grant a manager to be able to impersonate
+                        a user, then they can select the actions they
+                        need to perform and after that they can just
+                        log in as the impersonated user with the
+                        actions in a new tab. Learn more
+                        <a
+                            href="https://documentation.cloud-iam.com/resources/impersonate.html?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            >here</a
+                        >.
+                    </li>
+                    <li
+                        class="rounded-xl border border-slate-800 p-4 text-slate-300"
+                    >
+                        <strong class="text-white">Auth0:</strong>
+                        A Custom Token Exchange Action checks the
+                        agent and sets the actor. No refresh token is
+                        issued. Or if you have implemented it at the
+                        application level you can add a new endpoint
+                        and there talk to Auth0 to impersonate a user.
+                    </li>
+                    <li
+                        class="rounded-xl border border-slate-800 p-4 text-slate-300"
+                    >
+                        <strong class="text-[#f58320]"
+                            >FusionAuth:</strong
+                        >
+                        Backend uses user's JWT and sends a request to
+                        FusionAuth with the target
+                        <code class="text-sky-200">audience</code>.
+                        FusionAuth authenticates & validates the JWT,
+                        and evaluates the Tenant's policy engine to
+                        approve the exchange and determine the granted
+                        audiences and scopes.
+                        <br />
+                        It then builds and signs a new access token,
+                        Finally, FusionAuth records an audit log
+                        entry, sends a transactional
+                        <code class="text-sky-200"
+                            >token.exchange</code
+                        >
+                        webhook, and returns the new access token so
+                        backend can use it on user's behalf. Learn
+                        more
+                        <a
+                            href="https://fusionauth.io/docs/authorization/token-exchange?utm_source=kasir-barati.github.io#delegation-and-impersonation"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            >here</a
+                        >.
+                    </li>
+                    <li
+                        class="rounded-xl border border-slate-800 p-4 text-slate-300"
+                    >
+                        <strong class="text-[#f2236e]"
+                            >ZITADEL:</strong
+                        >
+                        Here you need to configure the instance to
+                        allow it, then grant an impersonator role to
+                        the user which will request to impersonate a
+                        user (e.g. a customer support user). Finally
+                        exchange the token for a new token with the
+                        target role in the JWT. Learn more
+                        <a
+                            href="https://zitadel.com/docs/guides/integrate/token-exchange?utm_source=kasir-barati.github.io#delegation-and-impersonation"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            >here</a
+                        >.
+                    </li>
+                </ul>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">
+                    Service tokens
+                </h2>
+                <p class="mt-3 leading-7 text-slate-400">
+                    A service authenticates as itself (OAuth 2.0
+                    client credentials) instead of forwarding the user
+                    token. Use it for cron jobs, workers and
+                    service-to-service calls, and give each service
+                    only the scopes it needs.
+                </p>
+                <div
+                    class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-4"
+                >
+                    <pre class="mermaid">
+sequenceDiagram
+    participant O as Orders service
+    participant I as Identity provider
+    participant B as Billing service
+    O-&gt;&gt;I: client_credentials (client id + secret or signed JWT)
+    I--&gt;&gt;O: Short-lived access token, scope = invoices:write
+    O-&gt;&gt;B: Authorization: Bearer token
+    B-&gt;&gt;B: Verify signature, iss, aud, exp, scope
+    B--&gt;&gt;O: 201 Created
+</pre>
+                </div>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">
+                    Refresh tokens
+                </h2>
+                <p class="mt-3 leading-7 text-slate-400">
+                    Short living access tokens limit the damage of a
+                    leak; but we do not want to kick user each time
+                    out, so to improve UX we have refresh tokens to
+                    keep the user signed in. All four identity
+                    providers issue them, do not forget to turn on
+                    rotation where it is optional.
+                </p>
+                <div
+                    class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-4"
+                >
+                    <pre class="mermaid">
+sequenceDiagram
+    participant C as App
+    participant I as Identity provider
+    participant A as API
+    C-&gt;&gt;I: Log in (code + PKCE, offline_access)
+    I--&gt;&gt;C: Access token (minutes) + refresh token R1
+    C-&gt;&gt;A: Access token
+    C-&gt;&gt;I: Access token expired, here is R1
+    I--&gt;&gt;C: New access token + R2, R1 is dead
+    Note over I: R1 used again means theft: revoke the whole chain
+</pre>
+                </div>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">
+                    JWT vs opaque
+                </h2>
+                <p class="mt-3 leading-7 text-slate-400">
+                    A JWT is verified locally with the public key:
+                    fast, but valid until it expires. An opaque token
+                    needs an introspection call: slower, but
+                    revocation is immediate. Check the defaults of
+                    Auth0 and ZITADEL before your API expects a JWT.
+                </p>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">
+                    RBAC and ABAC
+                </h2>
+                <p class="mt-3 leading-7 text-slate-400">
+                    Start with roles. Reach for attributes when you
+                    find yourself creating roles like
+                    <code>support-eu-weekdays</code>.
+                </p>
+                <div class="mt-6 grid gap-5 lg:grid-cols-2">
+                    <div
+                        class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6"
+                    >
+                        <svg
+                            viewBox="0 0 440 200"
+                            role="img"
+                            aria-label="A user has the role support, which grants the permission to read tickets"
+                            class="w-full"
+                        >
+                            <text
+                                x="0"
+                                y="18"
+                                fill="#67e8f9"
+                                font-size="16"
+                                font-weight="700"
+                            >
+                                RBAC: what is your role?
+                            </text>
+                            <line
+                                x1="100"
+                                y1="100"
+                                x2="160"
+                                y2="100"
+                                stroke="#475569"
+                                stroke-width="2"
+                            />
+                            <line
+                                x1="280"
+                                y1="100"
+                                x2="320"
+                                y2="100"
+                                stroke="#475569"
+                                stroke-width="2"
+                            />
+                            <rect
+                                x="0"
+                                y="78"
+                                width="100"
+                                height="44"
+                                rx="10"
+                                fill="#0f172a"
+                                stroke="#475569"
+                            />
+                            <text
+                                x="50.0"
+                                y="105"
+                                text-anchor="middle"
+                                fill="#e2e8f0"
+                                font-size="14"
+                            >
+                                User Ana
+                            </text>
+                            <rect
+                                x="160"
+                                y="78"
+                                width="120"
+                                height="44"
+                                rx="10"
+                                fill="#0f172a"
+                                stroke="#22d3ee"
+                            />
+                            <text
+                                x="220.0"
+                                y="105"
+                                text-anchor="middle"
+                                fill="#e2e8f0"
+                                font-size="14"
+                            >
+                                Role: support
+                            </text>
+                            <rect
+                                x="320"
+                                y="78"
+                                width="120"
+                                height="44"
+                                rx="10"
+                                fill="#0f172a"
+                                stroke="#34d399"
+                            />
+                            <text
+                                x="380.0"
+                                y="105"
+                                text-anchor="middle"
+                                fill="#e2e8f0"
+                                font-size="14"
+                            >
+                                tickets:read
+                            </text>
+                            <text
+                                x="220"
+                                y="175"
+                                text-anchor="middle"
+                                fill="#94a3b8"
+                                font-size="13"
+                            >
+                                Simple, lives happily inside the token
+                            </text>
+                        </svg>
+                    </div>
+                    <div
+                        class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6"
+                    >
+                        <svg
+                            viewBox="0 0 440 200"
+                            role="img"
+                            aria-label="A policy compares user, resource and context attributes before allowing access"
+                            class="w-full"
+                        >
+                            <text
+                                x="0"
+                                y="18"
+                                fill="#67e8f9"
+                                font-size="16"
+                                font-weight="700"
+                            >
+                                ABAC: do the attributes match?
+                            </text>
+                            <line
+                                x1="130"
+                                y1="56"
+                                x2="170"
+                                y2="100"
+                                stroke="#475569"
+                                stroke-width="2"
+                            />
+                            <line
+                                x1="130"
+                                y1="108"
+                                x2="170"
+                                y2="105"
+                                stroke="#475569"
+                                stroke-width="2"
+                            />
+                            <line
+                                x1="130"
+                                y1="160"
+                                x2="170"
+                                y2="110"
+                                stroke="#475569"
+                                stroke-width="2"
+                            />
+                            <line
+                                x1="290"
+                                y1="105"
+                                x2="330"
+                                y2="105"
+                                stroke="#475569"
+                                stroke-width="2"
+                            />
+                            <rect
+                                x="0"
+                                y="34"
+                                width="130"
+                                height="44"
+                                rx="10"
+                                fill="#0f172a"
+                                stroke="#475569"
+                            />
+                            <text
+                                x="65.0"
+                                y="61"
+                                text-anchor="middle"
+                                fill="#e2e8f0"
+                                font-size="14"
+                            >
+                                user.dept = EU
+                            </text>
+                            <rect
+                                x="0"
+                                y="86"
+                                width="130"
+                                height="44"
+                                rx="10"
+                                fill="#0f172a"
+                                stroke="#475569"
+                            />
+                            <text
+                                x="65.0"
+                                y="113"
+                                text-anchor="middle"
+                                fill="#e2e8f0"
+                                font-size="14"
+                            >
+                                doc.region = EU
+                            </text>
+                            <rect
+                                x="0"
+                                y="138"
+                                width="130"
+                                height="44"
+                                rx="10"
+                                fill="#0f172a"
+                                stroke="#475569"
+                            />
+                            <text
+                                x="65.0"
+                                y="165"
+                                text-anchor="middle"
+                                fill="#e2e8f0"
+                                font-size="14"
+                            >
+                                time in 9-17
+                            </text>
+                            <rect
+                                x="170"
+                                y="83"
+                                width="120"
+                                height="44"
+                                rx="10"
+                                fill="#0f172a"
+                                stroke="#a78bfa"
+                            />
+                            <text
+                                x="230.0"
+                                y="110"
+                                text-anchor="middle"
+                                fill="#e2e8f0"
+                                font-size="14"
+                            >
+                                Policy
+                            </text>
+                            <rect
+                                x="330"
+                                y="83"
+                                width="110"
+                                height="44"
+                                rx="10"
+                                fill="#0f172a"
+                                stroke="#34d399"
+                            />
+                            <text
+                                x="385.0"
+                                y="110"
+                                text-anchor="middle"
+                                fill="#e2e8f0"
+                                font-size="14"
+                            >
+                                Allow
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">
+                    SDKs and integration
+                </h2>
+                <p class="mt-3 leading-7 text-slate-400">
+                    Frontend login is where vendor SDKs save the most
+                    time. Backends only need to verify tokens, and a
+                    standard library does that for all four, which
+                    also keeps you portable.
+                </p>
+                <div class="code-card mt-6">
+                    <p class="code-card-title">
+                        auth.ts: works with any of the four when
+                        access tokens are JWTs
+                    </p>
+                    <pre><code class="language-typescript">import { createRemoteJWKSet, jwtVerify } from 'jose';
+
+const issuer = process.env.OIDC_ISSUER!;
+const audience = process.env.OIDC_AUDIENCE!;
+const discovery = await fetch(
+  `${issuer.replace(/\/$/, '')}/.well-known/openid-configuration`,
+).then((response) =&gt; response.json());
+const jwks = createRemoteJWKSet(new URL(discovery.jwks_uri));
+
+export async function authenticate(token: string) {
+  const { payload } = await jwtVerify(token, jwks, { issuer, audience });
+  return payload;
+}</code></pre>
+                </div>
+            </section>
+
+            <section class="mt-14">
+                <h2 class="text-3xl font-bold text-white">Sources</h2>
+                <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                    <li>
+                        <a
+                            href="https://www.keycloak.org/securing-apps/token-exchange?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            rel="noopener"
+                            >Keycloak token exchange</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://www.keycloak.org/docs/latest/server_admin/index.html?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            rel="noopener"
+                            >Keycloak server administration</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://auth0.com/pricing?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            rel="noopener"
+                            >Auth0 pricing</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://auth0.com/docs/get-started/authentication-and-authorization-flow/token-exchange-flow?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            rel="noopener"
+                            >Auth0 custom token exchange</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://fusionauth.io/docs/authorization/token-exchange?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            rel="noopener"
+                            >FusionAuth token exchange</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://fusionauth.io/pricing?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            rel="noopener"
+                            >FusionAuth pricing</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://zitadel.com/docs/guides/integrate/token-exchange?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            rel="noopener"
+                            >ZITADEL token exchange</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://zitadel.com/pricing?utm_source=kasir-barati.github.io"
+                            class="text-cyan-300 hover:text-cyan-200 underline"
+                            target="_blank"
+                            rel="noopener"
+                            >ZITADEL pricing</a
+                        >
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="border-t border-slate-800">
+            <div
+                class="mx-auto flex md:justify-end max-w-7xl flex-col gap-3 px-5 py-8 text-sm text-slate-500 sm:px-8 sm:flex-row sm:items-center sm:justify-between"
+            >
+                <a href="#top" class="text-slate-300 hover:text-white"
+                    >Back to top ↑</a
+                >
+            </div>
+        </footer>
+        <script type="module">
+            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.esm.min.mjs';
+            mermaid.initialize({
+                htmlLabels: false,
+                flowchart: { useMaxWidth: false },
+                sequence: { useMaxWidth: false },
+                theme: 'dark',
+                themeVariables: { fontSize: '14px' },
+            });
+        </script>
+        <script>
+            document
+                .querySelectorAll('[data-carousel]')
+                .forEach((carousel) => {
+                    const track =
+                        carousel.querySelector('[data-track]');
+                    const prev =
+                        carousel.querySelector('[data-prev]');
+                    const next =
+                        carousel.querySelector('[data-next]');
+                    const count =
+                        carousel.querySelector('[data-count]');
+                    const update = () => {
+                        const index = Math.round(
+                            track.scrollLeft / track.clientWidth,
+                        );
+                        count.textContent = `${index + 1} / ${track.children.length}`;
+                        prev.disabled = index === 0;
+                        next.disabled =
+                            index === track.children.length - 1;
+                    };
+                    prev.addEventListener('click', () =>
+                        track.scrollBy({ left: -track.clientWidth }),
+                    );
+                    next.addEventListener('click', () =>
+                        track.scrollBy({ left: track.clientWidth }),
+                    );
+                    track.addEventListener('scroll', update);
+                    update();
+                });
+        </script>
+        <script src="https://unpkg.com/lucide@1.81.0/dist/umd/lucide.min.js"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>

@@ -106,3 +106,7 @@ pre code.hljs {
 .mermaid foreignObject {
     overflow: visible;
 }
+
+.no-scrollbar {
+    scrollbar-width: none;
+}

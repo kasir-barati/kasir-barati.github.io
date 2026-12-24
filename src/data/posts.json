@@ -145,5 +145,20 @@
         "description": "A growing set of bite-sized ReactJS rules of thumb, each one a quick, shareable flashcard.",
         "href": "#/react-flashcards",
         "tags": ["ReactJS", "Cheat Sheet", "Flashcards"]
+    },
+    {
+        "id": "1e09e7cf-d067-438f-b8ef-41a7a50f010e",
+        "title": "Keycloak vs Auth0 vs FusionAuth vs ZITADEL",
+        "description": "Pros, cons and when to use each identity provider: impersonation, refresh and service tokens, JWT, RBAC, ABAC and SDKs.",
+        "href": "/identity-providers.html",
+        "tags": [
+            "Keycloak",
+            "Auth0",
+            "FusionAuth",
+            "ZITADEL",
+            "Authentication",
+            "Authorization",
+            "JWT"
+        ]
     }
 ]
