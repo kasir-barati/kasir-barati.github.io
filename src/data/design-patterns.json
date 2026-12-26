@@ -49,5 +49,17 @@
             "JavaScript",
             "Typescript"
         ]
+    },
+    {
+        "id": "4e6b8e24-5936-4281-92d7-db7ed6a09fb1",
+        "title": "Railway-Oriented Programming",
+        "description": "An introduction to Railway-Oriented Programming: the problem it solves, how to write it in Python, its strengths and weaknesses, and when to use it.",
+        "href": "/design-patterns/railway-oriented-programming.html",
+        "tags": [
+            "System Design",
+            "Exception Handling",
+            "Functional Programming",
+            "Python"
+        ]
     }
 ]
