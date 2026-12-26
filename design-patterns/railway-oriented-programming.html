@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>Railway-Oriented Programming</title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <style>
+            .code-card {
+                border-color: var(--color-emerald-800);
+                border-radius: 0.375rem;
+            }
+
+            .code-card-title {
+                border-color: var(--color-emerald-800);
+                color: var(--color-lime-300);
+                font-size: 0.875rem;
+            }
+
+            pre code.hljs {
+                border-radius: 0.375rem;
+                font-size: 0.875rem;
+                line-height: 1.5;
+            }
+
+            .code-card pre code.hljs {
+                border-radius: 0;
+            }
+
+            .vertical-tab {
+                border-radius: 0.375rem;
+            }
+
+            .vertical-tabs {
+                flex-wrap: wrap;
+            }
+        </style>
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
+            integrity="sha384-6rHCa21MIzRgy01wZnsoz1V0fjZjOvXWb6egWWI/pJpsBUhzWV5B7uQZYDsRabbI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+            hljs.initLineNumbersOnLoad();
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-neutral-950 p-4 text-emerald-100 antialiased"
+    >
+        <main
+            class="flex w-full max-w-5xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 flex-col overflow-clip rounded-lg border-2 border-emerald-800 bg-emerald-950 shadow-2xl shadow-emerald-950/50"
+            >
+                <header
+                    class="border-b-2 border-lime-400 bg-emerald-900 px-6 py-5"
+                >
+                    <h1
+                        class="text-3xl font-black tracking-tight text-white md:text-4xl"
+                    >
+                        🚂 Railway-Oriented Programming
+                    </h1>
+                </header>
+                <section
+                    class="border-b border-emerald-800 px-6 py-5"
+                >
+                    <h2 class="text-2xl font-bold text-lime-300">
+                        What is it?
+                    </h2>
+                    <p
+                        class="mt-3 text-lg leading-relaxed text-emerald-100"
+                    >
+                        Railway-Oriented Programming is a way to write
+                        a series of steps where
+                        <strong class="text-white"
+                            >any step can fail</strong
+                        >. Picture two train tracks. Your program
+                        starts on the success track. When a step
+                        fails, the train switches to the failure track
+                        and rides past all the remaining steps to the
+                        end.
+                    </p>
+                    <div class="mt-4">
+                        <svg
+                            viewBox="0 0 800 140"
+                            class="mt-3 w-full font-mono text-sm"
+                            role="img"
+                            aria-label="Two parallel tracks: each step can switch from the success track to the failure track"
+                        >
+                            <path
+                                d="M20 40 H720"
+                                fill="none"
+                                stroke="#a3e635"
+                                stroke-width="4"
+                            />
+                            <path
+                                d="M20 110 H720"
+                                fill="none"
+                                stroke="#fb7185"
+                                stroke-width="4"
+                            />
+                            <circle
+                                cx="120"
+                                cy="40"
+                                r="7"
+                                fill="#022c22"
+                                stroke="#a3e635"
+                                stroke-width="3"
+                            />
+                            <path
+                                d="M128 46 C 165 60, 165 110, 210 110"
+                                fill="none"
+                                stroke="#fb7185"
+                                stroke-width="3"
+                                stroke-dasharray="6 5"
+                            />
+                            <text
+                                x="120"
+                                y="22"
+                                text-anchor="middle"
+                                fill="#ecfdf5"
+                            >
+                                check
+                            </text>
+                            <circle
+                                cx="300"
+                                cy="40"
+                                r="7"
+                                fill="#022c22"
+                                stroke="#a3e635"
+                                stroke-width="3"
+                            />
+                            <path
+                                d="M308 46 C 345 60, 345 110, 390 110"
+                                fill="none"
+                                stroke="#fb7185"
+                                stroke-width="3"
+                                stroke-dasharray="6 5"
+                            />
+                            <text
+                                x="300"
+                                y="22"
+                                text-anchor="middle"
+                                fill="#ecfdf5"
+                            >
+                                look up
+                            </text>
+                            <circle
+                                cx="480"
+                                cy="40"
+                                r="7"
+                                fill="#022c22"
+                                stroke="#a3e635"
+                                stroke-width="3"
+                            />
+                            <path
+                                d="M488 46 C 525 60, 525 110, 570 110"
+                                fill="none"
+                                stroke="#fb7185"
+                                stroke-width="3"
+                                stroke-dasharray="6 5"
+                            />
+                            <text
+                                x="480"
+                                y="22"
+                                text-anchor="middle"
+                                fill="#ecfdf5"
+                            >
+                                save
+                            </text>
+                            <circle
+                                cx="640"
+                                cy="40"
+                                r="7"
+                                fill="#022c22"
+                                stroke="#a3e635"
+                                stroke-width="3"
+                            />
+                            <path
+                                d="M648 46 C 685 60, 685 110, 730 110"
+                                fill="none"
+                                stroke="#fb7185"
+                                stroke-width="3"
+                                stroke-dasharray="6 5"
+                            />
+                            <text
+                                x="640"
+                                y="22"
+                                text-anchor="middle"
+                                fill="#ecfdf5"
+                            >
+                                notify
+                            </text>
+                            <text x="725" y="45" fill="#a3e635">
+                                Success
+                            </text>
+                            <text x="725" y="115" fill="#fb7185">
+                                Failure
+                            </text>
+                        </svg>
+                    </div>
+                    <p
+                        class="mt-3 text-lg leading-relaxed text-emerald-100"
+                    >
+                        To make this work, a step does not raise an
+                        exception. It
+                        <strong class="text-white">returns</strong>
+                        one of two things:
+                        <code class="text-lime-300"
+                            >Success(value)</code
+                        >
+                        or
+                        <code class="text-lime-300"
+                            >Failure(reason)</code
+                        >. Together they are called a
+                        <code class="text-lime-300">Result</code>.
+                    </p>
+                    <details
+                        class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                    >
+                        <summary class="cursor-pointer">
+                            Why do we return
+                            <code class="text-lime-300">Success</code>
+                            and
+                            <code class="text-lime-300">Failure</code
+                            >?
+                        </summary>
+                        <a
+                            href="/design-patterns/errors-are-values.html"
+                            target="_blank"
+                            class="text-blue-500 underline"
+                            >Errors are Values</a
+                        >
+                        is a design principle, a function returns its
+                        failure instead of throwing it! So you can
+                        have errors as values without ROP, and Go is
+                        the usual example:
+                        <pre><code class="language-go">email, err := parseEmail(raw)
+if err != nil {
+    return "", err
+}
+
+email, err = ensureFree(email)
+if err != nil {
+    return "", err
+}
+
+return save(email)</code></pre>
+                        Here as you can see we do the track switching
+                        by hand after every step. With ROP, that
+                        <code class="text-lime-300"
+                            >if err != nil</code
+                        >
+                        lives once inside the composition
+                        <small
+                            >(<code class="text-lime-300"
+                                >Result.do</code
+                            >
+                            in our Python example. There is also a
+                            type difference. Go returns a value
+                            <b>and</b> an error,
+                            <code class="text-lime-300"
+                                >(string, error)</code
+                            >, and only convention says to ignore the
+                            value when the error is set. A
+                            <code class="text-lime-300">Result</code>
+                            is either
+                            <code class="text-lime-300">Success</code>
+                            or
+                            <code class="text-lime-300">Failure</code
+                            >, never both)</small
+                        >.
+                        <br />
+                        Returning errors as values is not enough on
+                        its own (Go does that). The railway part is
+                        chaining the steps so a failure skips the rest
+                        without a check after each one.
+                    </details>
+                </section>
+                <section
+                    class="border-b border-emerald-800 px-6 py-5"
+                >
+                    <h2 class="text-2xl font-bold text-lime-300">
+                        The problem it solves
+                    </h2>
+                    <p
+                        class="mt-3 text-lg leading-relaxed text-emerald-100"
+                    >
+                        Most features are a chain: check the input,
+                        look something up, save it, tell the user. The
+                        happy path is a few lines. Handling what can
+                        go wrong buries it.
+                    </p>
+                    <ul
+                        class="mt-3 list-disc space-y-2 pl-6 text-lg leading-relaxed text-emerald-100"
+                    >
+                        <li>
+                            A function signature such as
+                            <code class="text-lime-300"
+                                >-&gt; str</code
+                            >
+                            does not tell you it can fail.
+                        </li>
+                        <li>
+                            An exception you forgot to catch travels
+                            up and surfaces far from its cause.
+                        </li>
+                        <li>
+                            The same
+                            <code class="text-lime-300">try</code> /
+                            <code class="text-lime-300">except</code>
+                            or
+                            <code class="text-lime-300">if</code>
+                            check is repeated after every step.
+                        </li>
+                    </ul>
+                </section>
+                <section
+                    class="border-b border-emerald-800 px-6 py-5"
+                >
+                    <h2 class="text-2xl font-bold text-lime-300">
+                        Signing up a user without the pattern
+                    </h2>
+                    <p
+                        class="mt-3 text-lg leading-relaxed text-emerald-100"
+                    >
+                        Every step raises, so the caller has to guard
+                        each one and remember which exception each can
+                        throw.
+                    </p>
+                    <div class="code-card mt-3">
+                        <div class="code-card-title">sign_up.py</div>
+                        <pre><code class="language-python">taken = {"ada@example.com"}
+
+
+def parse_email(raw: str) -&gt; str:
+    email = raw.strip().lower()
+    if "@" not in email:
+        raise ValueError(f"'{email}' is not an email")
+    return email
+
+
+def ensure_free(email: str) -&gt; str:
+    if email in taken:
+        raise ValueError(f"{email} is already registered")
+    return email
+
+
+def save(email: str) -&gt; str:
+    taken.add(email)  # a real database call can fail too
+    return email
+
+
+def sign_up(raw: str) -&gt; str:
+    try:
+        email = parse_email(raw)
+    except ValueError as error:
+        return f"Sorry: {error}"
+
+    try:
+        ensure_free(email)
+    except ValueError as error:
+        return f"Sorry: {error}"
+
+    try:
+        save(email)
+    except ConnectionError:
+        return "Sorry: the database is down"
+
+    return f"Welcome, {email}"</code></pre>
+                    </div>
+                </section>
+                <section
+                    class="border-b border-emerald-800 px-6 py-5"
+                >
+                    <h2 class="text-2xl font-bold text-lime-300">
+                        The same code on two tracks
+                    </h2>
+                    <p
+                        class="mt-3 text-lg leading-relaxed text-emerald-100"
+                    >
+                        This uses the
+                        <a
+                            href="https://returns.readthedocs.io/en/latest/?utm_source=kasir-barati.github.io"
+                            target="_blank"
+                            class="underline text-blue-500"
+                            ><code class="text-lime-300"
+                                >returns</code
+                            >
+                            library</a
+                        >
+                        (<code class="text-lime-300"
+                            >pip install returns</code
+                        >). Each step now says in its signature that
+                        it can fail.
+                    </p>
+                    <div class="code-card mt-3">
+                        <div class="code-card-title">sign_up.py</div>
+                        <pre><code class="language-python">from returns.result import Failure, Result, Success
+
+taken = {"ada@example.com"}
+
+
+def parse_email(raw: str) -&gt; Result[str, str]:
+    email = raw.strip().lower()
+    if "@" not in email:
+        return Failure(f"'{email}' is not an email")
+    return Success(email)
+
+
+def ensure_free(email: str) -&gt; Result[str, str]:
+    if email in taken:
+        return Failure(f"{email} is already registered")
+    return Success(email)
+
+
+def save(email: str) -&gt; Result[str, str]:
+    try:
+        taken.add(email)  # a real database call goes here
+    except ConnectionError:
+        return Failure("the database is down")
+    return Success(email)
+
+
+def sign_up(raw: str) -&gt; Result[str, str]:
+    return Result.do(
+        saved
+        for email in parse_email(raw)
+        for free in ensure_free(email)
+        for saved in save(free)
+    )
+
+
+def create_user(raw: str) -&gt; str:
+    match sign_up(raw):
+        case Success(email):
+            return f"Welcome, {email}"
+        case Failure(reason):
+            return f"Sorry: {reason}"</code></pre>
+                    </div>
+                    <p
+                        class="mt-3 text-lg leading-relaxed text-emerald-100"
+                    >
+                        Read each
+                        <code class="text-lime-300">for</code> line in
+                        <code class="text-lime-300">sign_up</code> as:
+                        <strong class="text-white"
+                            >if the step succeeded, give its value
+                            this name; if it failed, stop and return
+                            that failure</strong
+                        >. It is not a loop. This is called
+                        do-notation.
+                    </p>
+                    <p
+                        class="mt-3 text-lg leading-relaxed text-emerald-100"
+                    >
+                        Only
+                        <code class="text-lime-300">create_user</code
+                        >, at the very end, asks which track we are
+                        on.
+                    </p>
+                    <details
+                        class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                    >
+                        <summary class="cursor-pointer">
+                            <i
+                                data-lucide="lightbulb"
+                                class="mt-0.5 h-5 w-5 shrink-0 text-amber-400 inline"
+                            ></i>
+                            If you have a function which is not
+                            retuning
+                            <code class="text-lime-300">Result</code>,
+                            (let's imagine the
+                            <code class="text-lime-300"
+                                >ensure_free</code
+                            >
+                            is like that) then you have to nest it:
+                        </summary>
+                        <pre><code class="language-python">def sign_up(raw: str) -> Result[str, str]:
+return Result.do(
+    saved
+    for email in parse_email(raw)
+    for saved in save(ensure_free(email))
+)
+# Or
+def sign_up(raw: str) -> Result[str, str]:
+    return (
+        parse_email(raw)      # returns a Result
+        .map(ensure_free)     # plain function: str -> str
+        .bind(save)           # returns a Result
+    )</code></pre>
+                    </details>
+                </section>
+                <section
+                    class="border-b border-emerald-800 px-6 py-5"
+                >
+                    <h2 class="text-2xl font-bold text-lime-300">
+                        Strengths
+                    </h2>
+                    <ul
+                        class="mt-3 list-disc space-y-2 pl-6 text-lg leading-relaxed text-emerald-100"
+                    >
+                        <li>
+                            <strong class="text-white"
+                                >Honest signatures:</strong
+                            >
+                            <code class="text-lime-300"
+                                >Result[str, str]</code
+                            >
+                            says the function can fail, and a type
+                            checker can hold you to it.
+                        </li>
+                        <li>
+                            <strong class="text-white"
+                                >Readable happy path:</strong
+                            >
+                            the steps read top to bottom, with no
+                            error handling in between.
+                        </li>
+                        <li>
+                            <strong class="text-white"
+                                >One place to react:</strong
+                            >
+                            failures are handled where you can do
+                            something about them.
+                        </li>
+                        <li>
+                            <strong class="text-white"
+                                >Easy to extend:</strong
+                            >
+                            a new step is one more line.
+                        </li>
+                        <li>
+                            <strong class="text-white"
+                                >Easy to test:</strong
+                            >
+                            a failure is a return value you can
+                            compare.
+                        </li>
+                    </ul>
+                </section>
+                <section
+                    class="border-b border-emerald-800 px-6 py-5"
+                >
+                    <h2 class="text-2xl font-bold text-lime-300">
+                        Weaknesses
+                    </h2>
+                    <ul
+                        class="mt-3 list-disc space-y-2 pl-6 text-lg leading-relaxed text-emerald-100"
+                    >
+                        <li>
+                            <strong class="text-white"
+                                >Native support in a limited
+                                programming languages:</strong
+                            >
+                            <a
+                                href="https://doc.rust-lang.org/std/result/?utm_source=kasir-barati.github.io"
+                                target="_blank"
+                                class="text-blue-500 underline"
+                                >Rust</a
+                            >,
+                            <a
+                                href="https://hackage-content.haskell.org/package/base-4.22.1.0/docs/Data-Either.html?utm_source=kasir-barati.github.io"
+                                target="_blank"
+                                class="text-blue-500 underline"
+                                >Haskell</a
+                            >,
+                            <a
+                                href="https://www.gleambits.co/guide/essentials/error.html?utm_source=kasir-barati.github.io"
+                                target="_blank"
+                                class="text-blue-500 underline"
+                                >Gleam</a
+                            >,
+                            <a
+                                href="https://ocaml.org/docs/error-handling/?utm_source=kasir-barati.github.io"
+                                target="_blank"
+                                class="text-blue-500 underline"
+                                >OCaml</a
+                            >,
+                            <a
+                                href="https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/results/?utm_source=kasir-barati.github.io"
+                                target="_blank"
+                                class="text-blue-500 underline"
+                                >F#</a
+                            >,
+                            <a
+                                href="https://guide.elm-lang.org/error_handling/result.html?utm_source=kasir-barati.github.io"
+                                target="_blank"
+                                class="text-blue-500 underline"
+                                >Elm</a
+                            >,
+                            <a
+                                href="https://zig.guide/language-basics/errors/?utm_source=kasir-barati.github.io"
+                                target="_blank"
+                                class="text-blue-500 underline"
+                                >Zig</a
+                            >. But if you use other programming
+                            languages you need to implement it
+                            yourself.
+                        </li>
+                        <li>
+                            <strong class="text-white"
+                                >No guarantee against
+                                exceptions:</strong
+                            >
+                            a
+                            <code class="text-lime-300">Result</code>
+                            signature does not stop a function from
+                            raising. Every library call that can fail
+                            has to be wrapped by you, and one you miss
+                            skips the failure track.
+                        </li>
+                        <li>
+                            <strong class="text-white"
+                                >First failure only:</strong
+                            >
+                            a form with three wrong fields reports
+                            one.
+                        </li>
+                        <li>
+                            <strong class="text-white"
+                                >No built-in undo:</strong
+                            >
+                            a
+                            <code class="text-lime-300">Failure</code>
+                            skips the remaining steps but does not
+                            revert earlier ones. Wrap the chain in a
+                            transaction and roll it back yourself on
+                            <code class="text-lime-300">Failure</code
+                            >; for anything outside the database,
+                            write compensating actions.
+                        </li>
+                    </ul>
+                </section>
+                <section
+                    class="border-b border-emerald-800 px-6 py-5"
+                >
+                    <h2 class="text-2xl font-bold text-lime-300">
+                        When to use it
+                    </h2>
+                    <ul
+                        class="mt-3 list-disc space-y-2 pl-6 text-lg leading-relaxed text-emerald-100"
+                    >
+                        <li>
+                            Several steps in a row, each of which can
+                            fail for an expected reason: sign-up,
+                            checkout, importing a file, a data
+                            pipeline.
+                        </li>
+                        <li>
+                            The caller needs to know why it failed in
+                            order to respond.
+                        </li>
+                    </ul>
+                </section>
+                <section
+                    class="border-b border-emerald-800 px-6 py-5"
+                >
+                    <h2 class="text-2xl font-bold text-lime-300">
+                        When not to
+                    </h2>
+                    <ul
+                        class="mt-3 list-disc space-y-2 pl-6 text-lg leading-relaxed text-emerald-100"
+                    >
+                        <li>
+                            A short script, or a single call where a
+                            plain
+                            <code class="text-lime-300">try</code> /
+                            <code class="text-lime-300">except</code>
+                            is clearer.
+                        </li>
+                        <li>
+                            Bugs, such as a
+                            <code class="text-lime-300"
+                                >TypeError</code
+                            >. Let them crash so you can fix them.
+                        </li>
+                        <li>
+                            You need every validation error at once.
+                            Use a validation library.
+                        </li>
+                    </ul>
+                </section>
+                <footer
+                    class="border-t-2 border-lime-400 bg-emerald-900 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-emerald-950 p-3 text-lime-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div>
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-lime-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-xl font-extrabold leading-snug text-white md:text-2xl"
+                            >
+                                Treat failure as a normal outcome:
+                                return it, and let it ride to the end.
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/design-patterns"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-emerald-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Design Patterns"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Design Patterns</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
+                    ><span class="text-sky-500">Python</span></span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
+                    >Error Handling</span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
+                    ><a
+                        href="https://fsharpforfunandprofit.com/rop/?utm_source=kasir-barati.github.io"
+                        target="_blank"
+                        class="text-sky-500 underline"
+                        >Scott Wlaschin on ROP</a
+                    ></span
+                >
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
+                    ><a
+                        href="https://returns.readthedocs.io/en/latest/pages/do-notation.html?utm_source=kasir-barati.github.io"
+                        target="_blank"
+                        class="text-sky-500 underline"
+                        >returns do-notation</a
+                    ></span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
