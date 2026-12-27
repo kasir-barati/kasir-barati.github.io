@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta name="color-scheme" content="dark" />
+        <title>
+            SQL Injection &amp; Least Privilege — Postgres Flashcard
+        </title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css"
+        />
+        <link rel="stylesheet" href="../shared.css" />
+        <link rel="stylesheet" href="theme.css" />
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.9.1/dist/highlightjs-line-numbers.min.js"
+            integrity="sha384-6rHCa21MIzRgy01wZnsoz1V0fjZjOvXWb6egWWI/pJpsBUhzWV5B7uQZYDsRabbI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            hljs.highlightAll();
+            hljs.initLineNumbersOnLoad();
+        </script>
+    </head>
+    <body
+        class="flex min-h-screen items-start justify-center bg-slate-950 p-4 text-slate-300 antialiased"
+    >
+        <main
+            class="flex w-full max-w-6xl flex-col items-center gap-4 sm:flex-row sm:items-start"
+        >
+            <div
+                class="flex w-full min-w-0 max-w-270 flex-col aspect-square overflow-clip rounded-lg border-2 border-sky-800 bg-sky-950 shadow-2xl shadow-sky-950/50"
+            >
+                <header
+                    class="border-b-2 border-sky-600 bg-sky-800 px-6 py-5 text-slate-300"
+                >
+                    <div class="max-w-4xl">
+                        <h1
+                            class="text-4xl font-black tracking-tight text-gray-900"
+                        >
+                            Input is data, never
+                            <span class="text-sky-300">SQL</span>.
+                        </h1>
+                    </div>
+                </header>
+                <section
+                    class="grid flex-1 grid-cols-2 divide-x divide-sky-800"
+                >
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-rose-300">
+                                <i
+                                    data-lucide="triangle-alert"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-rose-300"
+                                >
+                                    The risk
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Concatenated queries
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div class="px-4 py-3">
+                                <p
+                                    class="text-xl leading-normal text-slate-300"
+                                >
+                                    Glue user input into the query
+                                    string and an attacker can
+                                    <span
+                                        class="font-semibold text-rose-300"
+                                        >rewrite your query</span
+                                    >.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        users.ts
+                                    </div>
+                                    <pre><code class="language-typescript">const query =
+  "SELECT * FROM users WHERE email = '" +
+  email +
+  "'";
+
+// email = "' OR '1'='1"
+// WHERE email = '' OR '1'='1'
+// returns every user</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="flex min-w-0 flex-col">
+                        <div
+                            class="flex items-center gap-3 border-b border-sky-800 bg-sky-900 px-4 py-3"
+                        >
+                            <div class="text-sky-300">
+                                <i
+                                    data-lucide="shield-check"
+                                    class="h-7 w-7"
+                                ></i>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-bold uppercase tracking-widest text-sky-300"
+                                >
+                                    The safeguards
+                                </p>
+                                <h2
+                                    class="mt-1 text-2xl font-bold text-slate-200"
+                                >
+                                    Separate code from data
+                                </h2>
+                            </div>
+                        </div>
+                        <div
+                            class="divide-y divide-sky-800 border-b border-sky-800"
+                        >
+                            <div
+                                class="flex items-start gap-3 px-4 py-3 text-base leading-normal text-slate-300"
+                            >
+                                <i
+                                    data-lucide="lightbulb"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-amber-400"
+                                ></i>
+                                <span class="text-slate-400"
+                                    >Table and column names cannot be
+                                    parameters. Pick them from an
+                                    allowlist.</span
+                                >
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Parameterized query</span
+                                    >
+                                    <i
+                                        data-lucide="shield-check"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    The value is sent separately and
+                                    is never parsed as SQL.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        users.ts
+                                    </div>
+                                    <pre><code class="language-typescript">await client.query(
+  'SELECT * FROM users WHERE email = $1',
+  [email],
+);</code></pre>
+                                </div>
+                            </div>
+                            <div class="px-4 py-3">
+                                <div
+                                    class="flex items-center justify-between gap-3"
+                                >
+                                    <span
+                                        class="text-sm font-bold tracking-widest text-sky-300"
+                                        >Least privilege</span
+                                    >
+                                    <i
+                                        data-lucide="user-lock"
+                                        class="h-5 w-5 text-sky-300"
+                                    ></i>
+                                </div>
+                                <p
+                                    class="mt-2 text-lg leading-normal text-slate-300"
+                                >
+                                    A safety net: if one query is
+                                    still injectable, the attacker can
+                                    only do what the app role can. So
+                                    it is not a superuser and does not
+                                    own the tables.
+                                </p>
+                                <div class="code-card mt-2">
+                                    <div class="code-card-title">
+                                        roles.sql
+                                    </div>
+                                    <pre><code class="language-sql">CREATE ROLE app LOGIN;
+
+GRANT SELECT, INSERT, UPDATE
+ON users, orders TO app;
+
+-- email = "'; DROP TABLE users; --"
+-- ERROR: must be owner of table users</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <div class="border-b border-sky-800 px-4 pb-3 pt-1">
+                    <details
+                        class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                    >
+                        <summary class="cursor-pointer">
+                            Golang and Python examples
+                        </summary>
+                        <table
+                            class="mt-3 w-full table-fixed border-collapse text-sm"
+                        >
+                            <thead>
+                                <tr>
+                                    <td
+                                        class="w-24 border border-sky-800"
+                                    ></td>
+                                    <th
+                                        scope="col"
+                                        class="border border-sky-800 p-2 text-left text-rose-300"
+                                    >
+                                        Vulnerable: String
+                                        Concatenation
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        class="border border-sky-800 p-2 text-left text-sky-300"
+                                    >
+                                        Safe: Bound Parameters
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th
+                                        scope="row"
+                                        class="border border-sky-800 p-2 text-left align-top text-slate-200"
+                                    >
+                                        Golang
+                                    </th>
+                                    <td
+                                        class="border border-sky-800 p-2 align-top"
+                                    >
+                                        <div class="code-card">
+                                            <div
+                                                class="code-card-title"
+                                            >
+                                                users.go (pgx)
+                                            </div>
+                                            <pre><code class="language-go">rows, err := conn.Query(ctx,
+  "SELECT * FROM users WHERE email = '"+
+    email+"'",
+)</code></pre>
+                                        </div>
+                                    </td>
+                                    <td
+                                        class="border border-sky-800 p-2 align-top"
+                                    >
+                                        <div class="code-card">
+                                            <div
+                                                class="code-card-title"
+                                            >
+                                                users.go (pgx)
+                                            </div>
+                                            <pre><code class="language-go">rows, err := conn.Query(ctx,
+  "SELECT * FROM users WHERE email = $1",
+  email,
+)</code></pre>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th
+                                        scope="row"
+                                        class="border border-sky-800 p-2 text-left align-top text-slate-200"
+                                    >
+                                        Python
+                                    </th>
+                                    <td
+                                        class="border border-sky-800 p-2 align-top"
+                                    >
+                                        <div class="code-card">
+                                            <div
+                                                class="code-card-title"
+                                            >
+                                                users.py (psycopg)
+                                            </div>
+                                            <pre><code class="language-python">cur.execute(
+    "SELECT * FROM users WHERE email = '"
+    + email
+    + "'"
+)</code></pre>
+                                        </div>
+                                    </td>
+                                    <td
+                                        class="border border-sky-800 p-2 align-top"
+                                    >
+                                        <div class="code-card">
+                                            <div
+                                                class="code-card-title"
+                                            >
+                                                users.py (psycopg)
+                                            </div>
+                                            <pre><code class="language-python">cur.execute(
+    "SELECT * FROM users WHERE email = %s",
+    (email,),
+)</code></pre>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </div>
+                <footer
+                    class="border-t-2 border-sky-600 bg-sky-800 px-4 py-3"
+                >
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="rounded-md bg-sky-950 p-3 text-sky-300"
+                        >
+                            <i
+                                data-lucide="check-check"
+                                class="h-7 w-7"
+                            ></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p
+                                class="text-sm font-bold uppercase tracking-widest text-sky-200"
+                            >
+                                Takeaway
+                            </p>
+                            <p
+                                class="mt-1 text-2xl font-extrabold leading-snug text-black"
+                            >
+                                <span class="text-sky-300"
+                                    >Parameterize</span
+                                >
+                                every value, grant only what is
+                                needed.
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <nav
+                class="vertical-tabs order-first sm:order-none"
+                aria-label="Page navigation"
+            >
+                <a
+                    href="/#/postgres-flashcards"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 no-underline shadow-md transition hover:-translate-x-0.5 hover:bg-sky-900 hover:shadow-lg active:translate-x-0 sm:text-base"
+                    title="Go to Postgres Flashcards"
+                >
+                    <i
+                        data-lucide="file-text"
+                        width="18"
+                        height="18"
+                    ></i>
+                    <span>Postgres Flashcards</span>
+                </a>
+                <span
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-sky-800 bg-sky-950 text-sm font-semibold text-slate-300 shadow-md transition"
+                    >SQL Injection</span
+                >
+            </nav>
+        </main>
+        <script
+            src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js"
+            integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
