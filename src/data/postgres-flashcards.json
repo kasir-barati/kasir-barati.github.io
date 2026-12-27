@@ -117,5 +117,12 @@
         "description": "Investigate a slow query with EXPLAIN ANALYZE and learn why PostgreSQL may ignore your index.",
         "href": "/postgres-flashcards/slow-queries.html",
         "tags": ["PostgreSQL", "Performance", "EXPLAIN", "Indexes"]
+    },
+    {
+        "id": "a91cac57-4b38-42b3-8331-2894e0b3959f",
+        "title": "SQL Injection & Least Privilege",
+        "description": "String concatenation lets input become SQL. Use parameterized queries and database roles with only the permissions they need.",
+        "href": "/postgres-flashcards/sql-injection.html",
+        "tags": ["PostgreSQL", "Security", "SQL Injection"]
     }
 ]
