@@ -479,6 +479,75 @@ def create_user(raw: str) -&gt; str:
                         class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
                     >
                         <summary class="cursor-pointer">
+                            How is this different from one
+                            <code class="text-lime-300">try</code>
+                            block?
+                        </summary>
+                        <pre><code class="language-python">def sign_up(raw: str) -&gt; str:
+    try:
+        email = parse_email(raw)
+        ensure_free(email)
+        save(email)
+    except ValueError as error:
+        return f"Sorry: {error}"
+    except ConnectionError:
+        return "Sorry: the database is down"
+
+    return f"Welcome, {email}"</code></pre>
+                        Both handle errors in one place, so that is
+                        not the difference. These are:
+                        <ul class="mt-2 list-disc space-y-2 pl-6">
+                            <li>
+                                <code class="text-lime-300"
+                                    >-&gt; str</code
+                                >
+                                hides that a step can fail,
+                                <code class="text-lime-300"
+                                    >-&gt; Result[str, str]</code
+                                >
+                                says so.
+                            </li>
+                            <li>
+                                If you forget to handle a failure, the
+                                exception travels up and the type
+                                checker says nothing. A
+                                <code class="text-lime-300"
+                                    >Result</code
+                                >
+                                cannot be used as a
+                                <code class="text-lime-300">str</code
+                                >, so the type checker complains.
+                            </li>
+                            <li>
+                                <code class="text-lime-300"
+                                    >except ValueError</code
+                                >
+                                also catches a
+                                <code class="text-lime-300"
+                                    >ValueError</code
+                                >
+                                raised by a bug, and shows it to the
+                                user. With
+                                <code class="text-lime-300"
+                                    >Result</code
+                                >, only a returned
+                                <code class="text-lime-300"
+                                    >Failure</code
+                                >
+                                takes the failure track, so a bug
+                                still crashes.
+                            </li>
+                        </ul>
+                        <p class="mt-2">
+                            For three steps in a small script, the
+                            <code class="text-lime-300">try</code>
+                            block is shorter and perfectly good.
+                        </p>
+                    </details>
+                    <details
+                        class="mt-2 rounded-xl border border-sky-800 bg-sky-900/60 p-3"
+                    >
+                        <summary class="cursor-pointer">
                             <i
                                 data-lucide="lightbulb"
                                 class="mt-0.5 h-5 w-5 shrink-0 text-amber-400 inline"
@@ -743,7 +812,7 @@ def sign_up(raw: str) -> Result[str, str]:
                 </a>
                 <a
                     href="https://www.dailymotion.com/video/xc8mnpi/?utm_source=kasir-barati.github.io"
-                    class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-100 no-underline shadow-md transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-lg active:translate-y-0 sm:px-4 sm:py-2.5 sm:text-base"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
                     title="Go to Dailymotion"
                 >
                     <i
@@ -755,7 +824,7 @@ def sign_up(raw: str) -> Result[str, str]:
                 </a>
                 <a
                     href="https://youtu.be/vWT9j5TP5uY/?utm_source=kasir-barati.github.io"
-                    class="z-10 inline-flex shrink-0 items-center gap-2 self-center rounded-full bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-100 no-underline shadow-md transition hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-lg active:translate-y-0 sm:px-4 sm:py-2.5 sm:text-base"
+                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
                     title="Go to YouTube"
                 >
                     <i
@@ -765,10 +834,6 @@ def sign_up(raw: str) -> Result[str, str]:
                     ></i>
                     <span class="hidden sm:inline">YouTube</span>
                 </a>
-                <span
-                    class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
-                    ><span class="text-sky-500">Python</span></span
-                >
                 <span
                     class="vertical-tab z-10 inline-flex shrink-0 items-center gap-2 border border-emerald-800 bg-emerald-950 text-sm font-semibold text-emerald-100 shadow-md transition"
                     >Error Handling</span
