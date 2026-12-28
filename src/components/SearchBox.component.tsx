@@ -50,7 +50,14 @@ export function SearchBox({ sx, onSearch }: SearchBoxProps) {
                                 <SearchIcon size={18} />
                             </InputAdornment>
                         ),
-                        sx: { borderRadius: 99 },
+                        sx: {
+                            'borderRadius': 99,
+                            '& input:-webkit-autofill': {
+                                boxShadow: 'none',
+                                transition:
+                                    'background-color 0s 600000s',
+                            },
+                        },
                     },
                 }}
             />
