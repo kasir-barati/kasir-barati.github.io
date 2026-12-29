@@ -160,5 +160,19 @@
             "Authorization",
             "JWT"
         ]
+    },
+    {
+        "id": "24ff2f4f-fe04-4f10-8f61-294de70275dc",
+        "title": "NodeJS for speed prototyping, Golang for scaling",
+        "description": "When to use NodeJS and when to refactor to Golang.",
+        "href": "/use-nodejs-for-mvp-golang-for-scaling-up.html",
+        "tags": [
+            "MVP",
+            "NodeJS",
+            "Golang",
+            "Scaling",
+            "Prototyping",
+            "Refactoring"
+        ]
     }
 ]
